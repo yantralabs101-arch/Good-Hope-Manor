@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #8a1f2d;
+  --color-brand-secondary: #2c4c7e;
+  --color-brand-accent: #d98a6c;
+  --color-brand-secondary-tint: #e9eef5;
+  --color-brand-accent-tint: #f6e6de;
+  --color-neutral-base: #f9f7f1;
+  --color-neutral-surface: #ffffff;
+  --color-typography-primary: #1a1a1a;
+  --color-typography-muted: #4a5568;
+  --color-status-error: #b42318;
+  --color-status-success: #1e6b3c;
+}
+
+@theme inline {
+  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    scroll-padding-bottom: 6rem;
+  }
+
+  body {
+    background-color: var(--color-neutral-base);
+    color: var(--color-typography-primary);
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid var(--color-brand-secondary);
+    outline-offset: 2px;
+  }
+
+  .on-dark
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-neutral-surface);
+  }
+}

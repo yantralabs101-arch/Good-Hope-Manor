@@ -1,18 +1,43 @@
 # Good Hope Manor
 
-Project specifications for the initial Good Hope Manor website are in [`docs/`](./docs/). The planned Phase 1 site is a seven-page, accessible, static website for the assisted living community.
+An accessible, static website MVP for Good Hope Manor, built with Next.js App Router, TypeScript, and Tailwind CSS.
 
-## Documentation
+## Run locally
 
-| Document | Purpose |
-| --- | --- |
-| [Product Requirements (PRD)](./docs/PRD.md) | Website goals, page requirements, content, accessibility, and success measures |
-| [Architecture](./docs/ARCHITECTURE.md) | Technical decisions, repository structure, image pipeline, and deployment |
-| [Development Rules](./docs/RULES.md) | Accessibility, content, asset, coding, privacy, and agent guardrails |
-| [Phases and Roadmap](./docs/PHASES.md) | Readiness actions, implementation sprints, milestones, and launch checks |
-| [Design Specification](./docs/DESIGN.md) | Brand, visual tokens, components, page composition, and imagery |
-| [Project Memory](./docs/MEMORY.md) | Current project state, blockers, decisions, and handoff tracking |
+Use Node.js 22.19.0 as specified in `.nvmrc`, then install dependencies and
+start the development server:
 
-## Images
+```bash
+npm ci
+npm run dev
+```
 
-Use only image files in the repository's [`assets/`](./assets/) directory. Follow the asset and consent requirements in [Development Rules](./docs/RULES.md) and [Design Specification](./docs/DESIGN.md).
+Open [http://localhost:3000](http://localhost:3000). The production build is a static export in `out/`.
+The development server and production build generate optimized WebP copies of
+the selected supplied images automatically. Run `npm run images` to regenerate
+them manually.
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run test:a11y
+npm run test:e2e
+npm run check:content
+```
+
+Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain before release. Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` to the approved HTTPS form endpoint to enable tour requests. See `.env.example`; do not commit real environment files.
+
+## Routes
+
+Home, About Us, Services, Life at Good Hope, For Families, Reviews, and Contact. Shared navigation, breadcrumbs, skip link, footer, and mobile call/tour bar are included.
+
+## Project notes
+
+- Read the project requirements in [`docs/`](./docs/) before making changes.
+- The pages use concise copy grounded in the information provided in `docs/` and show the supplied, unwatermarked room images. Images are resized, converted to WebP, and stripped of metadata before use. Two visibly watermarked images are excluded.
+- The Life page includes original, clearly labelled conceptual illustrations for creative, dining, and reading moments. They are not photographs of the community or confirmation that these activities are offered.
+- The reference site's editorial typography inspired Newsreader headings and Source Sans 3 body text. Good Hope Manor's documented color palette remains in place.
+- Missing specifics are not fabricated: the exact review text and official Google Business profile, business hours, leadership details, public email, privacy policy, regulatory disclosures, final domain, and approved form endpoint still need confirmation.
+- A Google Maps search link is provided as a lookup and directions fallback; it is not represented as the official business profile.
+- The address and phone number are taken from the project specifications and still need client confirmation. Confirm image authenticity and usage approval before production release.

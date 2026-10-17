@@ -126,8 +126,8 @@ Use **one** of the two forms below, matching the Tailwind major version actually
 
 /* Font variables come from next/font in layout.tsx */
 @theme inline {
-  --font-heading: var(--font-merriweather), Georgia, "Times New Roman", serif;
-  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: var(--font-newsreader), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-source-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 @layer base {
@@ -191,8 +191,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        heading: ['var(--font-merriweather)', 'Georgia', 'serif'],
-        body: ['var(--font-inter)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-newsreader)', 'Georgia', 'serif'],
+        body: ['var(--font-source-sans)', 'system-ui', 'sans-serif'],
       },
     },
   },
@@ -209,10 +209,14 @@ With v3, put the `@layer base` rules from §3.1 (minus `@theme`) in `globals.css
 
 ### 4.1 Families
 
+The reference preview's editorial serif and restrained warm surfaces informed the
+Newsreader/Source Sans 3 pairing. Keep the approved Good Hope Manor brand colors;
+use existing warm neutral and terracotta-tint tokens rather than rebranding.
+
 | Role | Family | Why |
 | --- | --- | --- |
-| Headings (H1–H4) | **Merriweather**, bold 700 (serif) | Sturdy, large x-height, holds up at low vision; conveys heritage and warmth. Avoid high-contrast serifs with hairlines (e.g. Playfair Display) because thin strokes disappear for some older readers |
-| Body, UI | **Inter** (variable), 400–700 (sans-serif) | Open apertures, clear numerals for phone numbers |
+| Headings (H1–H4) | **Newsreader**, 400–700 (serif) | Editorial warmth with readable, sturdy forms at large sizes |
+| Body, UI | **Source Sans 3**, 400–700 (sans-serif) | Open forms and clear UI text and numerals |
 
 Load through `next/font/google` (self-hosted at build). Budget: ≤ 2 families, ≤ 4 font files. Swapping families is allowed if they keep a large x-height, open apertures and weights 400–700; record the swap in 06-MEMORY.
 
@@ -289,7 +293,7 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 | Part | Spec |
 | --- | --- |
 | Container | `bg-neutral-surface shadow-sm` (both rows) |
-| Brand name | Merriweather 700, `text-brand-primary`, links to Home |
+| Brand name | Newsreader 700, `text-brand-primary`, links to Home |
 | Nav link | `inline-flex items-center min-h-11 px-3 text-lg font-medium text-typography-primary hover:text-brand-primary` |
 | Active link | `font-bold border-b-[3px] border-brand-primary` + `aria-current="page"` |
 | Phone link | `text-brand-secondary font-semibold min-h-11`, `tel:+19546772900` |
@@ -423,6 +427,7 @@ Section order for each route. Reshma's wireframes override layout details.
 | Alt text | Describe content and relevance. Good: "Residents and a caregiver painting at a table in the arts and crafts room." Bad: "image of people", "photo1.webp" |
 | Decorative | Backgrounds and ornamental shapes use `alt=""` |
 | Missing photo | Neutral block (`bg-brand-secondary-tint`) containing visible text `[PHOTO NEEDED: description]` |
+| Concept illustrations | Original illustrations may depict general activity ideas when approved; identify them as illustrations, not photographs or evidence of activities available at Good Hope Manor |
 
 ---
 
