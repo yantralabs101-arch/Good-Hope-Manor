@@ -96,18 +96,16 @@
 }
 
 .home-hero-backdrop {
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  -webkit-mask-image: radial-gradient(
-    ellipse at 38% 50%,
-    #000 48%,
+  --home-hero-backdrop-mask: radial-gradient(
+    ellipse 54% 56% at 48% 50%,
+    #000 0%,
+    #000 42%,
     transparent 100%
   );
-  mask-image: radial-gradient(
-    ellipse at 38% 50%,
-    #000 48%,
-    transparent 100%
-  );
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  -webkit-mask-image: var(--home-hero-backdrop-mask);
+  mask-image: var(--home-hero-backdrop-mask);
 }
 
 .care-connection-overlay {
@@ -193,18 +191,16 @@
   }
 
   .home-hero-backdrop {
-    -webkit-backdrop-filter: blur(1.5px);
-    backdrop-filter: blur(1.5px);
-    -webkit-mask-image: radial-gradient(
-      ellipse at 32% 50%,
-      #000 44%,
+    --home-hero-backdrop-mask: radial-gradient(
+      ellipse 54% 56% at 50% 50%,
+      #000 0%,
+      #000 40%,
       transparent 100%
     );
-    mask-image: radial-gradient(
-      ellipse at 32% 50%,
-      #000 44%,
-      transparent 100%
-    );
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    -webkit-mask-image: var(--home-hero-backdrop-mask);
+    mask-image: var(--home-hero-backdrop-mask);
   }
 
   .home-hero-heading {
@@ -227,8 +223,16 @@
 
 @media (max-width: 639px) {
   .home-hero-backdrop {
-    -webkit-backdrop-filter: blur(1px);
-    backdrop-filter: blur(1px);
+    --home-hero-backdrop-mask: radial-gradient(
+      ellipse 54% 56% at 48% 50%,
+      #000 0%,
+      #000 40%,
+      transparent 100%
+    );
+    -webkit-backdrop-filter: blur(1.5px);
+    backdrop-filter: blur(1.5px);
+    -webkit-mask-image: var(--home-hero-backdrop-mask);
+    mask-image: var(--home-hero-backdrop-mask);
   }
 
   .home-hero-heading {
