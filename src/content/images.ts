@@ -4,7 +4,14 @@ import diningRoomRed from "../../assets/optimized/dining-room-red.webp";
 import livingRoom2 from "../../assets/optimized/living-room-2.webp";
 import livingRoom3 from "../../assets/optimized/living-room-3.webp";
 import washingCloset from "../../assets/optimized/washing-closet.webp";
+import gardenLaughter from "../../assets/optimized/garden-laughter.webp";
+import careConversation from "../../assets/optimized/warm-garden-caregiving-conversation.webp";
+import rosePetalUpperLeft from "../../assets/optimized/rose-petal-upper-left.webp";
+import rosePetalLowerRight from "../../assets/optimized/rose-petal-lower-right.webp";
+import goodHopeManorLogo from "../../assets/brand/good-hope-manor-logo.jpg";
 import type { CommunityPhoto, LifeGallerySection } from "@/types/content";
+
+export { goodHopeManorLogo, rosePetalLowerRight, rosePetalUpperLeft };
 
 const mainLivingRoom: CommunityPhoto = {
   id: "main-living-room",
@@ -48,15 +55,27 @@ const bathroom: CommunityPhoto = {
   src: washingCloset,
 };
 
-export const homeHeroPhoto: CommunityPhoto = {
-  ...mainLivingRoom,
-  id: "home-living-room",
+export const homeHeroBackground: CommunityPhoto = {
+  id: "home-garden-background",
+  title: "People laughing together in a garden",
+  alt: "Three older adults laughing together in a garden.",
+  src: gardenLaughter,
+};
+
+export const careConnectionBackground: CommunityPhoto = {
+  id: "care-connection-background",
+  title: "Caregiver and older woman sharing a moment in a garden",
+  alt: "Illustrative image of an older woman sharing a joyful moment with a caregiver in a garden.",
+  src: careConversation,
 };
 
 export const communityPhotos: CommunityPhoto[] = [
   mainLivingRoom,
   firstDiningRoom,
   bedroomPhoto,
+  secondLivingRoom,
+  secondDiningRoom,
+  bathroom,
 ];
 
 export const lifeGallery: LifeGallerySection[] = [

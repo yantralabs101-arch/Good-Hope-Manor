@@ -1,19 +1,29 @@
 import { site } from "@/content/site";
-import { homeHeroPhoto } from "@/content/images";
+import { homeHeroBackground } from "@/content/images";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { CommunityPhotoImage } from "@/components/ui/CommunityPhotoImage";
 import { Container } from "@/components/ui/Container";
 import { pageCopy } from "@/content/pages";
 
 export function HomeHero() {
   return (
-    <section className="py-8 md:py-12 lg:py-16">
+    <section className="relative isolate overflow-hidden bg-neutral-base py-8 md:py-12 lg:py-16">
+      <div
+        aria-label={homeHeroBackground.alt}
+        className="absolute inset-0 -z-10 bg-cover bg-[position:50%_42%] sm:bg-[position:50%_48%]"
+        role="img"
+        style={{ backgroundImage: `url("${homeHeroBackground.src.src}")` }}
+      />
+      <div aria-hidden="true" className="home-hero-wash absolute inset-0 -z-10" />
       <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
-        <div className="lg:col-span-5">
-          <h1 className="font-heading text-4xl leading-tight text-brand-primary lg:text-5xl">
+        <div className="relative isolate p-6 motion-safe:animate-[home-hero-reveal_200ms_ease-out_both] sm:p-8 lg:col-span-5 lg:p-9">
+          <div
+            aria-hidden="true"
+            className="home-hero-backdrop pointer-events-none absolute inset-0 -z-10"
+          />
+          <h1 className="home-hero-heading font-heading text-4xl leading-tight text-brand-primary lg:text-5xl">
             A Place to Call Home.
           </h1>
-          <p className="mt-5 max-w-prose text-xl leading-relaxed">
+          <p className="home-hero-introduction mt-4 max-w-prose font-heading text-2xl font-medium leading-relaxed tracking-[0.01em] text-white sm:mt-5">
             {pageCopy.home.introduction}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -27,13 +37,6 @@ export function HomeHero() {
               <span>Call {site.phone.display}</span>
             </a>
           </div>
-        </div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-7">
-          <CommunityPhotoImage
-            eager
-            photo={homeHeroPhoto}
-            sizes="(max-width: 1023px) 100vw, 58vw"
-          />
         </div>
       </Container>
     </section>

@@ -1,20 +1,29 @@
 import { TextLink } from "@/components/ui/TextLink";
 import { Section } from "@/components/ui/Section";
+import { CornerPetalBackground } from "@/components/sections/CornerPetalBackground";
 import { pageCopy } from "@/content/pages";
 
 export function CareApproach() {
   return (
-    <Section className="bg-brand-secondary-tint">
-      <div className="mx-auto max-w-3xl">
-        <h2 className="font-heading text-3xl text-typography-primary lg:text-4xl">
-          {pageCopy.home.careApproachHeading}
-        </h2>
-        <p className="mt-5">
-          {pageCopy.home.careApproach}
-        </p>
-        <TextLink className="mt-5 inline-flex min-h-11 items-center" href="/services/">
-          Explore our services
-        </TextLink>
+    <Section className="corner-petal-section relative isolate overflow-hidden bg-neutral-base">
+      <CornerPetalBackground />
+      <div className="mx-auto grid max-w-6xl gap-7 md:gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-center lg:gap-16">
+        <div className="max-w-xl border-l-2 border-brand-accent pl-5 sm:pl-7">
+          <h2 className="font-heading text-3xl leading-tight text-typography-primary sm:text-4xl lg:text-5xl">
+            {pageCopy.home.careApproachHeading}
+          </h2>
+        </div>
+        <div className="max-w-2xl">
+          <p className="text-lg leading-relaxed md:text-xl">
+            {pageCopy.home.careApproach}
+          </p>
+          <TextLink
+            className="mt-7 inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-4 motion-safe:transition-colors"
+            href="/services/"
+          >
+            Explore our services
+          </TextLink>
+        </div>
       </div>
     </Section>
   );

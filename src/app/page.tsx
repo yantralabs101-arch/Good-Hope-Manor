@@ -1,4 +1,5 @@
 import { CareApproach } from "@/components/sections/CareApproach";
+import { CornerPetalBackground } from "@/components/sections/CornerPetalBackground";
 import { CommunityLifeTeaser } from "@/components/sections/CommunityLifeTeaser";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { HomeHero } from "@/components/sections/HomeHero";
@@ -18,7 +19,8 @@ export default function HomePage() {
   return (
     <>
       <HomeHero />
-      <section className="bg-neutral-surface py-12 md:py-16">
+      <section className="corner-petal-section relative isolate overflow-hidden bg-neutral-base py-12 md:py-16">
+        <CornerPetalBackground />
         <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
           <h2 className="font-heading text-3xl text-brand-primary lg:text-4xl">
             {pageCopy.home.brandPromiseHeading}

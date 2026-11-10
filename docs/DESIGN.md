@@ -94,7 +94,7 @@ Thresholds: **4.5:1** = AA text · **7:1** = AAA text · **3:1** = non-text UI (
 4. Primary CTA = `brand-primary` background with white bold text. Only **one** primary CTA is emphasised per viewport where possible.
 5. On the dark footer (`brand-secondary`), buttons use the **inverted** style (white background, `brand-secondary` text), not crimson (crimson on denim is muddy).
 6. Errors and success always include text and an icon.
-7. Alternate section backgrounds between `neutral-base` and `brand-secondary-tint` to chunk long pages. No gradients.
+7. Alternate section backgrounds between `neutral-base` and `brand-secondary-tint` to chunk long pages. Use a subtle, layered brand-colour gradient only as the homepage hero photograph overlay.
 
 ---
 
@@ -435,7 +435,7 @@ Section order for each route. Reshma's wireframes override layout details.
 
 **Icons:** inline SVG components, 24px, 2px stroke, `currentColor`. Set (≈ 14): phone, calendar, home, heart, shield, utensils (dining), book (library), scissors (salon), palette (arts), map-pin, menu, close, check, alert, star. Always paired with a visible text label (decorative `aria-hidden="true"`). No icon-only buttons.
 
-**Motion:** the only motion is the primary button lift and 150 ms colour/brightness transitions, both `motion-safe`. No parallax, auto-scroll, auto-play, carousels, or entrance animations. Menu open/close is instant.
+**Motion:** motion is limited to the primary button lift and 150 ms colour/brightness transitions, both `motion-safe`, plus a single 200 ms `motion-safe` entrance reveal on the homepage hero. No parallax, auto-scroll, auto-play, or carousels. Menu open/close is instant.
 
 ---
 

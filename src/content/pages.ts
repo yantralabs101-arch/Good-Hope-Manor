@@ -2,7 +2,7 @@ export const pageCopy = {
   home: {
     eyebrow: "Assisted living in Oakland Park, Florida",
     introduction:
-      "For older adults and families weighing the next step: explore Good Hope Manor's listed services, see shared spaces, and speak directly with the team.",
+      "Discover a welcoming place to call home. Explore our services and shared spaces, and connect with our team to learn more about life at Good Hope Manor.",
     brandPromise:
       "Choosing a home and support for yourself or someone you love brings important questions. Good Hope Manor is an assisted living community in Oakland Park, Florida, offering personalized care, memory support, and a family-like environment. Explore the services and spaces shown here, then call to ask what matters to you.",
     brandPromiseHeading: "Care is personal. The questions are, too.",
