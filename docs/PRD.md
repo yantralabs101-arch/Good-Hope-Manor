@@ -124,7 +124,7 @@ Plus non-page outputs: `/sitemap.xml`, `/robots.txt`, custom `404`.
 | --- | --- |
 | Main nav order | Home · About Us · Services · Life at Good Hope · For Families · Reviews · Contact |
 | Utility row (desktop ≥ 1024px) | Phone number as `tel:` link + **Schedule a Tour** primary button, above the main nav row |
-| Mobile (< 1024px) | Top bar: logo + a button labelled **"Menu"** (text, not just a hamburger icon). Menu opens a full-width panel listing all 7 links as large targets. A **sticky bottom bar** shows "Call" and "Schedule a Tour" |
+| Mobile (< 1024px) | Top bar: wordmark + a button labelled **"Menu"** (text, not just a hamburger icon). Menu opens a right-side drawer listing all 7 links as large targets, traps keyboard focus, closes after navigation or Escape, and includes the tour CTA. A **sticky bottom bar** shows "Call" and "Schedule a Tour" |
 | Current page | `aria-current="page"` plus a visual marker (bold + 3px underline) — never colour alone |
 | Dropdowns | **None.** Hierarchy is one level deep |
 | Breadcrumbs | On every page except Home: `Home › Page name` |

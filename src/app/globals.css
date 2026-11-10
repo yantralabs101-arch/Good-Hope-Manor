@@ -20,6 +20,13 @@
 }
 
 @layer base {
+  :root {
+    --action-background: var(--color-brand-primary);
+    --action-foreground: var(--color-neutral-surface);
+    --action-hover-background: var(--color-brand-secondary);
+    --action-hover-foreground: var(--color-neutral-surface);
+  }
+
   html {
     color-scheme: light;
     scroll-padding-bottom: 6rem;
@@ -51,5 +58,96 @@
   .on-dark
     :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline-color: var(--color-neutral-surface);
+  }
+
+  .on-dark {
+    --action-background: var(--color-neutral-surface);
+    --action-foreground: var(--color-brand-primary);
+    --action-hover-background: var(--color-neutral-base);
+    --action-hover-foreground: var(--color-brand-primary);
+  }
+
+  .on-dark :where(a:not(.button-control)) {
+    color: var(--color-neutral-surface);
+  }
+
+  .button-primary {
+    border-color: var(--action-background);
+    background-color: var(--action-background);
+    color: var(--action-foreground);
+  }
+
+  .button-primary:hover:not(:disabled) {
+    border-color: var(--action-hover-background);
+    background-color: var(--action-hover-background);
+    color: var(--action-hover-foreground);
+  }
+
+  .button-secondary,
+  .button-inverted {
+    border-color: var(--color-brand-secondary);
+    background-color: var(--color-neutral-surface);
+    color: var(--color-brand-secondary);
+  }
+
+  .button-secondary:hover:not(:disabled),
+  .button-inverted:hover:not(:disabled) {
+    background-color: var(--color-brand-secondary-tint);
+  }
+
+  .button-outline {
+    border-color: var(--color-brand-secondary);
+    background-color: transparent;
+    color: var(--color-brand-secondary);
+  }
+
+  .button-outline:hover:not(:disabled) {
+    background-color: var(--color-brand-secondary);
+    color: var(--color-neutral-surface);
+  }
+
+  .button-ghost {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--color-brand-secondary);
+  }
+
+  .button-ghost:hover:not(:disabled) {
+    background-color: var(--color-brand-secondary-tint);
+  }
+
+  .on-dark .button-outline,
+  .on-dark .button-ghost {
+    border-color: var(--color-neutral-surface);
+    color: var(--color-neutral-surface);
+  }
+
+  .on-dark .button-outline:hover:not(:disabled),
+  .on-dark .button-ghost:hover:not(:disabled) {
+    background-color: var(--color-neutral-surface);
+    color: var(--color-brand-secondary);
+  }
+
+  .button-control:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+
+  .nav-pill {
+    transition: color 150ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .button-control {
+    transition: color 150ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      background-color 150ms cubic-bezier(0.22, 0.61, 0.36, 1),
+      border-color 150ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-pill,
+  .button-control {
+    transition: none;
   }
 }

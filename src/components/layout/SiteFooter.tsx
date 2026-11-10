@@ -7,7 +7,7 @@ import { pageCopy } from "@/content/pages";
 
 export function SiteFooter() {
   return (
-    <footer className="on-dark bg-brand-secondary py-12 text-neutral-surface">
+    <footer className="on-dark bg-brand-primary py-12 text-neutral-surface">
       <Container>
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
           <div>

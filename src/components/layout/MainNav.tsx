@@ -9,7 +9,7 @@ export function MainNav() {
   return (
     <nav aria-label="Primary" className="hidden lg:block">
       <NavLinkList
-        className="flex flex-wrap items-center justify-end gap-2"
+        className="flex flex-nowrap items-center gap-0.5 rounded-full bg-neutral-base p-1"
         currentPath={pathname}
       />
     </nav>

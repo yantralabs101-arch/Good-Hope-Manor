@@ -1,6 +1,6 @@
 # 06 — Memory: Project State and Handoff Tracking
 
-> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-10-10
+> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-10-17
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -33,7 +33,7 @@
 | Domain | *(unknown — OQ-01)* |
 | Form endpoint | *(not created — P0-05)* |
 | Pinned versions | Node 22.19.0 (`.nvmrc`); Next.js 16.4.0; React 19.3.0; Tailwind CSS 4.3.3; TypeScript 5.9.3 |
-| Last updated | 2026-10-15 |
+| Last updated | 2026-10-17 |
 
 ---
 
@@ -55,6 +55,7 @@
 
 ### 3.1 Done
 
+- [x] Refined the shared visual system with pill buttons and navigation, a keyboard-contained mobile drawer, a brand-secondary hero panel and CTA band, and scoped dark-theme button inversion; kept the approved palette, typography, content, and images unchanged
 - [x] Kickoff meeting (Sept 26)
 - [x] Client information, brand positioning and page structure captured (Sept 27)
 - [x] Architecture pivoted to Next.js + Tailwind (Oct 4)
@@ -134,6 +135,7 @@ Tracked in 01-PRD §9 (CI-01 – CI-12). Update statuses here when items arrive:
 
 | ID | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- | --- |
+| D-010 | 2026-10-17 | Adopted pill-shaped actions and navigation, a right-side mobile drawer, and maroon hero/utility/CTA/footer surfaces with a subtle white breeze-block motif in the hero image area on desktop and reserved mobile hero space; retained existing blue for link and control accents; no colors, photos, or business copy were added | Apply the supplied interaction and layout direction while using only Good Hope Manor's approved palette and supplied images | Aditya |
 | D-009 | 2026-10-10 | Adopted Newsreader headings and Source Sans 3 body text, and added original conceptual activity illustrations with an explicit disclosure; retained the documented brand palette and separated concepts from authentic supplied photography | Bring the user-approved reference site's editorial warmth into the site without implying unverified facility details or misrepresenting images | Aditya |
 | D-008 | 2026-10-10 | Replaced visible placeholders with source-grounded copy, optimized supplied unwatermarked room photos, and a Google Maps search fallback; did not invent review text or an official profile URL | Show available client material while preserving factual accuracy and static export | Aditya |
 | D-007 | 2026-10-10 | Implemented the Phase 1 MVP on `PR/alpha-mvp-website-ad`, branched from `PR/docs-assets`; client-dependent copy and photos remain explicit placeholders *(superseded by D-008)* | Do not invent care claims or publish unapproved imagery; keep static export and client-side content structure | Aditya |
@@ -181,6 +183,7 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-10-17 | Aditya (with Copilot) | Refined shared buttons, desktop navigation and the mobile menu into pill controls; added a focus-contained right-side drawer with close-on-navigation and scroll locking; changed dark hero, utility, CTA and footer surfaces to approved maroon and added a subtle white breeze-block pattern in the hero image area on desktop and in reserved mobile hero space. Blue remains as a supporting text/control token. Added browser coverage for maroon surfaces, dark-theme CTA inversion, the motif at mobile and desktop widths, and reduced motion. `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:a11y` (8), and `npm run test:e2e` (12) pass. | `README.md`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/MEMORY.md`, `src/app/globals.css`, `src/components/ui/{BreezeBlockPattern,Button,ButtonLink}.tsx`, `src/components/layout/{MainNav,MobileMenu,NavLinkList,SiteHeader,SiteFooter,StickyMobileBar}.tsx`, `src/components/sections/{CtaBand,HomeHero}.tsx`, `tests/navigation.spec.ts` | Review visual direction and resolve remaining client confirmations before production |
 | 2026-10-15 | Aditya (with Copilot) | Removed repeated brand suffixes from page titles; added Open Graph/Twitter metadata and LocalBusiness JSON-LD from `site.ts` with empty URL omitted; added a build warning when `NEXT_PUBLIC_SITE_URL` is unset; added WCAG 2.2 axe tags; added in-flight form state and duplicate-submit protection; measured Contact at 375×667 and confirmed its phone link is below the first viewport, so a call-only sticky mobile action is now shown there. `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:a11y` (8), and `npm run test:e2e` (11) pass. | `src/app/layout.tsx`, `src/lib/metadata.ts`, `src/content/metadata.ts`, `src/content/form.ts`, `src/components/layout/StickyMobileBar.tsx`, `src/components/sections/ContactForm.tsx`, `next.config.ts`, `tests/a11y.spec.ts`, `tests/contact-form.spec.ts`, `tests/navigation.spec.ts`, `docs/MEMORY.md` | Set the verified production URL before release; continue open client confirmations and Lighthouse tuning |
 | 2026-10-10 | Aditya (with Copilot) | Reworked family-facing copy and image descriptions, added three disclosed conceptual activity illustrations, and adopted Newsreader / Source Sans 3 typography based on the accessible Vercel reference; updated design, rules, README and test coverage. `npm run lint`, `npm run typecheck`, `npm run check:content`, `npm run build`, and all 16 Playwright tests pass. Two Lighthouse runs: Accessibility/SEO 100 on every route; Home Performance 92 and 94; all other routes passed ≥95 on the latest run (Services was 94 on the first). Fixed the test to check the actual disclosure text. | `README.md`, `docs/DESIGN.md`, `docs/MEMORY.md`, `docs/RULES.md`, `assets/illustrations/**`, `scripts/optimize-images.mjs`, `src/**`, `tests/navigation.spec.ts` | Tune variable Home mobile LCP; complete manual accessibility/cross-browser checks and resolve client confirmations |
 | 2026-10-10 | Aditya (with Copilot) | Built the seven-route Next.js static MVP, shared accessible layout, form and fallback, content placeholders, CI/tests and helper scripts; Lighthouse preview now serves gzip. Lint/typecheck/build pass; prior Playwright runs passed (8 a11y, 6 e2e). Lighthouse: Accessibility/SEO 100; Performance Home 92, Contact 93, other routes 95–96. | Root project config, `src/**`, `tests/**`, `scripts/**`, `.github/workflows/ci.yml`, `README.md`, `AGENTS.md`, `docs/MEMORY.md` | Tune Home/Contact LCP and blocking time to meet ≥95; then finish manual QA and gather client inputs |

@@ -1,13 +1,50 @@
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
+export type ButtonVariant =
+  | "primary"
+  | "secondary"
+  | "outline"
+  | "inverted"
+  | "ghost";
+export type ButtonSize = "default" | "large";
+
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   children: ReactNode;
+  variant?: ButtonVariant;
+  size?: ButtonSize;
 };
 
-export function Button({ children, className = "", ...props }: ButtonProps) {
+const variantClasses: Record<ButtonVariant, string> = {
+  primary: "button-primary",
+  secondary: "button-secondary",
+  outline: "button-outline",
+  inverted: "button-inverted",
+  ghost: "button-ghost",
+};
+
+const sizeClasses: Record<ButtonSize, string> = {
+  default: "min-h-12 px-6 py-3 text-lg",
+  large: "min-h-14 px-7 py-3 text-xl",
+};
+
+export function buttonClassName(
+  variant: ButtonVariant,
+  size: ButtonSize,
+  className: string,
+) {
+  return `button-control inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full border-2 font-semibold ${variantClasses[variant]} ${sizeClasses[size]} ${className}`;
+}
+
+export function Button({
+  children,
+  className = "",
+  size = "default",
+  variant = "primary",
+  ...props
+}: ButtonProps) {
   return (
     <button
-      className={`inline-flex min-h-12 items-center justify-center rounded-lg bg-brand-primary px-6 py-3 text-lg font-semibold text-neutral-surface motion-safe:transition motion-safe:duration-150 motion-safe:hover:-translate-y-1 hover:brightness-90 ${className}`}
+      className={buttonClassName(variant, size, className)}
       {...props}
     >
       {children}
