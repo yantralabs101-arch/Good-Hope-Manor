@@ -4,13 +4,15 @@ import { expect, test } from "@playwright/test";
 const routes = [
   { path: "/", label: "Home" },
   { path: "/about/", label: "About Us" },
-  { path: "/services/", label: "Services" },
+  { path: "/services/", label: "Care & Services" },
   { path: "/life/", label: "Life at Good Hope" },
   { path: "/families/", label: "For Families" },
   { path: "/reviews/", label: "Reviews" },
+  { path: "/referrals/", label: "Referral Partners" },
   { path: "/contact/", label: "Contact" },
 ];
 const pagePaths = routes.map((route) => route.path);
+const allPagePaths = [...pagePaths, "/privacy/", "/accessibility/"];
 
 test("marks the current desktop navigation link on every route", async ({
   page,
@@ -48,7 +50,7 @@ test("sub-pages include a breadcrumb with the current page", async ({ page }) =>
   await page.goto("/services/");
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(breadcrumb.getByRole("link", { name: "Home" })).toBeVisible();
-  await expect(breadcrumb.getByText("Services")).toHaveAttribute(
+  await expect(breadcrumb.getByText("Care & Services")).toHaveAttribute(
     "aria-current",
     "page",
   );
@@ -115,7 +117,7 @@ test("LocalBusiness JSON-LD contains configured site facts and omits empty field
     telephone: "+19546772900",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "2251 NW 29th Court",
+      streetAddress: "2251 NW 29th Ct.",
       addressLocality: "Oakland Park",
       addressRegion: "FL",
       postalCode: "33311",
@@ -126,9 +128,9 @@ test("LocalBusiness JSON-LD contains configured site facts and omits empty field
 
 test("home and life pages display loaded supplied photos", async ({ page }) => {
   await page.goto("/");
-  const heroBackground = page.getByRole("img", {
-    name: "Three older adults laughing together in a garden.",
-  });
+  const heroBackground = page.locator(
+    'div[role="img"][aria-label="A living room with sofas, armchairs, and a bookcase."]',
+  );
   await expect(heroBackground).toBeVisible();
   const backgroundUrl = await heroBackground.evaluate((element) => {
     const match = getComputedStyle(element).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
@@ -153,10 +155,7 @@ test("home and life pages display loaded supplied photos", async ({ page }) => {
     .toBe(true);
 
   await page.goto("/life/");
-  await expect(page.locator("main img")).toHaveCount(9);
-  await expect(
-    page.getByText(/conceptual illustrations, not photographs of Good Hope Manor/),
-  ).toBeVisible();
+  await expect(page.locator("main img")).toHaveCount(6);
   await expect(page.locator("main img[alt='']")).toHaveCount(0);
   await expect
     .poll(() =>
@@ -175,9 +174,9 @@ test("home and life pages display loaded supplied photos", async ({ page }) => {
 test("homepage hero background covers the section at responsive widths", async ({
   page,
 }) => {
-  const heroBackground = page.getByRole("img", {
-    name: "Three older adults laughing together in a garden.",
-  });
+  const heroBackground = page.locator(
+    'div[role="img"][aria-label="A living room with sofas, armchairs, and a bookcase."]',
+  );
 
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -193,32 +192,31 @@ test("homepage hero background covers the section at responsive widths", async (
   }
 });
 
-test("care and connection section uses its illustrative image responsively", async ({
+test("home feature section presents client-approved text responsively", async ({
   page,
 }) => {
   const section = page.getByRole("region", {
-    name: "Care and connection, considered together",
-  });
-  const background = section.getByRole("img", {
-    name: "Illustrative image of an older woman sharing a joyful moment with a caregiver in a garden.",
+    name: "Why Families Choose Good Hope Manor",
   });
 
   await page.goto("/");
 
-  for (const [width, position, blur] of [
-    [1440, "52% 48%", "blur(4px)"],
-    [768, "53% 48%", "blur(4px)"],
-    [390, "50% 48%", "blur(3px)"],
-    [320, "50% 48%", "blur(3px)"],
-  ] as const) {
+  for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(section).toBeVisible();
-    await expect(background).toHaveCSS("object-fit", "cover");
-    await expect(background).toHaveCSS("object-position", position);
-    await expect(background).toHaveCSS("filter", blur);
+    await expect(section.getByRole("img")).toHaveCount(0);
     await expect(
-      section.getByText("Illustrative image", { exact: true }),
-    ).toHaveCount(0);
+      section.getByRole("heading", { name: "Long-Tenured Staff" }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", {
+        name: "Table-Service Dining",
+        exact: true,
+      }).first(),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("heading", { name: "Meaningful Activities" }),
+    ).toBeVisible();
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
@@ -234,7 +232,7 @@ test("family care approach has a clear responsive editorial layout", async ({
     .locator("section")
     .filter({
       has: page.getByRole("heading", {
-        name: "Start with what your family needs to know",
+        name: "Personalized Assisted Living",
       }),
     });
 
@@ -244,12 +242,12 @@ test("family care approach has a clear responsive editorial layout", async ({
 
     await expect(
       section.getByRole("heading", {
-        name: "Start with what your family needs to know",
+        name: "Personalized Assisted Living",
       }),
     ).toBeVisible();
-    await expect(section.locator("p")).toBeVisible();
+    await expect(section.locator("p").first()).toBeVisible();
     await expect(
-      section.getByRole("link", { name: "Explore our services" }),
+      section.getByRole("link", { name: "Explore Care & Services" }),
     ).toHaveAttribute("href", "/services/");
 
     const columnCount = await section
@@ -278,14 +276,14 @@ test("the two editorial sections preserve the rose-petal corners responsively", 
       .locator("section")
       .filter({
         has: page.getByRole("heading", {
-          name: "Care is personal. The questions are, too.",
+          name: "Family Owned. Personally Committed.",
         }),
       }),
     page
       .locator("section")
       .filter({
         has: page.getByRole("heading", {
-          name: "Start with what your family needs to know",
+          name: "Personalized Assisted Living",
         }),
       }),
   ];
@@ -304,7 +302,7 @@ test("the two editorial sections preserve the rose-petal corners responsively", 
     for (const section of sections) {
       const upperLeftPetal = section.locator("img.rose-petal-upper-left");
       const lowerRightPetal = section.locator("img.rose-petal-lower-right");
-      const heading = section.getByRole("heading");
+      const heading = section.getByRole("heading").first();
 
       await section.scrollIntoViewIfNeeded();
       await expect(upperLeftPetal).toHaveAttribute(
@@ -533,7 +531,7 @@ test("community photo gallery has no serious accessibility violations", async ({
 test("all routes render without visible content placeholders", async ({
   page,
 }) => {
-  for (const path of pagePaths) {
+  for (const path of allPagePaths) {
     await page.goto(path);
     await expect(page.locator("body")).not.toContainText(
       /\[(?:CONTENT|PHOTO) NEEDED:|client approval needed/i,

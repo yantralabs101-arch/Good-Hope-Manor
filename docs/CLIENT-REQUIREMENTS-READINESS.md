@@ -1,69 +1,69 @@
 # Client Requirements — Website Readiness
 
-**Assessment date:** 2026-11-22  
-**Source reviewed:** Client-provided `Updated Good Hoep Manor website matters (Verified).docx`  
-**Scope:** Current public website only. The previously discussed login and document portal are deferred and are not assessed here.
+- **Assessment date:** 2026-11-22
+- **Source reviewed:** Client-provided `Updated Good Hoep Manor website matters (Verified).docx` and verified public reference pages
+- **Scope:** Current public website only. The previously discussed Documents page and role-based login/admin portal remain deferred and are not assessed here.
 
 ## Summary
 
-**Readiness: Not ready for client-brief sign-off or production release.**
+**Implementation status: the identified client-brief gaps have been addressed. Production readiness: pending client approvals and release configuration.**
 
-The current site has a working seven-page structure, and all 26 existing Playwright tests pass after upgrading Next.js to 16.4.6. Lint, typecheck, static build, accessibility, and placeholder checks also pass. However, several explicit client requests are not represented in the source: the Referral Partners page, the three supplied review quotes, the requested site-wide license disclosure and footer links, and client-provided contact details beyond the phone/address. The current public routes also do not include Privacy Policy or Accessibility pages. Client review is needed for regulatory wording, address formatting, review authorization, and image authenticity.
+The public site now has ten statically exported routes. It includes the Referral Partners, Privacy Policy and Accessibility pages; supplied service, dining, contact, footer and review content; client-requested qualifications; and new client-specific Playwright checks. Generated garden/caregiver imagery and conceptual activity illustrations are no longer rendered. No Documents page, login, or admin portal has been added.
+
+The current automated gates pass: lint, typecheck, build, 35 Playwright tests, 11 axe checks, and the content-placeholder check. These results establish implementation and automated behavior, not client acceptance. Regulatory-sensitive wording, contact details, photo/review permissions, manual accessibility, hosting/domain and form endpoint still require review or configuration. The production dependency audit was clear in the prior audit; the full development dependency audit reported findings and has not been rerun for this implementation pass.
 
 ## Status definitions
 
-- **PASS** — verified in the current repository or by a completed automated check.
-- **FAIL** — a requested item is absent or conflicts with the brief and needs rework, content, or a new route.
-- **MANUAL REVIEW** — requires client approval, visual inspection, source comparison, or regulatory review; it cannot be established from code alone.
-- **BLOCKED / NOT RUN** — an automated check could not run or was not attempted.
+- **PASS** — implemented and verified in current source or by a completed automated check.
+- **MANUAL REVIEW** — requires client approval, visual/source comparison, regulatory review, or hands-on testing.
+- **FOLLOW-UP** — technical/release action remains; it is not a missing client-content implementation.
+- **FAIL** — a requirement is absent or conflicts with the client brief and needs rework. No remaining implementation failures were identified in this pass.
 
 ## Automated checks performed
 
 | Check | Result | Output / limitation |
 |---|---|---|
-| Next.js security update | **PASS** | With approval, updated the manifest and lockfile to Next.js 16.4.6. `npm ls next --depth=0` and `npx next --version` confirm 16.4.6. The prior installed package was 16.4.0 despite the manifest specifying 16.4.4. |
-| `npm test` | **PASS** | 26 Playwright tests passed, including route accessibility, navigation, contact form, image loading, responsive behavior, and placeholder checks. |
-| `npm run test:a11y` | **PASS** | 8 route-level axe tests passed, including the not-found page. |
-| `npm run lint` | **PASS** | ESLint completed successfully after the upgrade. An earlier concurrent invocation had a transient `ENOENT` while enumerating `test-results`; the standalone rerun passed. |
-| `npm run typecheck` | **PASS** | `tsc --noEmit` completed successfully. The pretypecheck image optimization script also completed. |
-| `npm run build` | **PASS** | Next.js 16.4.6 compiled and generated a static export for the existing routes. The build warns that `NEXT_PUBLIC_SITE_URL` is unset, so canonical and absolute social metadata are omitted. |
-| `npm run check:content` | **PASS** | “No content or photo placeholders found in src/content.” This checks placeholder markers only; it does not verify client accuracy or legal approval. |
-| `npm audit --omit=dev --json` | **PASS** | No production dependency vulnerabilities were reported. |
-| `npm audit --json` | **FAIL — follow-up needed** | 9 dependency findings remain in the full dependency tree: 8 moderate and 1 high, in development/transitive dependencies. The high finding is in `zod`; audit reports fixes available. No blanket audit fix was run as part of this focused task. |
-| Runtime version | **MANUAL / FOLLOW-UP** | Verification ran on Node 22.18.0, while `.nvmrc` pins 22.19.0. npm also reported an engine warning because Lighthouse 13.5.0 requires Node `>=22.19`. Repeat checks on the pinned runtime when available. |
-
-No client-specific automated test suite exists yet. The repository's current Playwright tests cover navigation, the contact form, images, responsive behavior, placeholders, and axe accessibility checks, but they do not assert the client brief's new content requirements.
+| `npm run lint` | **PASS** | ESLint completed successfully. |
+| `npm run typecheck` | **PASS** | TypeScript check completed; image processing ran as part of the project workflow. |
+| `npm run build` | **PASS** | Next.js 16.4.6 generated a static export for all 10 public routes. `NEXT_PUBLIC_SITE_URL` is unset, so canonical and absolute social/sitemap URLs are omitted. |
+| `npm test` | **PASS** | 35 Playwright tests passed, including client-content, navigation, form, image and responsive checks. |
+| `npm run test:a11y` | **PASS** | 11 axe checks passed across the public routes and not-found page. This is automated testing, not a manual accessibility audit. |
+| `npm run check:content` | **PASS** | No content/photo placeholders found in `src/content`; this does not certify factual accuracy or legal approval. |
+| Production dependency audit | **PASS, prior audit** | The last recorded `npm audit --omit=dev` reported no production dependency vulnerabilities; this was not rerun in this implementation pass. |
+| Full dependency audit | **FOLLOW-UP** | The prior full audit reported 9 development/transitive findings (8 moderate, 1 high, including `zod`). Not rerun here; review and resolve with a compatible, deliberate update. |
+| Node runtime | **FOLLOW-UP** | Checks ran with Node 22.18.0; `.nvmrc` pins 22.19.0. Repeat release gates on the pinned version. |
+| Lighthouse | **NOT RUN on current 10-route build** | Previous scores are historical and do not verify this implementation. Rerun after setting `NEXT_PUBLIC_SITE_URL` and using Node 22.19.0. |
+| Manual accessibility/browser review | **NOT RUN** | Keyboard-only, screen-reader, real-device and cross-browser checks remain outstanding. |
 
 ## Client requirement assessment
 
 | ID | Requirement checked | Status | Finding |
 |---|---|---|---|
-| CR-01 | Public site routes and navigation include Referral Partners | **FAIL** | Current navigation and app routes contain the existing seven pages; no Referral Partners route or navigation item was found. |
-| CR-02 | Site-wide footer includes the requested content and links | **FAIL** | Current footer contains brand, address, phone, current navigation, and copyright. It does not contain the requested license wording, email, Privacy Policy, Accessibility, or AHCA consumer-information link. |
-| CR-03 | Privacy Policy and Accessibility destinations work | **FAIL** | No corresponding public routes were found. The site has an empty `privacyPolicyUrl`, so the contact form's conditional privacy link is not rendered. Approved policy content and destinations are needed. |
-| CR-04 | License disclosure uses “Assisted Living Facility License #8627” | **FAIL** | That exact disclosure was not found in `src/`. Add it only after client/regulatory reviewer confirmation. |
-| CR-05 | Contact details include the client-supplied email and fax | **FAIL** | Current site content configuration includes a phone number and address, but no email or fax. The brief supplies `info@goodhopemanor.com` and `(954) 486-5335`; client should confirm these before publishing. |
-| CR-06 | Address is consistent with the client brief | **MANUAL REVIEW** | The source configuration says “2251 NW 29th Court”; the client brief says “2251 NW 29th Ct.” Confirm the canonical display form and keep it consistent across the site. |
-| CR-07 | Home page follows the requested content hierarchy | **FAIL** | Some broad themes are present, but the current copy does not implement the complete requested hierarchy, including table-service dining, nursing oversight/care coordination, and the license disclosure. |
-| CR-08 | Dining is described as “table-service dining” | **FAIL** | No “table-service dining” wording was found in the current application source. Update relevant pages after copy approval. |
-| CR-09 | Services and admissions remain appropriately qualified | **MANUAL REVIEW** | The client requires qualifications around individual needs, assessment, care plan, licensing, availability, outside-provider scope, and admission. A qualified client/regulatory reviewer should compare the final rendered copy against the brief; this report is not a legal compliance opinion. |
-| CR-10 | No claims imply nursing-home, skilled-nursing, 24-hour nursing, or hospital-level care | **PASS (source scan only)** | No exact matches for those prohibited advertising phrases were found in `src/`. This is a limited text scan, not legal approval or a review of every rendered asset. |
-| CR-11 | No unapproved “Memory Care” or “Dementia Care” marketing category | **MANUAL REVIEW** | The current site repeatedly uses “memory support.” The client cautions against Memory Care/Dementia Care designations and asks to verify authorization. Confirm the exact approved terminology before release. |
-| CR-12 | Reviews page contains the three client-supplied review excerpts | **FAIL** | Current page links readers to Google Maps and does not display the three quotes in the brief. Add only after confirming exact text, attribution/date, and authorization to publish. |
-| CR-13 | Referral Partners page uses the supplied relationship-focused copy | **FAIL** | The page is absent. The client's internal note against paid-referral/commission/incentive language should be respected; review final wording before publication. |
-| CR-14 | Life/gallery images are authentic, permitted Good Hope Manor images; no AI or watermarked imagery | **MANUAL REVIEW** | Repository tests confirm images render, not that they are authentic or licensed. The current Life page includes conceptual illustrations according to its test coverage; inspect all rendered imagery against the client's requirement and replace anything not approved. |
-| CR-15 | No prototype labels or internal production notes appear publicly | **PASS (source search only)** | Searches of application source found no “prototype” or “owner-review” wording. Recheck the rendered production build and hosting output before release. |
-| CR-16 | Dignified, respectful tone and client-approved claims throughout pages | **MANUAL REVIEW** | Copy needs a page-by-page comparison with the full client brief and client approval, especially where the existing site uses different summaries or omits supplied material. |
-| CR-17 | Existing interaction and accessibility behavior | **PASS (automated only)** | Existing Playwright coverage passed, including accessibility, navigation, form, and responsive assertions. Manual keyboard, screen-reader, and cross-browser checks were not performed in this assessment. |
+| CR-01 | Public routes/navigation include Referral Partners | **PASS** | `/referrals/` is present and linked from the primary navigation. |
+| CR-02 | Shared footer includes requested content and links | **PASS** | Footer includes contact details, license/service disclosure, AHCA consumer-information link, Privacy Policy and Accessibility links. |
+| CR-03 | Privacy Policy and Accessibility pages are reachable | **PASS** | Static `/privacy/` and `/accessibility/` routes are linked in the footer and use verified live-reference statements. Legal completeness still needs client review. |
+| CR-04 | License disclosure uses supplied wording | **PASS / MANUAL REVIEW** | Supplied license wording is implemented. Client or qualified reviewer should confirm regulatory wording before release. |
+| CR-05 | Contact details include supplied email and fax | **PASS / MANUAL REVIEW** | `info@goodhopemanor.com` and `(954) 486-5335` are included with phone/address; reconfirm all contact details before release. |
+| CR-06 | Address follows the client source | **PASS / MANUAL REVIEW** | The supplied address display is used consistently; confirm current canonical formatting and business details with the client. |
+| CR-07 | Homepage follows the requested hierarchy | **PASS** | Homepage includes the client-sourced family/staff/care pillars, dining, community life, recommendations, location and tour CTA. |
+| CR-08 | Dining uses the requested table-service description | **PASS** | “Table-service dining” is included in client-facing copy. |
+| CR-09 | Service/admission statements are appropriately qualified | **MANUAL REVIEW** | Supplied scope, individualized assessment, care coordination, availability and admission qualifications are incorporated. A qualified reviewer must approve final rendered wording; this report is not a legal opinion. |
+| CR-10 | No claim promises nursing-home, skilled-nursing, 24-hour nursing or hospital-level care | **PASS / MANUAL REVIEW** | Copy describes nursing oversight within assisted-living scope and includes applicable distinctions. Review the rendered pages in context before publication. |
+| CR-11 | Avoid unapproved Memory Care/Dementia Care marketing categories | **PASS** | Those categories are not marketed. Unsupported care details are omitted; confirm any future terminology before adding it. |
+| CR-12 | Reviews page contains supplied review excerpts | **PASS / MANUAL REVIEW** | Three supplied excerpts are displayed with only available Google Review/date attribution; no names or ratings are invented. Confirm authorization to publish. |
+| CR-13 | Referral Partners page uses supplied relationship-focused copy | **PASS** | Referral relationships and admission qualifications are represented; no payment/commission incentive is claimed. |
+| CR-14 | Facility imagery is authentic, permitted and not visibly watermarked/generated | **MANUAL REVIEW** | Supplied room photos are used. Generated garden/caregiver imagery and conceptual activity art are no longer rendered. Client must confirm photo authenticity and publication rights. |
+| CR-15 | No prototype labels/internal production notes appear publicly | **PASS (source check)** | No known prototype/owner-review copy is intended for public routes; verify the deployed output at release. |
+| CR-16 | Tone and claims are dignified and client-supported | **MANUAL REVIEW** | Content is based on the verified client brief/reference. Obtain client approval of final rendered copy, especially regulatory-sensitive statements. |
+| CR-17 | Existing interaction/accessibility behavior | **PASS (automated) / MANUAL REVIEW** | Playwright and axe checks pass. Manual keyboard, screen-reader, mobile-device and cross-browser checks remain outstanding. |
+| CR-18 | Site remains statically exportable; no deferred portal added | **PASS** | Build exports 10 public routes. Documents, accounts, login and admin functionality remain out of scope. |
 
-## Required follow-up before sign-off
+## Manual review and release follow-up
 
-1. Resolve the remaining development dependency audit findings, especially the reported high `zod` finding, using a reviewed, compatible dependency update.
-2. Confirm canonical address, phone, email, fax, review authorization, Privacy Policy and Accessibility content/URLs, and the official AHCA consumer-information destination.
-3. Implement and test the Referral Partners route, requested footer content/links, exact license wording, approved service/dining content, and authorized reviews.
-4. Have the client or qualified reviewer approve regulatory-sensitive wording and the final memory-support terminology.
-5. Audit every public image for authenticity, publication permission, watermarks, and compliance with the client's direction to use genuine Good Hope Manor photographs.
-6. Add Playwright assertions for the approved routes, footer links, required license disclosure, contact links, review content, and prohibited/unapproved copy; then rerun them against the built site.
-7. Repeat the quality gates using Node.js 22.19.0 from `.nvmrc`; configure `NEXT_PUBLIC_SITE_URL` for release verification.
+1. Client/qualified reviewer: approve care, admission, license and service-scope wording on the rendered pages.
+2. Client: reconfirm address, phone, email, fax and office/visiting hours; approve review excerpts and photo authenticity/publication rights.
+3. Product owner: supply the final domain, official Google Business profile URL (if desired), hosting choice and approved contact-form endpoint. The current Google Maps search is a lookup fallback, not an official profile link.
+4. Engineering: set `NEXT_PUBLIC_SITE_URL`; rerun lint, typecheck, build, Playwright, axe, Lighthouse and the dependency audit on Node 22.19.0.
+5. QA: perform keyboard-only, screen-reader, cross-browser and real-device review; inspect deployed route links, metadata and images.
 
-**Production decision:** Automated checks confirm the existing build and tests work, but that is not client acceptance. The missing requirements, unreviewed content/assets, development dependency audit findings, and runtime/domain configuration above need resolution or explicit sign-off.
+**Production decision:** The identified implementation gaps are addressed and automated checks pass. Do not treat this as client sign-off or production approval until the manual approvals and release follow-up above are completed.

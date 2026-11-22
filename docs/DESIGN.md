@@ -1,6 +1,6 @@
 # 05 — Design: UI/UX Specification
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-10-04
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 >
@@ -286,7 +286,7 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 ┌──────────────────────────────────────────────────────────────────────┐
 │                                   (954) 677-2900   [ Schedule a Tour ]│  ← utility row
 ├──────────────────────────────────────────────────────────────────────┤
-│  GOOD HOPE MANOR   Home  About Us  Services  Life  For Families  Reviews  Contact │  ← main nav
+│  GOOD HOPE MANOR   Home  About Us  Care & Services  Life  Families  Reviews  Referrals  Contact │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -304,12 +304,12 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 | Part | Spec |
 | --- | --- |
 | Top bar | Brand name left; **"Menu"** button right (text label + icon, min 44×44px) |
-| Menu panel | Full-width panel under the bar, all 7 links stacked, each `min-h-12`, 8px gaps; close button labelled "Close"; `aria-expanded` and `aria-controls` on the toggle; Esc closes and returns focus to the toggle; focus is contained while open |
+| Menu panel | Full-width panel under the bar, all 8 primary links stacked, each `min-h-12`, 8px gaps; close button labelled "Close"; `aria-expanded` and `aria-controls` on the toggle; Esc closes and returns focus to the toggle; focus is contained while open |
 | Sticky bottom bar | See §6.9 |
 
 ### 6.3 Footer
 
-`bg-brand-secondary text-neutral-surface on-dark`, `py-12`. Columns at `lg`: (1) brand name + tagline, (2) address + phone + hours (if provided), (3) nav links. Links are white, underlined, `min-h-11`. Inverted secondary button "Schedule a Tour". Copyright line at 16px. Help line: "Need help using this site? Call (954) 677-2900."
+`bg-brand-secondary text-neutral-surface on-dark`, `py-12`. Columns at `lg`: (1) brand name, tagline and supplied highlights, (2) address, phone, email and fax, (3) navigation and tour action. Include the supplied license wording, common service qualification, AHCA consumer-information link, Privacy Policy and Accessibility links. Links are white, underlined, `min-h-11`. Copyright line at 16px. Help line: "Need help using this site? Call (954) 677-2900."
 
 ### 6.4 Breadcrumbs
 
@@ -377,13 +377,16 @@ Section order for each route. Reshma's wireframes override layout details.
 
 | Route | Sections (top → bottom) |
 | --- | --- |
-| `/` | Hero → Brand promise → Why choose us (pillars) → Care approach → Community life teaser (3–4 photos) → Reviews (2 featured) → CTA band |
-| `/about/` | PageHero → "Our Commitment to Caring" narrative → Leadership and caregivers → CTA band |
-| `/services/` | PageHero → jump list → five service blocks (alternating `neutral-base` / `brand-secondary-tint`) → CTA band |
-| `/life/` | PageHero → Arts & Crafts → Dining → Library → Beauty Salon → Resident interactions (each: heading, caption, 2+ photos) → CTA band |
-| `/families/` | PageHero → Peace of mind → Communication → Family Partnership → FAQ (optional) → CTA band |
-| `/reviews/` | PageHero → `ReviewList` → "Read more reviews on Google" → CTA band |
-| `/contact/` | PageHero → two columns at `lg`: form (7/12) + `ContactDetails` card (5/12: address, phone, hours, directions link). On mobile: contact details first, then form |
+| `/` | Hero → Family-owned commitment → Long-tenured staff → Personalized assisted living → Table-service dining → Community life/photos → Why Families Choose (six pillars) → Family recommendations (2 supplied reviews) → Location → CTA |
+| `/about/` | PageHero → family-owned approach → long-tenured staff → resident-centered approach → community and commitment → CTA |
+| `/services/` | PageHero → service introduction and jump list → eight supplied service blocks → personalized approach and admission qualifications → photos → CTA |
+| `/life/` | PageHero → community activities → table-service dining → comfortable living → connection → supplied facility-room gallery → CTA |
+| `/families/` | PageHero → family questions → considering assisted living → tour questions → move preparation → care-setting distinctions → transition information → FAQ → CTA |
+| `/reviews/` | PageHero → supplied review excerpts → visit information → review note → CTA |
+| `/referrals/` | PageHero → referral relationships → care transitions/admission qualification → contact → CTA |
+| `/contact/` | PageHero → two columns at `lg`: form (7/12) + `ContactDetails` card (5/12); tour checklist and admission information follow. On mobile: contact details first, then form |
+| `/privacy/` | PageHero → supplied website privacy statements |
+| `/accessibility/` | PageHero → supplied accessibility statement and phone contact |
 
 **Home — mobile wireframe (low fidelity)**
 
@@ -391,15 +394,16 @@ Section order for each route. Reshma's wireframes override layout details.
 ┌───────────────────────┐
 │ GOOD HOPE MANOR  Menu │
 ├───────────────────────┤
-│ A Place to Call Home  │ H1
-│ Quality care without… │ lead
+│ Quality Care Without  │ H1
+│ Compromise             │
+│ Where Comfort Feels…   │ lead
 │ [ Schedule a Tour ]   │
 │ [ Call (954) 677-2900]│
 │ ┌───────────────────┐ │
 │ │   real photo      │ │
 │ └───────────────────┘ │
 ├───────────────────────┤
-│ Why families choose us│ H2 + 3–4 pillars
+│ Why Families Choose…  │ H2 + six supplied pillars
 │ …                     │
 ├───────────────────────┤
 │ Reviews (2 cards)     │
@@ -426,8 +430,8 @@ Section order for each route. Reshma's wireframes override layout details.
 | Crop | Prefer 4:3 for grid, 16:9 or 3:2 for hero; keep faces and key subject clear of crops |
 | Alt text | Describe content and relevance. Good: "Residents and a caregiver painting at a table in the arts and crafts room." Bad: "image of people", "photo1.webp" |
 | Decorative | Backgrounds and ornamental shapes use `alt=""` |
-| Missing photo | Neutral block (`bg-brand-secondary-tint`) containing visible text `[PHOTO NEEDED: description]` |
-| Concept illustrations | Original illustrations may depict general activity ideas when approved; identify them as illustrations, not photographs or evidence of activities available at Good Hope Manor |
+| Missing photo | Omit the unsupported image or use another relevant supplied facility photo; never render a photo placeholder |
+| Concept illustrations | Do not use generated or conceptual activity/care illustrations on public routes; use only supplied facility photography for facility imagery |
 
 ---
 

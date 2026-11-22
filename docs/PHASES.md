@@ -1,6 +1,6 @@
 # 04 — Phases: Roadmap, Sprints and Milestones
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-10-04
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -8,8 +8,8 @@
 
 | Phase | Goal | Target date | Status |
 | --- | --- | --- | --- |
-| **Phase 0** — Readiness | Unblock inputs: photos, copy, hosting choice, form endpoint | Oct 4–6, 2026 | In progress |
-| **Phase 1** — Static website | 7-page, fast, accessible Next.js static export, deployed | **Demo Oct 9–10, 2026** | Current |
+| **Phase 0** — Readiness | Gather source material and resolve launch inputs | Oct 4–6, 2026 (planned) | Source material received; release approvals remain |
+| **Phase 1** — Static website | 10-route, accessible Next.js static export | Demo Oct 9–10, 2026 (planned; elapsed) | Implementation complete; production sign-off pending |
 | **Phase 2** — Interactive web app | Backend, CRM intake, admin portal, scheduling | After Phase 1 sign-off; dates TBD | Future |
 
 **Phase 1 budget:** 15–20 hours total (set at kickoff, Sept 26). This plan uses **≈ 19 h**, which is at the top of the range. Anything beyond that comes out of the cut list in §7.
@@ -29,7 +29,7 @@
 | P0-07 | Send the open-question list (01-PRD §11.3) to the client | Nintu | Oct 5 | OQ-01 – OQ-10 |
 | P0-08 | Confirm address/phone/email, domain, hours | Nintu → client | Oct 5 | NAP data, SEO |
 
-**If inputs are late:** build with typed placeholders (`[CONTENT NEEDED]`, `[PHOTO NEEDED]`). Content swap is a data-only change (ADR-004).
+**If inputs are missing:** omit unsupported details or use only verified source material. Do not publish content or photo placeholders; update the content modules when approved source material becomes available.
 
 ---
 
@@ -43,7 +43,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | T-1.1.1 | Scaffold repo with `create-next-app` (TypeScript, Tailwind, ESLint, App Router, `src/`, alias `@/*`); init git; add `.nvmrc`; pin versions; copy specs to `docs/spec/`; add `AGENTS.md` | 0.5 | Aditya | — | 02 §5 | `npm run dev` works; first commit on `main` |
 | T-1.1.2 | Configure static export; add design tokens (05 §3); load fonts via `next/font`; write base styles (focus, body, skip-link target) | 1.0 | Aditya | T-1.1.1 | NFR-PERF, R-A11Y-04/05/11 | Token utilities (`bg-brand-primary`, etc.) work; fonts self-hosted; `npm run build` emits `out/` |
-| T-1.1.3 | Create `src/content/` modules and `src/types/` (site, navigation, services, reviews, images, faqs) with placeholders | 0.5 | Aditya | T-1.1.1 | FR-G-07, R-CODE-07 | NAP read from `site.ts` only |
+| T-1.1.3 | Create `src/content/` modules and `src/types/` (site, navigation, services, reviews, images, faqs) | 0.5 | Aditya | T-1.1.1 | FR-G-07, R-CODE-07 | Verified facts/copy are centralized; no unsupported placeholders are published |
 | T-1.1.4 | Build UI primitives: `Button`, `ButtonLink`, `TextLink`, `Container`, `Section`, `Card`, icon set | 1.0 | Aditya (Reshma reviews) | T-1.1.2 | 05 §6 | All states render; 44px targets; focus visible |
 | T-1.1.5 | Build layout: `SkipLink`, `SiteHeader` (`UtilityBar`, `MainNav`, `MobileMenu`), `Breadcrumbs`, `SiteFooter`, `StickyMobileBar` | 1.5 | Aditya | T-1.1.4, T-1.1.3 | FR-G-01 – FR-G-06 | Works at 320/768/1024px; keyboard menu; `aria-current` |
 | T-1.1.6 | CI: GitHub Actions for lint → typecheck → build; add Playwright + axe smoke test | 0.75 | Aditya | T-1.1.1 | NFR-A11Y-01, NFR-MAINT-01 | CI green on a PR |
@@ -55,9 +55,9 @@
 | ID | Task | Est. | Owner | Depends on | Implements | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
 | T-1.2.1 | Home: `HomeHero`, brand promise, `PillarGrid`, `CareApproach`, community-life teaser, reviews teaser, `CtaBand` | 2.5 | Aditya | Sprint 1.1, P0-01, P0-06 | FR-HOME-01 – 08 | H1 + CTA above the fold at 375×667; hero ≤ 150 KB |
-| T-1.2.2 | About Us page | 0.75 | Aditya | T-1.2.1 patterns, P0-02 | FR-ABT-01 – 03 | Narrative, leadership block, CTA |
-| T-1.2.3 | Services page with five blocks (+ memory support per OQ-02), jump list | 1.25 | Aditya | P0-02 | FR-SVC-01 – 04 | Each block has heading + client copy |
-| T-1.2.4 | Per-route metadata, `sitemap.ts`, `robots.ts`, `LocalBusiness` JSON-LD | 0.5 | Aditya | OQ-01 (can use placeholder domain) | SEO-01 – 06 | Unique title/description per route; valid sitemap |
+| T-1.2.2 | About Us page | 0.75 | Aditya | T-1.2.1 patterns, P0-02 | FR-ABT-01 – 03 | Source-based narrative and CTA; omit leadership details unless supplied |
+| T-1.2.3 | Care & Services page with eight client-supplied blocks and a jump list | 1.25 | Aditya | P0-02 | FR-SVC-01 – 04 | Each block has heading + client copy |
+| T-1.2.4 | Per-route metadata, `sitemap.ts`, `robots.ts`, `LocalBusiness` JSON-LD | 0.5 | Aditya | OQ-01 | SEO-01 – 06 | Unique title/description per route; valid sitemap; do not emit fake canonical URLs before domain configuration |
 
 **Sprint exit:** Home, About, Services complete and responsive; axe clean on the three pages.
 
@@ -65,12 +65,13 @@
 
 | ID | Task | Est. | Owner | Depends on | Implements | Done when |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-1.3.1 | Life at Good Hope: sectioned gallery (Arts & Crafts, Dining, Library, Beauty Salon, interactions) | 1.25 | Aditya | P0-01, OQ-06 | FR-LIFE-01 – 04 | Static grid; alt text and captions; consent flags set |
+| T-1.3.1 | Life at Good Hope: client-sourced community-life copy and supplied room-photo gallery | 1.25 | Aditya | P0-01, OQ-06 | FR-LIFE-01 – 04 | Static gallery; accurate alt text/captions; do not imply unsupported activities or use unapproved resident photos |
 | T-1.3.2 | For Families (+ FAQ with `<details>` if time) | 1.0 | Aditya | P0-02 | FR-FAM-01 – 04 | Three sections; FAQ optional |
-| T-1.3.3 | Reviews page: `ReviewList` + `ReviewCard` (static) and Google link | 0.75 | Aditya | P0-03 | FR-REV-01 – 04 | Verbatim text; author/date/rating |
+| T-1.3.3 | Reviews page: `ReviewList` + `ReviewCard` (static) and Google link | 0.75 | Aditya | P0-03 | FR-REV-01 – 04 | Supplied text verbatim with only supplied source/date; do not invent reviewer names or ratings |
 | T-1.3.4 | Contact page: `ContactDetails`, `ContactForm` with validation, error summary, success/failure states, honeypot, tests | 2.0 | Aditya | P0-05 | FR-CON-01 – 09, 01 §6 | Form tests pass; works with JS disabled (native POST) |
+| T-1.3.5 | Referral Partners, Privacy Policy and Accessibility routes; complete shared footer links/content | Added scope | Aditya | Verified client brief/reference | FR-REF-01 – 02, FR-LEG-01 – 02, FR-G-04 | Three routes and required footer destinations render and are covered by client-content tests |
 
-**Sprint exit:** all 7 routes exist; form submits to the endpoint and shows success/failure correctly.
+**Sprint exit:** all 10 routes exist; the form remains in its documented call-fallback state until an approved endpoint is configured.
 
 ### Sprint 1.4 — QA, hosting and handoff (≈ 4 h)
 
@@ -106,7 +107,7 @@ This assumes roughly 3–5 focused hours on working days. If availability is low
 
 ### 5.1 Accessibility
 
-- [ ] axe (Playwright) on all 7 routes + 404: zero serious/critical
+- [ ] axe (Playwright) on all 10 routes + 404: zero serious/critical
 - [ ] Lighthouse Accessibility = 100 on all routes
 - [ ] **Keyboard only:** Tab through every page; focus order is logical; focus always visible; menu opens/closes with keyboard; Esc closes the mobile menu and returns focus to the "Menu" button
 - [ ] Skip link works on every page
@@ -151,10 +152,10 @@ This assumes roughly 3–5 focused hours on working days. If availability is low
 
 ### 5.5 Content and release gates
 
-- [ ] `npm run check:content` reports **zero** `[CONTENT NEEDED` / `[PHOTO NEEDED` (or each is logged and accepted by the PM for the demo)
-- [ ] NAP matches client's Google Business profile
-- [ ] Review text verified verbatim against source
-- [ ] Resident photos all have `consentConfirmed: true`
+- [ ] `npm run check:content` reports no content/photo placeholders
+- [ ] Client reconfirms address, phone, email, fax and hours; official business profile URL remains unprovided
+- [ ] Review text is verified verbatim against source and client authorization is confirmed
+- [ ] No resident photos are published unless a release is confirmed
 - [ ] Sitemap and robots valid; canonical URLs use the final domain
 - [ ] Security headers present (02 §8); CSP in Report-Only is acceptable for the demo
 - [ ] HTTPS works on apex and `www`; one redirects to the other

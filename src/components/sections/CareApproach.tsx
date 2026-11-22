@@ -14,14 +14,19 @@ export function CareApproach() {
           </h2>
         </div>
         <div className="max-w-2xl">
-          <p className="text-lg leading-relaxed md:text-xl">
-            {pageCopy.home.careApproach}
-          </p>
+          <h3 className="mb-4 font-heading text-2xl text-brand-primary">
+            {pageCopy.home.careApproachSubheading}
+          </h3>
+          <div className="space-y-4 text-lg leading-relaxed md:text-xl">
+            {pageCopy.home.careApproach.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
           <TextLink
             className="mt-7 inline-flex min-h-11 items-center font-semibold decoration-2 underline-offset-4 motion-safe:transition-colors"
             href="/services/"
           >
-            Explore our services
+            Explore Care & Services
           </TextLink>
         </div>
       </div>

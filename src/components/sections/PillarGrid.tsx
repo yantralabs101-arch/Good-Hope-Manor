@@ -1,30 +1,17 @@
-import Image from "next/image";
 import { Container } from "@/components/ui/Container";
-import { careConnectionBackground } from "@/content/images";
 import { pageCopy } from "@/content/pages";
 
 export function PillarGrid() {
   return (
     <section
-      aria-labelledby="care-connection-heading"
-      className="care-connection-section relative isolate overflow-hidden py-12 md:py-16 lg:py-20"
+      aria-labelledby="home-pillars-heading"
+      className="bg-brand-secondary-tint py-12 md:py-16 lg:py-20"
     >
-      <Image
-        alt={careConnectionBackground.alt}
-        className="care-connection-image absolute inset-0 -z-20 size-full object-cover"
-        fill
-        sizes="100vw"
-        src={careConnectionBackground.src}
-      />
-      <div
-        aria-hidden="true"
-        className="care-connection-overlay pointer-events-none absolute inset-0 -z-10"
-      />
       <Container>
         <div className="mx-auto max-w-6xl py-4 sm:py-6 lg:py-8">
           <h2
             className="mb-10 max-w-4xl font-heading text-3xl text-brand-primary lg:mb-12 lg:text-4xl"
-            id="care-connection-heading"
+            id="home-pillars-heading"
           >
             {pageCopy.home.whyChooseHeading}
           </h2>

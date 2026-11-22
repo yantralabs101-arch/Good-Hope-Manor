@@ -8,7 +8,10 @@ const routes = [
   "/life/",
   "/families/",
   "/reviews/",
+  "/referrals/",
   "/contact/",
+  "/privacy/",
+  "/accessibility/",
 ];
 
 for (const route of routes) {

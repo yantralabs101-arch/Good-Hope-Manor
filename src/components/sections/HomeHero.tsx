@@ -21,9 +21,12 @@ export function HomeHero() {
             className="home-hero-backdrop pointer-events-none absolute inset-0 -z-10"
           />
           <h1 className="home-hero-heading font-heading text-4xl leading-tight text-brand-primary lg:text-5xl">
-            A Place to Call Home.
+            {pageCopy.home.title}
           </h1>
           <p className="home-hero-introduction mt-4 max-w-prose font-heading text-2xl font-medium leading-relaxed tracking-[0.01em] text-white sm:mt-5">
+            {pageCopy.home.subtitle}
+          </p>
+          <p className="mt-3 max-w-prose text-lg leading-relaxed text-white">
             {pageCopy.home.introduction}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

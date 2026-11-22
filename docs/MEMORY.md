@@ -20,13 +20,13 @@
 | Field | Value |
 | --- | --- |
 | Project | Good Hope Manor website |
-| Client | Good Hope Manor — assisted living community, 2251 NW 29th Court, Oakland Park, FL 33311 · (954) 677-2900 *(confirm with client — CI-07)* |
+| Client | Good Hope Manor — assisted living community, 2251 NW 29th Ct., Oakland Park, FL 33311 · (954) 677-2900 · info@goodhopemanor.com · fax (954) 486-5335 (verified brief/live reference; reconfirm before release) |
 | Brand line | "A Place to Call Home. Quality Care Without Compromise." |
-| Current phase | **Phase 1** — static Next.js MVP and QA |
+| Current phase | **Phase 1** — implementation complete; client approvals and release checks pending |
 | Spec version | v2.1 (six files) |
 | Demo window | **October 9–10, 2026** |
 | Phase 1 budget | 15–20 hours (set at kickoff, Sept 26) |
-| Code status | **Seven-page revamp implemented**; Next.js 16.4.6 with the security upgrade policy enabled; shared primary navigation uses responsive pill links, with crimson/white inactive links and a warm-neutral/dark-text active link (no underline); homepage hero uses the optimized garden image as an accessible background with a feathered, responsive 3px/2px/1.5px backdrop blur; on 2026-11-22, lint, typecheck, static build, all 26 Playwright tests (including 8 axe tests), and placeholder check passed after the Next.js update; full dependency audit still reports 9 development/transitive findings (8 moderate, 1 high); build warns when `NEXT_PUBLIC_SITE_URL` is unset; the client-brief readiness report records missing requirements and pending approvals |
+| Code status | **10 static public routes implemented** with client-supplied care/referral/review copy, contact details, footer disclosures, privacy/accessibility routes, and new client-content tests; Documents/login/admin remains deferred. Homepage uses supplied room photography; generated garden photography and activity illustrations are no longer rendered. Next.js 16.4.6. Latest `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:a11y` (11), `npm test` (35), and `npm run check:content` pass. Build warns when `NEXT_PUBLIC_SITE_URL` is unset. Earlier full dependency audit reported 9 development/transitive findings (8 moderate, 1 high); not rerun in this implementation pass. |
 | Repo | `yantralabs101-arch/Good-Hope-Manor` |
 | Active branch | `feature/alpha-build-website-r-01`, based on `develop`; HEAD `eb17f00` (`Some UI changes for Home page`) matches `origin/feature/alpha-build-website-r-01`; additional local changes are uncommitted |
 | Hosting | **Undecided** — Vercel vs Cloudflare Pages (OQ-09) |
@@ -61,25 +61,27 @@
 - [x] Specification rewritten as **six separate markdown files**, v2.1 (Oct 4)
 - [x] Design token contrast ratios computed and recorded (05-DESIGN §2.3)
 - [x] Created `PR/alpha-mvp-website-ad` from `PR/docs-assets`
-- [x] Implemented all seven static routes, shared accessible site chrome, content modules, metadata, sitemap and robots
+- [x] Implemented ten static routes, shared accessible site chrome, content modules, metadata, sitemap and robots
 - [x] Added contact-form validation/progressive enhancement, call fallback without an approved endpoint, and automated tests/CI
 - [x] Replaced visible site placeholders with concise copy grounded in the project documents; no content/photo placeholder markers remain in the rendered routes
 - [x] Added six metadata-stripped WebP derivatives from supplied, unwatermarked room photos; two visibly watermarked images are excluded
-- [x] Added supplied-content service descriptions, family FAQs, real room photos, and an honest Google Maps search link instead of unprovided review text
-- [x] Added three original, clearly disclosed conceptual activity illustrations; no illustration is presented as a real resident, facility photo, or confirmed activity
+- [x] Added the client-supplied care/service hierarchy, qualified admissions copy, family FAQ, referral page, and three verbatim supplied review excerpts with source/date labels
+- [x] Added the supplied privacy and accessibility statements, footer license/service disclosure, email/fax, and AHCA consumer-information link
+- [x] Removed generated garden/caregiver images and conceptual activity illustrations from rendered routes; the home hero now uses a supplied room photo
 - [x] Updated display/body typography to Newsreader and Source Sans 3, drawing on the user-provided reference site's editorial style while retaining the documented brand palette
-- [x] Lint, typecheck, static build and placeholder check pass; Playwright accessibility, navigation, form and image checks pass (16 tests)
+- [x] Lint, typecheck, static build, placeholder check and client-content checks pass; all 35 Playwright tests and 11 route/not-found axe tests pass
 
 ### 3.2 In progress
 
-- [ ] Lighthouse mobile performance remains inconsistent on Home: **92** and **94** on two runs; all other routes met the **≥ 95** target on the latest run (Services had scored 94 in the first run); Accessibility and SEO were **100** on all routes both times
+- [ ] Rerun Lighthouse against the expanded 10-route build; prior scores (Home 92/94, Services 94 once) are historical and do not verify the current version
 - [ ] Manual keyboard, screen-reader and cross-browser review
-- [ ] Confirm address/phone, supplied-image authenticity and usage rights, exact review text and official profile, privacy policy, hours, leadership details, regulatory wording, domain, and form endpoint before production
+- [ ] Client/regulatory review of care/admission wording; reconfirm address, contact details and hours; confirm photo authenticity/rights and review authorization; configure production domain and approved form endpoint
 
 ### 3.3 Immediate next action (Aditya)
 
-1. Investigate and reduce the Home page's variable simulated mobile LCP/render delay; rerun `npm run lighthouse` and meet Performance ≥ 95 consistently on every route.
-2. Finish manual accessibility/cross-browser checks and confirm the open client inputs in §4 before production release.
+1. Complete client/regulatory approval of published copy and image/review permissions; reconfirm contact details and hours.
+2. Set `NEXT_PUBLIC_SITE_URL`, configure an approved HTTPS form endpoint and hosting, and rerun Lighthouse on the 10-route build.
+3. Use Node 22.19.0 from `.nvmrc`, review the outstanding dependency-audit findings, and complete keyboard/screen-reader/cross-browser checks.
 
 ---
 
@@ -99,15 +101,15 @@
 | ID | Question | Owner | Status |
 | --- | --- | --- | --- |
 | OQ-01 | Final production domain | Akhil / client | Open |
-| OQ-02 | Memory support missing from Services list; exact wording | Nintu → client | Open |
-| OQ-03 | Any licensing/regulatory footer disclosures | Nintu → client | Open |
-| OQ-04 | Client privacy policy or add `/privacy/` route | Nintu → client | Open |
-| OQ-05 | Permission/approach for displaying Google review text | Nintu → client | Open |
-| OQ-06 | Resident photo releases on file | Nintu → client | Open |
+| OQ-02 | Omit Memory Care/Dementia Care marketing categories unless separately authorized | Client brief | Resolved in copy |
+| OQ-03 | Use supplied license wording and common footer service qualification | Client brief | Implemented; final regulatory review pending |
+| OQ-04 | Use live-reference privacy/accessibility statements and add local routes | Client reference | Implemented |
+| OQ-05 | Confirm authorization for the supplied review excerpts | Client | Pending final confirmation |
+| OQ-06 | No resident photos currently published; confirm releases before any future resident imagery | Nintu → client | Not needed for current imagery; confirm before adding resident photos |
 | OQ-07 | Analytics wanted? | Nintu → client | Open |
 | OQ-08 | Future languages | Nintu → client | Open |
 | OQ-09 | Hosting platform | Akhil | Open |
-| OQ-10 | Public email address to display | Nintu → client | Open |
+| OQ-10 | Public email supplied as `info@goodhopemanor.com` | Client brief/live reference | Implemented; reconfirm before release |
 
 ### 4.3 Content still needed
 
@@ -116,15 +118,15 @@ Tracked in 01-PRD §9 (CI-01 – CI-12). Update statuses here when items arrive:
 | ID | Item | Status |
 | --- | --- | --- |
 | CI-01 | Logo | Needed |
-| CI-02 | Photography | Interior-room images supplied and optimized; authenticity/usage approval and other photo categories unconfirmed |
-| CI-03 | Page copy | Fact-based page copy implemented; client-approved final wording still needed |
-| CI-04 | Review text | Needed |
+| CI-02 | Photography | Supplied interior photos are displayed; authenticity/usage approval remains unconfirmed; generated imagery is not rendered |
+| CI-03 | Page copy | Verified brief copy implemented; final client/regulatory review remains |
+| CI-04 | Review text | Three excerpts supplied and implemented; confirm authorization before release |
 | CI-05 | Leadership info | Needed |
-| CI-06 | Hours | Needed |
-| CI-07 | NAP confirmation | Confirm |
-| CI-08 | Privacy policy | Needed |
-| CI-09 | Regulatory wording | Needed |
-| CI-10 | Google Business URL | Needed |
+| CI-06 | Hours | Published on live Contact reference; reconfirm |
+| CI-07 | NAP confirmation | Address, phone, email and fax sourced; reconfirm |
+| CI-08 | Privacy policy | Live-reference privacy statement implemented at `/privacy/`; legal completeness not independently assessed |
+| CI-09 | Regulatory wording | Supplied license wording and footer note implemented; review pending |
+| CI-10 | Google Business URL | Official profile URL not supplied; Google Maps lookup fallback remains |
 | CI-11 | Photo releases | No resident photos are displayed; confirm releases before using any in future |
 | CI-12 | Domain | Needed |
 
@@ -134,8 +136,10 @@ Tracked in 01-PRD §9 (CI-01 – CI-12). Update statuses here when items arrive:
 
 | ID | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- | --- |
+| D-012 | 2026-11-22 | Implement the verified client brief as a 10-route public site; defer Documents/login/admin functionality | The brief adds Referral Partners, Privacy Policy and Accessibility and supplies the related care, contact, review and footer copy; the user explicitly deferred the document portal | Aditya |
+| D-011 | 2026-11-22 | Do not render generated garden/caregiver photos or conceptual activity illustrations; use supplied room photography | The client requires genuine Good Hope Manor photos and asks to remove AI/watermarked imagery | Aditya |
 | D-010 | 2026-11-22 | Upgrade the pinned Next.js runtime from 16.4.4 to 16.4.6 (`adafbd9`) | The installed version triggered a security-upgrade recommendation; the patched runtime passed the existing automated checks | Copilot |
-| D-009 | 2026-10-10 | Adopted Newsreader headings and Source Sans 3 body text, and added original conceptual activity illustrations with an explicit disclosure; retained the documented brand palette and separated concepts from authentic supplied photography | Bring the user-approved reference site's editorial warmth into the site without implying unverified facility details or misrepresenting images | Aditya |
+| D-009 | 2026-10-10 | Adopted Newsreader headings and Source Sans 3 body text, and added original conceptual activity illustrations with an explicit disclosure; retained the documented brand palette and separated concepts from authentic supplied photography *(illustration decision superseded by D-011)* | Bring the user-approved reference site's editorial warmth into the site without implying unverified facility details or misrepresenting images | Aditya |
 | D-008 | 2026-10-10 | Replaced visible placeholders with source-grounded copy, optimized supplied unwatermarked room photos, and a Google Maps search fallback; did not invent review text or an official profile URL | Show available client material while preserving factual accuracy and static export | Aditya |
 | D-007 | 2026-10-10 | Implemented the Phase 1 MVP on `PR/alpha-mvp-website-ad`, branched from `PR/docs-assets`; client-dependent copy and photos remain explicit placeholders *(superseded by D-008)* | Do not invent care claims or publish unapproved imagery; keep static export and client-side content structure | Aditya |
 | D-006 | 2026-10-04 | Reviews and galleries are **static grids**; no auto-advancing slider (`TestimonialSlider` replaced by `ReviewList`/`ReviewCard`) | Accessibility for screen-reader, cognitive and motor needs | Spec v2.1 |
@@ -182,6 +186,7 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-11-22 | Copilot | Implemented the verified client requirements across the 10-route static site: updated client copy/service hierarchy, added Referral Partners, Privacy Policy and Accessibility routes, added the supplied review excerpts, contact details, license/service footer and AHCA link, and removed generated/illustrative imagery from rendered routes. Added client-specific Playwright checks and reconciled route/design/phase/readiness documentation. `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:a11y` (11), `npm test` (35), and `npm run check:content` pass. Build notes `NEXT_PUBLIC_SITE_URL` is unset. Login/document administration remains deferred. | `src/`, `tests/`, `README.md`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/PHASES.md`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Obtain final client/regulatory approval for copy, contact details, photo/review permissions; configure domain and approved form endpoint; rerun Lighthouse, dependency audit and release checks on Node 22.19.0 |
 | 2026-11-22 | Copilot | Ran and committed the approved Next.js security update as `adafbd9`; package manifest/lockfile now pin 16.4.6 (the previously installed package was 16.4.0 despite the manifest's 16.4.4). `npm test` (26), `npm run test:a11y` (8), lint, typecheck, static build, and placeholder check pass. Production dependency audit is clear; full audit reports 9 development/transitive findings (8 moderate, 1 high). Tests ran on Node 22.18.0 rather than the pinned 22.19.0; Lighthouse reports the runtime is below its engine requirement. Updated the readiness report with final results. | `package.json`, `package-lock.json`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Address dependency audit findings; use Node 22.19.0 for final verification; resolve the client content and manual-review items in the readiness report |
 | 2026-11-22 | Copilot | Compared the client-provided verified website brief with the current source and existing automated checks; added `docs/CLIENT-REQUIREMENTS-READINESS.md`. `npm run lint` (retry), `npm run typecheck`, and `npm run check:content` pass. `npm test` did not start because the Next.js dev server displayed a security-upgrade recommendation and exited; no Playwright tests ran. No site implementation was changed. | `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Confirm client/regulatory copy, contact details, review/image permissions and destinations; decide how to handle the Next.js security upgrade, then rerun blocked tests and production build |
 | 2026-11-10 | Reshma (with Copilot) | Audited and updated this handoff against the active feature branch. Branch `feature/alpha-build-website-r-01` is based on `develop`; commit `eb17f00` (26 files) refreshes the homepage and care/gallery sections, adds supplied brand/design assets and image-optimization updates, refines responsive header/container styling and page copy, updates design guidance, enables the Next.js security upgrade policy, and adds related Playwright coverage. Current uncommitted changes are the hero's feathered 3px/2px/1.5px blur, shared main-navigation pill styling/color inversion, this memory update, and deletions of `assets/Bougainvillea_background.png` and `assets/Dreamy Ivory Bougainvillea Petals.png`; the reason for those two deletions is unknown, so they were left untouched. | `docs/MEMORY.md` (branch work also includes the files recorded in the existing 2026-11-08 entries) | Confirm whether the two uncommitted asset deletions are intended; review and commit desired local changes |
@@ -221,13 +226,16 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Route | Status | PR / commit | Notes |
 | --- | --- | --- | --- |
-| `/` Home | Implemented | | Source-grounded copy and supplied room photos; final approved copy/image use and performance tuning remain |
-| `/about/` | Implemented | | No unsupported leadership claims; client-approved final copy still needed |
-| `/services/` | Implemented | | Listed services and memory-support wording remain subject to client confirmation |
-| `/life/` | Implemented | | Supplied living/dining room, bedroom and bathroom images; other categories are not pictured |
-| `/families/` | Implemented | | Source-based family information and native FAQ disclosures |
-| `/reviews/` | Implemented | | Links to a Google Maps search; verbatim reviews and official profile URL not supplied |
-| `/contact/` | Implemented | | Displays specified contact details and map search; call fallback remains until endpoint is approved |
+| `/` Home | Implemented | | Client hierarchy, table-service dining, supplied room photo, six pillars, two review excerpts, location and CTA |
+| `/about/` | Implemented | | Family-owned operation and long-tenured staff; no leadership names invented |
+| `/services/` | Implemented | | Eight supplied service blocks, scope and admission qualifications |
+| `/life/` | Implemented | | Supplied room gallery and client-sourced community-life copy; generated activity art removed |
+| `/families/` | Implemented | | Client-provided tour questions, move-preparation information and FAQ |
+| `/reviews/` | Implemented | | Three supplied excerpts with Google Review month/year; Google Maps lookup, not official profile |
+| `/referrals/` | Implemented | | Client-supplied referral relationships and admission language; no incentive wording |
+| `/contact/` | Implemented | | Address, phone, email, fax, live-reference hours, directions and tour/admission information; call fallback remains |
+| `/privacy/` | Implemented | | Supplied live-reference privacy statements; document/admin feature not implied |
+| `/accessibility/` | Implemented | | Supplied statement and phone contact |
 | 404 | Implemented | | |
 
 ### 8.2 Shared pieces
@@ -236,22 +244,26 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 | --- | --- | --- |
 | Repo scaffold + static export | Implemented | Next.js 16; output in `out/`; based on `PR/docs-assets` |
 | Tokens + fonts + base styles | Implemented | Tailwind 4; Newsreader + Source Sans 3; brand palette retained |
-| `src/content/` modules | Implemented | Source-grounded copy; no visible placeholder markers |
+| `src/content/` modules | Implemented | Verified client/live-reference copy; no visible placeholder markers |
 | UI primitives | Implemented | Buttons, containers, headings, form fields, responsive optimized photos |
 | Layout (header, footer, breadcrumbs, sticky bar) | Implemented | Includes skip link and responsive navigation |
-| CI (lint, typecheck, build, axe, Lighthouse) | Implemented | Lint/typecheck/build pass; Lighthouse performance gate currently fails |
-| Contact form + tests | Implemented | Validation and no-endpoint call fallback; 6 e2e tests passed |
+| CI (lint, typecheck, build, axe, Lighthouse) | Implemented | Lint/typecheck/build/axe pass; Lighthouse needs rerun on expanded routes |
+| Client content tests | Implemented | Footer/contact/review/referral/service/legal copy checks |
+| Contact form + tests | Implemented | Validation and no-endpoint call fallback; 35 Playwright tests pass |
 | Hosting + DNS + headers | Pending | Hosting/domain decision and deploy-specific security headers needed |
 
 ### 8.3 Quality gates (latest results)
 
 | Gate | Latest result | Date |
 | --- | --- | --- |
-| Lighthouse Performance (mobile, gzip-enabled preview) | **FAIL**: Home 92 and 94 across two runs; Services 94 on first run then all other routes ≥95 on latest run (target ≥95 on all routes) | 2026-10-10 |
-| Lighthouse Accessibility | **100 / 100** on all seven routes | 2026-10-10 |
-| Lighthouse SEO | **100 / 100** on all seven routes | 2026-10-10 |
-| Playwright (axe, navigation, form, images and content) | 8 accessibility tests and 16 navigation tests passed during the pill-navigation styling task; final color inversion was verified in the production browser at desktop and mobile sizes | 2026-11-10 |
-| Lint / typecheck / static build | All pass; build warns `NEXT_PUBLIC_SITE_URL` is unset | 2026-11-10 |
+| Lighthouse Performance (mobile, gzip-enabled preview) | Not rerun on the expanded 10-route build; prior Home 92/94 and Services 94 readings are historical | — |
+| Lighthouse Accessibility / SEO | Not rerun on the expanded 10-route build | — |
+| `npm test` | **PASS**: 35 Playwright tests (including content, navigation, form, responsive and image assertions) | 2026-11-22 |
+| `npm run test:a11y` | **PASS**: 11 axe checks across 10 routes and the 404 | 2026-11-22 |
+| Lint / typecheck / static build | **PASS**; static export includes all 10 routes; build warns `NEXT_PUBLIC_SITE_URL` is unset | 2026-11-22 |
+| `npm run check:content` | **PASS**: no content/photo placeholders in `src/content` | 2026-11-22 |
+| Dependency audit | Earlier check: production tree clear; full tree had 9 dev/transitive findings (8 moderate, 1 high); not rerun here | 2026-11-22 |
+| Runtime version | Node 22.18.0; `.nvmrc` pins 22.19.0; rerun release gates on pinned runtime | 2026-11-22 |
 | Manual keyboard pass | Not completed; automated skip-link/navigation coverage exists | — |
 | Screen-reader pass | Not completed | — |
 | Cross-browser matrix | Not completed | — |

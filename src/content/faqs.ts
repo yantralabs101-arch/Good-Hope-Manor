@@ -1,33 +1,37 @@
-import { site } from "@/content/site";
-import { services } from "@/content/services";
-
 export const faqs = [
   {
-    question: "Where is Good Hope Manor?",
-    answer: `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}.`,
-  },
-  {
-    question: "Which services should I ask about?",
-    answer: `Good Hope Manor lists ${services.map((service) => service.title).join(", ")}, and memory support. Ask the team what each service includes.`,
-  },
-  {
-    question: "What does memory support include?",
+    question: "Is Good Hope Manor a nursing home?",
     answer:
-      "Memory support is listed among the community's offerings. Call to discuss the support you are looking for and ask what the team provides.",
+      "No. Good Hope Manor is an assisted living facility. Our services are provided within the scope of assisted living licensure.",
   },
   {
-    question: "How do I arrange a visit?",
+    question: "What nursing oversight is available?",
     answer:
-      "Call Good Hope Manor or use the Contact page to request a tour. A request is not a confirmed appointment; the team will follow up.",
+      "Good Hope Manor provides nursing oversight within the scope of assisted living services. Additional clinical services may involve outside healthcare providers.",
   },
   {
-    question: "What should I share in the contact form?",
+    question: "Does Good Hope Manor provide medication support?",
     answer:
-      "Share your contact details and preferred visit timeframe. Please do not include medical details.",
+      "Medication-related assistance may be provided according to the resident's needs, care plan, and applicable Florida requirements.",
   },
   {
-    question: "Where can I read reviews?",
+    question: "Are meals provided?",
     answer:
-      "Look up Good Hope Manor on Google Maps to find its current listing and reviews.",
+      "Yes. Good Hope Manor provides table-service dining as part of community life. Dietary needs are addressed according to individual requirements and care plans.",
+  },
+  {
+    question: "What activities are available?",
+    answer:
+      "Activities are offered within the community and may include social activities, games, arts and crafts, music, entertainment, exercise, celebrations, and other resident-centered opportunities.",
+  },
+  {
+    question: "Can my loved one receive outside healthcare services?",
+    answer:
+      "Appropriate outside healthcare and clinical services may be coordinated based on the resident's individual needs, care plan, provider requirements, and applicable coverage.",
+  },
+  {
+    question: "Can I tour Good Hope Manor?",
+    answer:
+      "We welcome prospective residents and families to schedule a tour and learn more about our community.",
   },
 ] as const;

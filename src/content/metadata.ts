@@ -4,22 +4,22 @@ export const pageMetadata = {
   home: {
     title: "Assisted Living in Oakland Park",
     description:
-      `Explore assisted living, personalized care, memory support, and ways to connect with ${site.name} in Oakland Park, Florida.`,
+      `Learn about assisted living, services, and life at ${site.name}, a family-owned community in Oakland Park, Florida.`,
   },
   about: {
     title: "About Us",
     description:
-      `Get to know ${site.name}, an assisted living community offering personalized care and memory support in Oakland Park, Florida.`,
+      `Get to know ${site.name}, a family-owned assisted living community in Oakland Park, Florida.`,
   },
   services: {
-    title: "Services",
+    title: "Care & Services",
     description:
-      `Review the services listed by ${site.name} and questions to ask about room, personal care, medication, mobility, and assistive care.`,
+      `Explore personalized assisted living, care coordination, table-service dining, and activities at ${site.name}.`,
   },
   life: {
-    title: "Life at Good Hope",
+    title: "Life at Good Hope Manor",
     description:
-      `See supplied photos of living and dining rooms, a bedroom, and a bathroom at ${site.name}.`,
+      `Learn about dining, activities, community life, and spaces at ${site.name}.`,
   },
   families: {
     title: "For Families",
@@ -27,9 +27,23 @@ export const pageMetadata = {
       `Prepare for a conversation about services and care at ${site.name}, an assisted living community in Oakland Park.`,
   },
   reviews: {
-    title: "Reviews",
+    title: "Why Families Recommend Good Hope Manor",
     description:
-      `Find ${site.name} on Google Maps to view its current listing and reviews.`,
+      `Read review excerpts supplied by ${site.name} and learn how to arrange a visit.`,
+  },
+  referrals: {
+    title: "Referral Partners",
+    description:
+      `Information for families and community professionals considering assisted living referrals to ${site.name}.`,
+  },
+  privacy: {
+    title: "Privacy Policy",
+    description: `Read the website privacy information for ${site.name}.`,
+  },
+  accessibility: {
+    title: "Accessibility",
+    description:
+      `Learn about accessibility features on the ${site.name} website and how to request assistance.`,
   },
   contact: {
     title: "Contact",

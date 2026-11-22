@@ -1,6 +1,6 @@
 # 02 — Architecture and Technical Strategy
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-10-04
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -11,7 +11,7 @@
 | ADR-001 | **Next.js (App Router) + TypeScript + Tailwind CSS** | Accepted | Component-driven; static export for Phase 1; same codebase can gain server features in Phase 2 |
 | ADR-002 | **Static export** (`output: 'export'`) for Phase 1 | Accepted | Fastest possible pages, cheapest hosting, simplest handoff |
 | ADR-003 | **Formspree** (or equivalent) for the contact form in Phase 1 | Accepted | No backend yet; keep PII handling out of our infrastructure |
-| ADR-004 | **Typed content modules** in `src/content/` instead of copy hard-coded in JSX | Accepted | One source for name/address/phone; swapping placeholder copy is a data change |
+| ADR-004 | **Typed content modules** in `src/content/` instead of copy hard-coded in JSX | Accepted | Shared source for verified contact facts and client-approved copy; omit unsupported details until sourced |
 | ADR-005 | **Self-hosted fonts** via `next/font` | Accepted | No third-party requests; no layout shift |
 | ADR-006 | **Hosting:** Vercel or Cloudflare Pages | **Open** (OQ-09) | See §6 |
 | ADR-007 | Phase 2 built as a **modular monolith first**, services split only if needed | Proposed | See §9 |
@@ -103,8 +103,9 @@ good-hope-manor/
 │   ├── check-placeholders.mjs     # finds "[CONTENT NEEDED" strings
 │   └── check-bundle-size.mjs      # enforces NFR-PERF-04
 ├── tests/
-│   ├── a11y.spec.ts               # axe on all 7 routes + 404
+│   ├── a11y.spec.ts               # axe on all 10 routes + 404
 │   ├── navigation.spec.ts         # keyboard, skip link, aria-current, breadcrumbs
+│   ├── client-requirements.spec.ts # supplied copy, contact, footer, legal and referral routes
 │   └── contact-form.spec.ts       # validation, success, failure
 ├── src/
 │   ├── app/                       # Routing layer ONLY (thin pages)
@@ -119,14 +120,18 @@ good-hope-manor/
 │   │   ├── life/page.tsx
 │   │   ├── families/page.tsx
 │   │   ├── reviews/page.tsx
-│   │   └── contact/page.tsx
+│   │   ├── referrals/page.tsx
+│   │   ├── contact/page.tsx
+│   │   ├── privacy/page.tsx
+│   │   └── accessibility/page.tsx
 │   ├── components/
 │   │   ├── ui/                    # Primitives: Button, ButtonLink, TextLink, Input, Textarea,
 │   │   │   └── icons/             #   Select, RadioGroup, FormField, Card, Container, Section
 │   │   ├── layout/                # SiteHeader, UtilityBar, MainNav, MobileMenu, SiteFooter,
 │   │   │                          #   Breadcrumbs, SkipLink, StickyMobileBar
-│   │   └── sections/              # HomeHero, PageHero, PillarGrid, CareApproach, LifeGallery,
-│   │                              #   ReviewList, ReviewCard, ServiceList, FaqList, CtaBand,
+│   │   └── sections/              # HomeHero, HomeDining, HomeLocation, PageHero, PillarGrid,
+│   │                              #   CareApproach, LifeGallery, ReviewList, ReviewCard,
+│   │                              #   ServiceList, FaqList, CtaBand,
 │   │                              #   ContactForm, ContactDetails
 │   ├── content/                   # Typed data. Copy and facts live HERE, not in JSX
 │   │   ├── site.ts                # name, tagline, phone, address, url, directionsUrl
@@ -151,16 +156,16 @@ good-hope-manor/
 | `src/styles/globals.css` | `src/app/globals.css` | Matches the scaffold default; fewer moving parts for agents |
 | `TestimonialSlider.tsx` | `ReviewList.tsx` + `ReviewCard.tsx` | Auto-advancing sliders are hostile to screen-reader and low-dexterity users (03-RULES R-A11Y-12) |
 | `tailwind.config.ts` always | Version-dependent | Tailwind v4 has no JS config by default |
-| No content layer | `src/content/` + `src/types/` | DRY facts; placeholder swap is a data edit |
+| No content layer | `src/content/` + `src/types/` | DRY facts and verified copy; source-backed content updates are data edits |
 | No tests/scripts folders | Added | Accessibility and performance budgets must be enforced automatically |
 
 ### 5.3 Image pipeline
 
 | Step | Rule |
 | --- | --- |
-| Source | Use only authentic image files in the repository's root `assets/` directory; do not use images from other directories or remote sources |
+| Source | Use only supplied, eligible image files from the repository's `assets/` directory; do not use remote or generated facility imagery |
 | Process | `scripts/optimize-images.mjs`: max width 1600px (hero 2000px), WebP, quality ≈ 80, strip metadata (EXIF/GPS) |
-| Store | Keep image files under root `assets/` with descriptive kebab-case names (`dining-room-lunch.webp`) |
+| Store | Keep supplied source images under `assets/`; the `npm run images` pipeline writes optimized derivatives to ignored `assets/optimized/` |
 | Import | Static imports from `../../assets/` in `src/content/images.ts` so width/height are known at build time (prevents CLS) |
 | Render | `next/image` with correct `alt`; hero uses `priority`; all others lazy |
 | Manifest | Every image has `alt`, `caption?`, `decorative?`, `consentConfirmed` (for residents) in `images.ts` |

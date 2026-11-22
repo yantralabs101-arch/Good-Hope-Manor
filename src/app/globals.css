@@ -108,27 +108,6 @@
   mask-image: var(--home-hero-backdrop-mask);
 }
 
-.care-connection-overlay {
-  background:
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-neutral-base) 6%, transparent),
-      color-mix(in srgb, var(--color-neutral-base) 10%, transparent)
-    ),
-    radial-gradient(
-      ellipse at 50% 48%,
-      color-mix(in srgb, var(--color-neutral-base) 44%, transparent) 0%,
-      color-mix(in srgb, var(--color-neutral-base) 28%, transparent) 58%,
-      color-mix(in srgb, var(--color-neutral-base) 8%, transparent) 100%
-    );
-}
-
-.care-connection-image {
-  filter: blur(4px);
-  object-position: 52% 48%;
-  transform: scale(1.04);
-}
-
 .community-life-section {
   background-color: color-mix(
     in srgb,
@@ -215,10 +194,6 @@
       0 1px 3px rgb(26 26 26 / 23%);
   }
 
-  .care-connection-image {
-    object-position: 53% 48%;
-  }
-
 }
 
 @media (max-width: 639px) {
@@ -245,26 +220,6 @@
     text-shadow:
       0 1px 1px rgb(26 26 26 / 42%),
       0 1px 3px rgb(26 26 26 / 24%);
-  }
-
-  .care-connection-image {
-    filter: blur(3px);
-    object-position: 50% 48%;
-  }
-
-  .care-connection-overlay {
-    background:
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--color-neutral-base) 8%, transparent),
-        color-mix(in srgb, var(--color-neutral-base) 12%, transparent)
-      ),
-      radial-gradient(
-        ellipse at 50% 50%,
-        color-mix(in srgb, var(--color-neutral-base) 50%, transparent) 0%,
-        color-mix(in srgb, var(--color-neutral-base) 32%, transparent) 64%,
-        color-mix(in srgb, var(--color-neutral-base) 8%, transparent) 100%
-      );
   }
 
   .rose-petal-corner {
