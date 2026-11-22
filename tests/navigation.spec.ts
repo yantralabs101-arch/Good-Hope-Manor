@@ -126,10 +126,12 @@ test("LocalBusiness JSON-LD contains configured site facts and omits empty field
   expect(localBusiness).not.toHaveProperty("url");
 });
 
-test("home and life pages display loaded supplied photos", async ({ page }) => {
+test("home displays approved illustrations and life displays loaded supplied photos", async ({
+  page,
+}) => {
   await page.goto("/");
   const heroBackground = page.locator(
-    'div[role="img"][aria-label="A living room with sofas, armchairs, and a bookcase."]',
+    'div[role="img"][aria-label="Illustrative image of three older adults smiling together in a garden."]',
   );
   await expect(heroBackground).toBeVisible();
   const backgroundUrl = await heroBackground.evaluate((element) => {
@@ -141,6 +143,20 @@ test("home and life pages display loaded supplied photos", async ({ page }) => {
   }
   const backgroundResponse = await page.request.get(backgroundUrl);
   expect(backgroundResponse.ok()).toBe(true);
+  const caregivingIllustration = page.getByRole("img", {
+    name: "Illustrative image of a caregiver talking with an older woman in a garden.",
+  });
+  await expect(caregivingIllustration).toBeVisible();
+  await expect
+    .poll(() =>
+      caregivingIllustration.evaluate(
+        (image) =>
+          image instanceof HTMLImageElement &&
+          image.complete &&
+          image.naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
   await expect
     .poll(() =>
       page.locator("main img").evaluateAll((images) =>
@@ -157,25 +173,26 @@ test("home and life pages display loaded supplied photos", async ({ page }) => {
   await page.goto("/life/");
   await expect(page.locator("main img")).toHaveCount(6);
   await expect(page.locator("main img[alt='']")).toHaveCount(0);
-  await expect
-    .poll(() =>
-      page.locator("main img").evaluateAll((images) =>
-        images.every(
-          (image) =>
-            image instanceof HTMLImageElement &&
-            image.complete &&
-            image.naturalWidth > 0,
+  for (const image of await page.locator("main img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        image.evaluate(
+          (element) =>
+            element instanceof HTMLImageElement &&
+            element.complete &&
+            element.naturalWidth > 0,
         ),
-      ),
-    )
-    .toBe(true);
+      )
+      .toBe(true);
+  }
 });
 
 test("homepage hero background covers the section at responsive widths", async ({
   page,
 }) => {
   const heroBackground = page.locator(
-    'div[role="img"][aria-label="A living room with sofas, armchairs, and a bookcase."]',
+    'div[role="img"][aria-label="Illustrative image of three older adults smiling together in a garden."]',
   );
 
   for (const width of [1440, 768, 390, 320]) {
@@ -243,6 +260,11 @@ test("family care approach has a clear responsive editorial layout", async ({
     await expect(
       section.getByRole("heading", {
         name: "Personalized Assisted Living",
+      }),
+    ).toBeVisible();
+    await expect(
+      section.getByRole("img", {
+        name: "Illustrative image of a caregiver talking with an older woman in a garden.",
       }),
     ).toBeVisible();
     await expect(section.locator("p").first()).toBeVisible();

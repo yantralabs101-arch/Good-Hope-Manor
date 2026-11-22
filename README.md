@@ -35,7 +35,7 @@ Home, About Us, Care & Services, Life at Good Hope Manor, For Families, Reviews,
 ## Project notes
 
 - Read the project requirements in [`docs/`](./docs/) before making changes.
-- The pages use copy from the verified client brief and supplied live-site reference. Six supplied interior photos are optimized to metadata-stripped WebP derivatives; AI-generated garden photos and conceptual activity illustrations are not rendered. Image authenticity and publication approval still require client confirmation.
+- The pages use copy from the verified client brief and supplied live-site reference. Six supplied interior photos are optimized to metadata-stripped WebP derivatives. The Home hero and care approach also use two owner-approved garden concepts, identified as illustrative in their accessible text and not presented as actual residents, staff, or services. Image authenticity and publication approval for the supplied interior photos still require client confirmation.
 - The reference site's editorial typography inspired Newsreader headings and Source Sans 3 body text. Good Hope Manor's documented color palette remains in place.
 - The client supplied three review excerpts and an authorization statement. The Google Maps search remains a lookup/directions fallback, not an official business-profile URL.
 - Contact address, phone, email, fax, hours, license wording, AHCA destination, and policy statements are sourced from the client brief or supplied live-site reference. Reconfirm current contact details and photo permissions before production.

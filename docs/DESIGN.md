@@ -351,7 +351,7 @@ Rules: static, no auto-advance; grid 1 / 2 columns; text 18px; stars are decorat
 | Mobile | H1 → lead paragraph → CTA stack (Primary large, then Secondary "Call …") → image (`aspect-[4/3] rounded-lg object-cover`) |
 | `lg` | Two columns: text 5/12, image 7/12; CTAs side by side |
 
-Home hero uses a real exterior or community photo, loaded with `priority`. Inner-page hero (`PageHero`) is text only on `brand-secondary-tint`: H1 + one-sentence intro + breadcrumbs above.
+Home hero uses the owner-approved garden illustration as a background; its accessible label identifies it as illustrative. Inner-page hero (`PageHero`) is text only on `brand-secondary-tint`: H1 + one-sentence intro + breadcrumbs above.
 
 ### 6.9 Sticky mobile bar (`< lg` only)
 
@@ -422,7 +422,7 @@ Section order for each route. Reshma's wireframes override layout details.
 
 | Rule | Detail |
 | --- | --- |
-| Authenticity | **Only** real photos of Good Hope Manor: exterior, lounge, dining areas, bedrooms, salon, library, courtyard, arts & crafts, staff, residents. No stock imagery |
+| Authenticity | Photos presented as Good Hope Manor spaces or people must be genuine, supplied photos. The two owner-approved garden concepts may be used only as illustrations, not as evidence of actual residents, staff, or services. No stock imagery |
 | Location | Use only existing image files in the repository's root `assets/` directory; do not look in other directories or remote sources |
 | Consent | Resident photos only with a signed release confirmed by the client (R-CONTENT-04) |
 | Shot list (request from client) | Exterior (front, entry), lounge, dining room (a meal in progress), a bedroom, beauty salon, library, courtyard, arts & crafts session, caregiver with resident, group activity |
@@ -431,7 +431,7 @@ Section order for each route. Reshma's wireframes override layout details.
 | Alt text | Describe content and relevance. Good: "Residents and a caregiver painting at a table in the arts and crafts room." Bad: "image of people", "photo1.webp" |
 | Decorative | Backgrounds and ornamental shapes use `alt=""` |
 | Missing photo | Omit the unsupported image or use another relevant supplied facility photo; never render a photo placeholder |
-| Concept illustrations | Do not use generated or conceptual activity/care illustrations on public routes; use only supplied facility photography for facility imagery |
+| Concept illustrations | The owner-approved garden illustrations (`Joyful Laughter in the Garden (1).png` and `Warm Garden Caregiving Conversation.png`) may appear on Home with alt text identifying them as illustrative. Do not imply they depict actual Good Hope Manor residents, staff, or services; other generated imagery requires approval |
 
 ---
 
