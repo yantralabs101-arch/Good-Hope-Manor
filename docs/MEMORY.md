@@ -1,6 +1,6 @@
 # 06 — Memory: Project State and Handoff Tracking
 
-> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-11-22
+> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-11-25
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -29,11 +29,11 @@
 | Code status | **10 static public routes implemented** with client-supplied care/referral/review copy, contact details, footer disclosures, privacy/accessibility routes, and client-content tests; Documents/login/admin remains deferred. Home uses six supplied interior photos plus two owner-approved garden concepts; their accessible text identifies them as illustrative, not actual residents, staff, or services. Next.js 16.4.6. Latest `npm run lint`, `npm run typecheck`, `npm run build`, `npm run test:a11y` (11), `npm test` (35), and `npm run check:content` all pass after restoration. Build warns when `NEXT_PUBLIC_SITE_URL` is unset. Earlier full dependency audit reported 9 development/transitive findings (8 moderate, 1 high); not rerun in this implementation pass. |
 | Repo | `yantralabs101-arch/Good-Hope-Manor` |
 | Active branch | `feature/alpha-build-website-r-01`, based on `develop`; HEAD `eb17f00` (`Some UI changes for Home page`) matches `origin/feature/alpha-build-website-r-01`; additional local changes are uncommitted |
-| Hosting | **Undecided** — Vercel vs Cloudflare Pages (OQ-09) |
+| Hosting | **Cloudflare Pages selected for Phase 1 static hosting**; project/deployment setup pending |
 | Domain | *(unknown — OQ-01)* |
 | Form endpoint | *(not created — P0-05)* |
 | Pinned versions | Node 22.19.0 (`.nvmrc`); Next.js 16.4.6; React 19.3.0; Tailwind CSS 4.3.3; TypeScript 5.9.3 |
-| Last updated | 2026-11-22 |
+| Last updated | 2026-11-25 |
 
 ---
 
@@ -92,7 +92,7 @@
 | ID | Blocker | Owner | Needed by | Status |
 | --- | --- | --- | --- | --- |
 | B-1 | Confirm supplied interior images are authentic and approved for use; obtain releases before any future resident imagery | Nintu → client | Oct 6 | Six supplied unwatermarked room images are displayed; two watermarked images excluded; image approval remains unconfirmed |
-| B-2 | Final hosting choice (Vercel vs Cloudflare Pages) | Akhil | Oct 7 | Open |
+| B-2 | Final hosting choice (Vercel vs Cloudflare Pages) | Akhil | Oct 7 | Resolved: Cloudflare Pages selected; deployment setup pending |
 | B-3 | Approved form endpoint not created | Aditya / Akhil | Oct 6 | Open; form uses call fallback |
 | B-4 | Wireframe handoff/status | Reshma | Oct 5 (first), Oct 6 (rest) | Not confirmed; MVP follows DESIGN.md |
 
@@ -108,7 +108,7 @@
 | OQ-06 | No resident photos currently published; confirm releases before any future resident imagery | Nintu → client | Not needed for current imagery; confirm before adding resident photos |
 | OQ-07 | Analytics wanted? | Nintu → client | Open |
 | OQ-08 | Future languages | Nintu → client | Open |
-| OQ-09 | Hosting platform | Akhil | Open |
+| OQ-09 | Hosting platform | Akhil | Resolved: Cloudflare Pages for Phase 1 static hosting |
 | OQ-10 | Public email supplied as `info@goodhopemanor.com` | Client brief/live reference | Implemented; reconfirm before release |
 
 ### 4.3 Content still needed
@@ -136,6 +136,7 @@ Tracked in 01-PRD §9 (CI-01 – CI-12). Update statuses here when items arrive:
 
 | ID | Date | Decision | Reason | Owner |
 | --- | --- | --- | --- | --- |
+| D-014 | 2026-11-25 | Use Cloudflare Pages Git integration for Phase 1 static hosting; keep GoDaddy as domain registrar/DNS provider until an approved custom-domain cutover | The existing site is a static export; a `pages.dev` deployment can be published without DNS changes, with `www` connected later if approved | Project team |
 | D-013 | 2026-11-22 | Restore the existing garden-laughter and garden-caregiving concept images on Home; identify them as illustrative in accessible text | The user clarified these were intentional project concepts and asked to restore them; they are not described as actual Good Hope Manor residents, staff, or services | Aditya |
 | D-012 | 2026-11-22 | Implement the verified client brief as a 10-route public site; defer Documents/login/admin functionality | The brief adds Referral Partners, Privacy Policy and Accessibility and supplies the related care, contact, review and footer copy; the user explicitly deferred the document portal | Aditya |
 | D-011 | 2026-11-22 | Do not render generated garden/caregiver photos or conceptual activity illustrations; use supplied room photography *(superseded by D-013 for the two named garden concepts)* | The client requires genuine Good Hope Manor photos and asks to remove AI/watermarked imagery | Aditya |
@@ -149,7 +150,7 @@ Tracked in 01-PRD §9 (CI-01 – CI-12). Update statuses here when items arrive:
 | D-003 | 2026-10-04 | Spec delivered as **six separate markdown files** in the root `docs/` directory (earlier draft called itself a single "HTML master document") | Easier for IDE/agents to load, review and update individually | Aditya |
 | D-002 | 2026-10-04 | Primary brand colour is `#8a1f2d` | Matches the core business-name colour requirement | Spec v2.0 |
 | D-001 | 2026-10-04 | Move from Vanilla HTML/CSS/JS to **Next.js (App Router) + Tailwind** | Repo handoff to DNS/hosting company and Phase 2 growth path | Spec v2.0 |
-| *(pending)* | — | Hosting: Vercel vs Cloudflare Pages | Awaiting Akhil's research (OQ-09) | Akhil |
+| *(pending)* | — | Hosting: Vercel vs Cloudflare Pages | Resolved by D-014; deploy setup remains pending | Project team |
 
 ---
 
@@ -187,6 +188,7 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-11-25 | Copilot | Added `docs/DEPLOYMENT.md` describing Cloudflare Pages Git setup, a `pages.dev` deployment that leaves GoDaddy DNS unchanged, custom `www` publishing that changes only its DNS record, and the limits of the mentor’s `/stg/` proposal with the current root-based export. Confirmed the existing GitHub Actions workflow checks pull requests and `main`; no Cloudflare project or deployment was created. Recorded the Phase 1 Cloudflare decision (D-014). | `docs/DEPLOYMENT.md`, `docs/MEMORY.md` | Connect the GitHub repository to Cloudflare Pages, deploy and check the `pages.dev` build; connect `www` only after client approval |
 | 2026-11-22 | Copilot | Implemented the verified client requirements across the 10-route static site: updated client copy/service hierarchy, added Referral Partners, Privacy Policy and Accessibility routes, supplied review excerpts/contact/footer information, and restored two owner-approved garden illustrations at the user's request. Their accessible text identifies them as illustrative. Added client-specific Playwright checks and updated route/design/readiness documentation. Lint, typecheck, build, 11 axe checks, 35 Playwright tests, and content check pass; build notes `NEXT_PUBLIC_SITE_URL` is unset. Login/document administration remains deferred. | `src/`, `tests/`, `README.md`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/PHASES.md`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Obtain final client/regulatory approval for copy/contact details and actual interior-photo/review permissions; configure domain and approved form endpoint; rerun Lighthouse/dependency audit and release checks on Node 22.19.0 |
 | 2026-11-22 | Copilot | Ran and committed the approved Next.js security update as `adafbd9`; package manifest/lockfile now pin 16.4.6 (the previously installed package was 16.4.0 despite the manifest's 16.4.4). `npm test` (26), `npm run test:a11y` (8), lint, typecheck, static build, and placeholder check pass. Production dependency audit is clear; full audit reports 9 development/transitive findings (8 moderate, 1 high). Tests ran on Node 22.18.0 rather than the pinned 22.19.0; Lighthouse reports the runtime is below its engine requirement. Updated the readiness report with final results. | `package.json`, `package-lock.json`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Address dependency audit findings; use Node 22.19.0 for final verification; resolve the client content and manual-review items in the readiness report |
 | 2026-11-22 | Copilot | Compared the client-provided verified website brief with the current source and existing automated checks; added `docs/CLIENT-REQUIREMENTS-READINESS.md`. `npm run lint` (retry), `npm run typecheck`, and `npm run check:content` pass. `npm test` did not start because the Next.js dev server displayed a security-upgrade recommendation and exited; no Playwright tests ran. No site implementation was changed. | `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Confirm client/regulatory copy, contact details, review/image permissions and destinations; decide how to handle the Next.js security upgrade, then rerun blocked tests and production build |
