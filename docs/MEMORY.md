@@ -1,6 +1,6 @@
 # 06 — Memory: Project State and Handoff Tracking
 
-> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-11-22
+> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-11-26
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -23,6 +23,7 @@
 | Client | Good Hope Manor — assisted living community, 2251 NW 29th Ct., Oakland Park, FL 33311 · (954) 677-2900 · info@goodhopemanor.com · fax (954) 486-5335 (verified brief/live reference; reconfirm before release) |
 | Brand line | "A Place to Call Home. Quality Care Without Compromise." |
 | Current phase | **Phase 1** — implementation complete; client approvals and release checks pending |
+| Staging preview | `https://definite-jumpy-ports.replit.app/` — smoke-checked 2026-11-26; Replit-injected script is blocked by the site's CSP |
 | Spec version | v2.1 (six files) |
 | Demo window | **October 9–10, 2026** |
 | Phase 1 budget | 15–20 hours (set at kickoff, Sept 26) |
@@ -33,7 +34,7 @@
 | Domain | *(unknown — OQ-01)* |
 | Form endpoint | *(not created — P0-05)* |
 | Pinned versions | Node 22.19.0 (`.nvmrc`); Next.js 16.4.6; React 19.3.0; Tailwind CSS 4.3.3; TypeScript 5.9.3 |
-| Last updated | 2026-11-22 |
+| Last updated | 2026-11-26 |
 
 ---
 
@@ -70,12 +71,15 @@
 - [x] Restored the two owner-approved garden concepts to the Home hero and care approach; accessible text identifies them as illustrative rather than actual residents or staff
 - [x] Updated display/body typography to Newsreader and Source Sans 3, drawing on the user-provided reference site's editorial style while retaining the documented brand palette
 - [x] Lint, typecheck, static build, placeholder check and client-content checks pass; all 35 Playwright tests and 11 route/not-found axe tests pass
+- [x] Smoke-checked the deployed Replit preview: all 10 public routes returned HTTP 200 with one main heading; mobile menu keyboard behavior and homepage widths from 320 to 1440 px passed
+- [x] Created and reopened the six-slide branded project overview, acceptance criteria, delivery timeline, and QA handoff presentation
 
 ### 3.2 In progress
 
 - [ ] Rerun Lighthouse against the expanded 10-route build; prior scores (Home 92/94, Services 94 once) are historical and do not verify the current version
 - [ ] Manual keyboard, screen-reader and cross-browser review
 - [ ] Client/regulatory review of care/admission wording; reconfirm address, contact details and hours; confirm photo authenticity/rights and review authorization; configure production domain and approved form endpoint
+- [ ] Manually verify all lazy-loaded gallery images on the staging deployment; assess the Replit-injected `i.replit.com` script blocked by CSP and confirm whether it is needed
 
 ### 3.3 Immediate next action (Aditya)
 
@@ -187,6 +191,7 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-11-26 | Copilot | Smoke-checked `https://definite-jumpy-ports.replit.app/`: all 10 public routes returned HTTP 200 and one main heading; mobile menu opened, closed with Escape, and returned focus; Home showed its hero/CTA without horizontal overflow at 320, 390, 768, and 1440 px; Contact showed the call-only fallback with correct phone/email links. No contact submission was attempted because no endpoint is configured. Observed the Replit-injected `i.replit.com/script.js` blocked by the site's CSP; several lazy gallery images did not expose a `currentSrc` during the check, so full image loading remains manual QA. Created the six-slide branded PowerPoint and confirmed PowerPoint reopens it. Local lint, typecheck, build, 35 Playwright and 11 axe results are the latest recorded local checks from the prior implementation pass, not rerun against the staging deployment. | `Good-Hope-Manor-Website-Overview-QA-Timeline.pptx`, `docs/MEMORY.md` | Complete manual gallery, keyboard/screen-reader, cross-browser and device checks; confirm CSP behavior; obtain client/regulatory approvals and configure the production domain and form endpoint |
 | 2026-11-22 | Copilot | Implemented the verified client requirements across the 10-route static site: updated client copy/service hierarchy, added Referral Partners, Privacy Policy and Accessibility routes, supplied review excerpts/contact/footer information, and restored two owner-approved garden illustrations at the user's request. Their accessible text identifies them as illustrative. Added client-specific Playwright checks and updated route/design/readiness documentation. Lint, typecheck, build, 11 axe checks, 35 Playwright tests, and content check pass; build notes `NEXT_PUBLIC_SITE_URL` is unset. Login/document administration remains deferred. | `src/`, `tests/`, `README.md`, `docs/PRD.md`, `docs/DESIGN.md`, `docs/ARCHITECTURE.md`, `docs/PHASES.md`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Obtain final client/regulatory approval for copy/contact details and actual interior-photo/review permissions; configure domain and approved form endpoint; rerun Lighthouse/dependency audit and release checks on Node 22.19.0 |
 | 2026-11-22 | Copilot | Ran and committed the approved Next.js security update as `adafbd9`; package manifest/lockfile now pin 16.4.6 (the previously installed package was 16.4.0 despite the manifest's 16.4.4). `npm test` (26), `npm run test:a11y` (8), lint, typecheck, static build, and placeholder check pass. Production dependency audit is clear; full audit reports 9 development/transitive findings (8 moderate, 1 high). Tests ran on Node 22.18.0 rather than the pinned 22.19.0; Lighthouse reports the runtime is below its engine requirement. Updated the readiness report with final results. | `package.json`, `package-lock.json`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Address dependency audit findings; use Node 22.19.0 for final verification; resolve the client content and manual-review items in the readiness report |
 | 2026-11-22 | Copilot | Compared the client-provided verified website brief with the current source and existing automated checks; added `docs/CLIENT-REQUIREMENTS-READINESS.md`. `npm run lint` (retry), `npm run typecheck`, and `npm run check:content` pass. `npm test` did not start because the Next.js dev server displayed a security-upgrade recommendation and exited; no Playwright tests ran. No site implementation was changed. | `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md` | Confirm client/regulatory copy, contact details, review/image permissions and destinations; decide how to handle the Next.js security upgrade, then rerun blocked tests and production build |
