@@ -20,10 +20,10 @@ export default function LifePage() {
         title={pageCopy.life.title}
       />
       <Section>
-        <p className="mx-auto max-w-4xl">{pageCopy.life.community}</p>
         <h2 className="mt-8 font-heading text-3xl text-brand-primary">
           {pageCopy.life.activitiesHeading}
         </h2>
+        <p className="mx-auto mt-4 max-w-4xl">{pageCopy.life.community}</p>
         <p className="mt-4 max-w-4xl">{pageCopy.life.activities}</p>
         <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {pageCopy.life.activitiesList.map((activity) => (
