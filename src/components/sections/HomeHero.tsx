@@ -11,7 +11,7 @@ export function HomeHero() {
     <section className="relative isolate overflow-hidden bg-neutral-base py-8 md:py-12 lg:py-16">
       <div
         aria-label={homeHeroBackground.alt}
-        className="absolute inset-0 -z-10 bg-cover bg-[position:50%_42%] sm:bg-[position:50%_48%]"
+        className="absolute inset-0 -z-10 bg-brand-primary bg-cover bg-[position:50%_42%] sm:bg-[position:50%_48%]"
         role="img"
         style={{ backgroundImage: `url("${homeHeroBackground.src.src}")` }}
       />
@@ -44,10 +44,14 @@ export function HomeHero() {
             </a>
           </div>
           <BreezeBlockPattern
-            className="absolute bottom-5 right-5 h-20 w-20 text-neutral-surface/80 lg:hidden"
+            className="absolute bottom-5 right-5 h-20 w-20 text-brand-primary xl:hidden"
             id="breeze-block-panel"
           />
         </div>
+        <BreezeBlockPattern
+          className="absolute right-8 top-8 hidden h-28 w-28 text-brand-primary xl:block"
+          id="breeze-block-image"
+        />
       </Container>
     </section>
   );

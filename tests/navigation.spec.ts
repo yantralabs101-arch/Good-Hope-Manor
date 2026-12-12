@@ -74,10 +74,12 @@ test("maroon bands invert primary actions and respect reduced motion", async ({
   await expect(page.locator("svg:has(#breeze-block-image)")).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("svg:has(#breeze-block-panel)")).toBeVisible();
+  const mobileBreezePattern = page.locator("svg:has(#breeze-block-panel)");
+  await expect(mobileBreezePattern).toBeVisible();
+  await expect(mobileBreezePattern).toHaveCSS("color", maroon);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(page.locator(".nav-pill").first()).toHaveCSS(
+  await expect(page.locator('header nav[aria-label="Primary"] a').first()).toHaveCSS(
     "transition-duration",
     "0s",
   );
