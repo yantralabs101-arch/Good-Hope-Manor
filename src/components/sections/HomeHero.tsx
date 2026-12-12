@@ -1,6 +1,7 @@
 import { site } from "@/content/site";
 import { homeHeroBackground } from "@/content/images";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BreezeBlockPattern } from "@/components/ui/BreezeBlockPattern";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { pageCopy } from "@/content/pages";
