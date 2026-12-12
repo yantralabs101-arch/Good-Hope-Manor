@@ -1,6 +1,6 @@
 # Client Requirements — Website Readiness
 
-- **Assessment date:** 2026-11-22
+- **Assessment date:** 2026-12-10
 - **Source reviewed:** Client-provided `Updated Good Hoep Manor website matters (Verified).docx` and verified public reference pages
 - **Scope:** Current public website only. The previously discussed Documents page and role-based login/admin portal remain deferred and are not assessed here.
 
@@ -10,7 +10,7 @@
 
 The public site now has ten statically exported routes. It includes the Referral Partners, Privacy Policy and Accessibility pages; supplied service, dining, contact, footer and review content; client-requested qualifications; and client-specific Playwright checks. At the owner's request, two existing garden concept images are restored on Home and identified as illustrative in their accessible text; they are not represented as actual Good Hope Manor residents, staff, or services. No Documents page, login, or admin portal has been added.
 
-The current automated gates pass: lint, typecheck, build, 35 Playwright tests, 11 axe checks, and the content-placeholder check. These results establish implementation and automated behavior, not client acceptance. Regulatory-sensitive wording, contact details, photo/review permissions, manual accessibility, hosting/domain and form endpoint still require review or configuration. The production dependency audit was clear in the prior audit; the full development dependency audit reported findings and has not been rerun for this implementation pass.
+On 2026-12-10, using Node 22.19.0 at commit `6dff69db2dea926970c862ded84064e6ef4bec4e`, lint, typecheck, the 10-route static build, all 35 Playwright tests, and the content-placeholder check passed. Lighthouse ran against seven routes: Accessibility and SEO scored 100 on each, but Performance scored 91 on Home and 94 on Life at Good Hope, below the 95 threshold; the other five routes scored 95 or higher. Lighthouse therefore failed its performance gate. These results establish implementation and automated behavior, not client acceptance. Regulatory-sensitive wording, contact details, photo/review permissions, manual accessibility, hosting/domain and form endpoint still require review or configuration. The production dependency audit was clear in the prior audit; the full development dependency audit reported findings and has not been rerun for this implementation pass.
 
 ## Status definitions
 
@@ -23,16 +23,16 @@ The current automated gates pass: lint, typecheck, build, 35 Playwright tests, 1
 
 | Check | Result | Output / limitation |
 |---|---|---|
-| `npm run lint` | **PASS** | ESLint completed successfully. |
-| `npm run typecheck` | **PASS** | TypeScript check completed; image processing ran as part of the project workflow. |
-| `npm run build` | **PASS** | Next.js 16.4.6 generated a static export for all 10 public routes. `NEXT_PUBLIC_SITE_URL` is unset, so canonical and absolute social/sitemap URLs are omitted. |
-| `npm test` | **PASS** | 35 Playwright tests passed, including client-content, navigation, form, image and responsive checks. |
-| `npm run test:a11y` | **PASS** | 11 axe checks passed across the public routes and not-found page. This is automated testing, not a manual accessibility audit. |
-| `npm run check:content` | **PASS** | No content/photo placeholders found in `src/content`; this does not certify factual accuracy or legal approval. |
+| `npm run lint` | **PASS (2026-12-10)** | Exit code 0 on Node 22.19.0 at commit `6dff69d`. |
+| `npm run typecheck` | **PASS (2026-12-10)** | Exit code 0; image processing ran as part of the project workflow. |
+| `npm run build` | **PASS (2026-12-10)** | Next.js 16.4.6 generated a static export for all 10 public routes. `NEXT_PUBLIC_SITE_URL` is unset, so canonical and absolute social/sitemap URLs are omitted. |
+| Playwright suite | **PASS (2026-12-10)** | 35 tests passed: 11 axe, 18 end-to-end/navigation, and 6 client-requirement tests. |
+| `npm run check:content` | **PASS (2026-12-10)** | No content/photo placeholders found in `src/content`; this does not certify factual accuracy or legal approval. |
+| Playwright Chromium | **PASS (2026-12-10)** | Playwright 1.64.0 browser installed and listed successfully. |
 | Production dependency audit | **PASS, prior audit** | The last recorded `npm audit --omit=dev` reported no production dependency vulnerabilities; this was not rerun in this implementation pass. |
 | Full dependency audit | **FOLLOW-UP** | The prior full audit reported 9 development/transitive findings (8 moderate, 1 high, including `zod`). Not rerun here; review and resolve with a compatible, deliberate update. |
-| Node runtime | **FOLLOW-UP** | Checks ran with Node 22.18.0; `.nvmrc` pins 22.19.0. Repeat release gates on the pinned version. |
-| Lighthouse | **NOT RUN on current 10-route build** | Previous scores are historical and do not verify this implementation. Rerun after setting `NEXT_PUBLIC_SITE_URL` and using Node 22.19.0. |
+| Node runtime | **PASS (2026-12-10)** | Checks ran with Node 22.19.0, matching `.nvmrc`. |
+| Lighthouse | **FAIL (2026-12-10)** | Seven configured routes tested. Performance: Home 91 (LCP 3.4 s), About 99, Services 95, Life 94 (LCP 3.1 s), Families 96, Reviews 97, Contact 96. Accessibility and SEO were 100 on all seven. Required thresholds are Performance ≥95, Accessibility 100, SEO ≥95. `NEXT_PUBLIC_SITE_URL` remains unset. The script does not yet test all 10 public routes. |
 | Manual accessibility/browser review | **NOT RUN** | Keyboard-only, screen-reader, real-device and cross-browser checks remain outstanding. |
 
 ## Client requirement assessment
@@ -63,7 +63,7 @@ The current automated gates pass: lint, typecheck, build, 35 Playwright tests, 1
 1. Client/qualified reviewer: approve care, admission, license and service-scope wording on the rendered pages.
 2. Client: reconfirm address, phone, email, fax and office/visiting hours; approve review excerpts and photo authenticity/publication rights.
 3. Product owner: supply the final domain, official Google Business profile URL (if desired), hosting choice and approved contact-form endpoint. The current Google Maps search is a lookup fallback, not an official profile link.
-4. Engineering: set `NEXT_PUBLIC_SITE_URL`; rerun lint, typecheck, build, Playwright, axe, Lighthouse and the dependency audit on Node 22.19.0.
+4. Engineering: set `NEXT_PUBLIC_SITE_URL`; investigate the Home/Life Lighthouse findings and extend route coverage, then rerun the Lighthouse gate on Node 22.19.0. Rerun other gates after any code/configuration changes; review the full dependency audit separately.
 5. QA: perform keyboard-only, screen-reader, cross-browser and real-device review; inspect deployed route links, metadata and images.
 
-**Production decision:** The identified implementation gaps are addressed and automated checks pass. Do not treat this as client sign-off or production approval until the manual approvals and release follow-up above are completed.
+**Production decision:** The functional and automated Playwright checks pass, but the latest Lighthouse performance gate fails on Home and Life, and Lighthouse does not cover all 10 public routes. Do not treat this as client sign-off or production approval until performance is investigated, route coverage is addressed, and the manual approvals and release follow-up above are completed.
