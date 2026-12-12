@@ -10,7 +10,7 @@
     "start": "next start",
     "lint": "eslint",
     "pretypecheck": "npm run images",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "next typegen && tsc --noEmit",
     "test": "playwright test",
     "test:a11y": "playwright test tests/a11y.spec.ts",
     "test:e2e": "playwright test tests/navigation.spec.ts tests/contact-form.spec.ts",
