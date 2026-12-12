@@ -13,6 +13,7 @@
 # testing
 /coverage
 /.lighthouseci
+/lighthouse-reports/
 /playwright-report
 /test-results
 

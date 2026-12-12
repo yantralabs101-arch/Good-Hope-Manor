@@ -10,7 +10,10 @@ const routes = [
   "/life/",
   "/families/",
   "/reviews/",
+  "/referrals/",
   "/contact/",
+  "/privacy/",
+  "/accessibility/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

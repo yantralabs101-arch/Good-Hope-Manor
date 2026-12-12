@@ -9,12 +9,13 @@ export type Service = {
   slug: string;
   title: string;
   summary: string;
+  details?: string[];
 };
 
 export type Review = {
   id: string;
-  author: string;
-  rating: 1 | 2 | 3 | 4 | 5;
+  source: string;
+  dateTime: string;
   dateLabel: string;
   text: string;
 };

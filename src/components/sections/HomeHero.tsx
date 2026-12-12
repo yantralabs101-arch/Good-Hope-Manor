@@ -1,24 +1,47 @@
+import Image from "next/image";
 import { site } from "@/content/site";
-import { homeHeroPhoto } from "@/content/images";
+import {
+  homeHeroBackground,
+  homeHeroBackgroundMobile,
+} from "@/content/images";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { BreezeBlockPattern } from "@/components/ui/BreezeBlockPattern";
-import { CommunityPhotoImage } from "@/components/ui/CommunityPhotoImage";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
 import { pageCopy } from "@/content/pages";
 
 export function HomeHero() {
   return (
-    <section className="bg-neutral-surface py-6 md:py-10 lg:py-12">
-      <Container className="grid overflow-hidden rounded-xl bg-brand-primary p-0 shadow-sm lg:grid-cols-12">
-        <div className="on-dark relative flex flex-col justify-center px-6 pb-32 pt-8 text-neutral-surface sm:px-8 sm:pt-10 lg:col-span-5 lg:px-10 lg:pb-14 lg:pt-14">
-          <p className="text-base font-semibold">
-            {pageCopy.home.eyebrow}
-          </p>
-          <h1 className="mt-3 font-heading text-4xl font-medium leading-tight text-neutral-surface lg:text-5xl">
-            A Place to Call Home.
+    <section className="relative isolate overflow-hidden bg-neutral-base py-8 md:py-12 lg:py-16">
+      <picture className="absolute inset-0 -z-10">
+        <source
+          media="(max-width: 639px)"
+          srcSet={homeHeroBackgroundMobile.src}
+        />
+        <Image
+          alt={homeHeroBackground.alt}
+          className="object-cover object-[50%_42%] sm:object-[50%_48%]"
+          fetchPriority="high"
+          fill
+          loading="eager"
+          sizes="100vw"
+          src={homeHeroBackground.src}
+        />
+      </picture>
+      <div aria-hidden="true" className="home-hero-wash absolute inset-0 -z-10" />
+      <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="relative isolate p-6 motion-safe:animate-[home-hero-reveal_200ms_ease-out_both] sm:p-8 lg:col-span-5 lg:p-9">
+          <div
+            aria-hidden="true"
+            className="home-hero-backdrop pointer-events-none absolute inset-0 -z-10"
+          />
+          <h1 className="home-hero-heading font-heading text-4xl leading-tight text-brand-primary lg:text-5xl">
+            {pageCopy.home.title}
           </h1>
-          <p className="mt-5 max-w-prose text-xl leading-relaxed text-neutral-surface">
+          <p className="home-hero-introduction mt-4 max-w-prose font-heading text-2xl font-medium leading-relaxed tracking-[0.01em] text-white sm:mt-5">
+            {pageCopy.home.subtitle}
+          </p>
+          <p className="mt-3 max-w-prose text-lg leading-relaxed text-white">
             {pageCopy.home.introduction}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -34,21 +57,14 @@ export function HomeHero() {
             </a>
           </div>
           <BreezeBlockPattern
-            className="absolute bottom-5 right-5 h-20 w-20 text-neutral-surface/80 lg:hidden"
+            className="absolute bottom-5 right-5 h-20 w-20 text-brand-primary xl:hidden"
             id="breeze-block-panel"
           />
         </div>
-        <div className="relative min-h-64 sm:min-h-80 lg:col-span-7 lg:min-h-[32rem]">
-          <CommunityPhotoImage
-            eager
-            photo={homeHeroPhoto}
-            sizes="(max-width: 1023px) 100vw, 58vw"
-          />
-          <BreezeBlockPattern
-            className="absolute right-5 top-5 hidden h-28 w-28 text-neutral-surface/80 sm:right-8 sm:top-8 sm:h-40 sm:w-40 lg:block"
-            id="breeze-block-image"
-          />
-        </div>
+        <BreezeBlockPattern
+          className="absolute right-8 top-8 hidden h-28 w-28 text-brand-primary xl:block"
+          id="breeze-block-image"
+        />
       </Container>
     </section>
   );

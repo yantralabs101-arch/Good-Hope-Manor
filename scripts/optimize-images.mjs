@@ -11,6 +11,11 @@ const images = [
   { source: "living_room2.jpg", output: "living-room-2.webp", width: 1400 },
   { source: "living_room3.jpg", output: "living-room-3.webp", width: 1200, quality: 70 },
   { source: "washing_closet.jpg", output: "washing-closet.webp", width: 1400 },
+  { source: "Joyful Laughter in the Garden (1).png", output: "garden-laughter.webp", width: 1400, quality: 74 },
+  { source: "Joyful Laughter in the Garden (1).png", output: "garden-laughter-mobile.webp", width: 800, quality: 74, extract: { left: 358, top: 0, width: 955, height: 941 } },
+  { source: "Warm Garden Caregiving Conversation.png", output: "warm-garden-caregiving-conversation.webp", width: 1400, quality: 74 },
+  { source: "Delicate Rose Petals on Ivory.png", output: "rose-petal-upper-left.webp", width: 360, quality: 82, extract: { left: 0, top: 70, width: 360, height: 300 } },
+  { source: "Delicate Rose Petals on Ivory.png", output: "rose-petal-lower-right.webp", width: 360, quality: 82, extract: { left: 1311, top: 580, width: 360, height: 330 } },
 ];
 
 await mkdir(outputDirectory, { recursive: true });
@@ -18,8 +23,13 @@ await mkdir(outputDirectory, { recursive: true });
 for (const image of images) {
   const inputPath = resolve(sourceDirectory, image.source);
   const outputPath = resolve(outputDirectory, image.output);
-  const { size } = await sharp(inputPath)
-    .rotate()
+  let pipeline = sharp(inputPath).rotate();
+
+  if (image.extract) {
+    pipeline = pipeline.extract(image.extract);
+  }
+
+  const { size } = await pipeline
     .resize({ width: image.width, height: image.width, fit: "inside", withoutEnlargement: true })
     .webp({ quality: image.quality ?? 78, effort: 6 })
     .toFile(outputPath);

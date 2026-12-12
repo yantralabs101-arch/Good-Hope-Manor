@@ -1,10 +1,18 @@
 import bedroomIvoryblue from "../../assets/optimized/bedroom-ivoryblue.webp";
 import diningRoomBlue from "../../assets/optimized/dining-room-blue.webp";
 import diningRoomRed from "../../assets/optimized/dining-room-red.webp";
+import gardenLaughter from "../../assets/optimized/garden-laughter.webp";
+import gardenLaughterMobile from "../../assets/optimized/garden-laughter-mobile.webp";
 import livingRoom2 from "../../assets/optimized/living-room-2.webp";
 import livingRoom3 from "../../assets/optimized/living-room-3.webp";
 import washingCloset from "../../assets/optimized/washing-closet.webp";
+import warmGardenCaregiving from "../../assets/optimized/warm-garden-caregiving-conversation.webp";
+import rosePetalUpperLeft from "../../assets/optimized/rose-petal-upper-left.webp";
+import rosePetalLowerRight from "../../assets/optimized/rose-petal-lower-right.webp";
+import goodHopeManorLogo from "../../assets/brand/good-hope-manor-logo.jpg";
 import type { CommunityPhoto, LifeGallerySection } from "@/types/content";
+
+export { goodHopeManorLogo, rosePetalLowerRight, rosePetalUpperLeft };
 
 const mainLivingRoom: CommunityPhoto = {
   id: "main-living-room",
@@ -48,15 +56,27 @@ const bathroom: CommunityPhoto = {
   src: washingCloset,
 };
 
-export const homeHeroPhoto: CommunityPhoto = {
-  ...mainLivingRoom,
-  id: "home-living-room",
+export const homeHeroBackground: CommunityPhoto = {
+  id: "home-hero-garden-illustration",
+  title: "Garden gathering",
+  alt: "Illustrative image of three older adults smiling together in a garden.",
+  src: gardenLaughter,
+};
+
+export const homeHeroBackgroundMobile = gardenLaughterMobile;
+
+export const caregivingIllustration = {
+  alt: "Illustrative image of a caregiver talking with an older woman in a garden.",
+  src: warmGardenCaregiving,
 };
 
 export const communityPhotos: CommunityPhoto[] = [
   mainLivingRoom,
   firstDiningRoom,
   bedroomPhoto,
+  secondLivingRoom,
+  secondDiningRoom,
+  bathroom,
 ];
 
 export const lifeGallery: LifeGallerySection[] = [

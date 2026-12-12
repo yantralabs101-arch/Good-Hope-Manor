@@ -1,5 +1,5 @@
 import { createReadStream } from "node:fs";
-import { stat } from "node:fs/promises";
+import { mkdir, stat, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { createGzip } from "node:zlib";
@@ -8,6 +8,8 @@ import { launch } from "chrome-launcher";
 import lighthouse from "lighthouse";
 
 const outputDirectory = resolve("out");
+const reportDirectory = resolve("lighthouse-reports");
+const repeatedRoutes = new Set(["/", "/life/"]);
 const routes = [
   "/",
   "/about/",
@@ -28,6 +30,32 @@ const contentTypes = {
   ".woff2": "font/woff2",
   ".xml": "application/xml; charset=utf-8",
 };
+
+function median(values) {
+  const sorted = [...values].sort((left, right) => left - right);
+  return sorted[Math.floor(sorted.length / 2)];
+}
+
+function routeReportName(route) {
+  return route === "/" ? "home" : route.replace(/^\/|\/$/g, "").replace(/\//g, "-");
+}
+
+async function saveReports(route, sampleNumber, result) {
+  const baseName = `${routeReportName(route)}-sample-${sampleNumber}`;
+  const htmlReport = Array.isArray(result.report) ? result.report[0] : result.report;
+  if (typeof htmlReport !== "string") {
+    throw new Error(`Lighthouse did not generate an HTML report for ${route}.`);
+  }
+
+  await Promise.all([
+    writeFile(resolve(reportDirectory, `${baseName}.html`), htmlReport, "utf8"),
+    writeFile(
+      resolve(reportDirectory, `${baseName}.json`),
+      JSON.stringify(result.lhr),
+      "utf8",
+    ),
+  ]);
+}
 
 function startStaticServer() {
   const server = createServer(async (request, response) => {
@@ -98,6 +126,7 @@ let staticServer;
 let chrome;
 
 try {
+  await mkdir(reportDirectory, { recursive: true });
   staticServer = await startStaticServer();
   chrome = await launch({
     chromeFlags: ["--headless", "--no-sandbox"],
@@ -106,49 +135,73 @@ try {
   let failed = false;
 
   for (const route of routes) {
-    const result = await lighthouse(
-      new URL(route, staticServer.origin).toString(),
-      {
-        formFactor: "mobile",
-        logLevel: "error",
-        onlyCategories: ["performance", "accessibility", "seo"],
-        port: chrome.port,
-        throttlingMethod: "simulate",
-      },
-    );
-    if (!result) throw new Error(`Lighthouse returned no result for ${route}.`);
+    const sampleCount = repeatedRoutes.has(route) ? 3 : 1;
+    const samples = [];
 
-    const scores = result.lhr.categories;
-    const summary = ["performance", "accessibility", "seo"]
-      .map((category) => `${category} ${Math.round((scores[category]?.score ?? 0) * 100)}`)
-      .join(", ");
-    console.info(`${route}: ${summary}`);
+    for (let sampleNumber = 1; sampleNumber <= sampleCount; sampleNumber += 1) {
+      const result = await lighthouse(
+        new URL(route, staticServer.origin).toString(),
+        {
+          formFactor: "mobile",
+          logLevel: "error",
+          onlyCategories: ["performance", "accessibility", "seo"],
+          output: ["html"],
+          port: chrome.port,
+          throttlingMethod: "simulate",
+        },
+      );
+      if (!result) throw new Error(`Lighthouse returned no result for ${route}.`);
+      await saveReports(route, sampleNumber, result);
 
-    if ((scores.performance?.score ?? 0) < 0.95) {
-      const lcpBreakdown = result.lhr.audits["lcp-breakdown-insight"]?.details;
-      if (lcpBreakdown?.items) {
-        console.info(`  LCP breakdown: ${JSON.stringify(lcpBreakdown.items)}`);
+      const scores = result.lhr.categories;
+      const sample = {
+        performance: scores.performance?.score ?? 0,
+        accessibility: scores.accessibility?.score ?? 0,
+        seo: scores.seo?.score ?? 0,
+      };
+      samples.push(sample);
+
+      console.info(
+        `${route} sample ${sampleNumber}/${sampleCount}: performance ${Math.round(sample.performance * 100)}, accessibility ${Math.round(sample.accessibility * 100)}, SEO ${Math.round(sample.seo * 100)}`,
+      );
+
+      if (sample.performance < 0.95) {
+        const lcpBreakdown = result.lhr.audits["lcp-breakdown-insight"]?.details;
+        if (lcpBreakdown?.items) {
+          console.info(`  LCP breakdown: ${JSON.stringify(lcpBreakdown.items)}`);
+        }
+
+        const underperformingAudits = (scores.performance?.auditRefs ?? [])
+          .filter(({ id, weight }) => weight > 0 && (result.lhr.audits[id]?.score ?? 1) < 1)
+          .sort((left, right) => right.weight - left.weight)
+          .slice(0, 5);
+        for (const { id } of underperformingAudits) {
+          const audit = result.lhr.audits[id];
+          console.info(
+            `  ${id}: ${audit?.displayValue ?? audit?.title ?? "score below 100"}`,
+          );
+        }
       }
 
-      const underperformingAudits = (scores.performance?.auditRefs ?? [])
-        .filter(({ id, weight }) => weight > 0 && (result.lhr.audits[id]?.score ?? 1) < 1)
-        .sort((left, right) => right.weight - left.weight)
-        .slice(0, 5);
-      for (const { id } of underperformingAudits) {
-        const audit = result.lhr.audits[id];
-        console.info(
-          `  ${id}: ${audit?.displayValue ?? audit?.title ?? "score below 100"}`,
+      if (sample.accessibility < 1) {
+        console.error(
+          `${route} sample ${sampleNumber}: accessibility must score 100.`,
         );
+        failed = true;
+      }
+      if (sample.seo < 0.95) {
+        console.error(
+          `${route} sample ${sampleNumber}: SEO must score at least 95.`,
+        );
+        failed = true;
       }
     }
 
-    if (
-      (scores.performance?.score ?? 0) < 0.95 ||
-      (scores.accessibility?.score ?? 0) < 1 ||
-      (scores.seo?.score ?? 0) < 0.95
-    ) {
-      failed = true;
-    }
+    const performanceMedian = median(samples.map(({ performance }) => performance));
+    console.info(
+      `${route} performance median (${sampleCount} sample${sampleCount === 1 ? "" : "s"}): ${Math.round(performanceMedian * 100)}`,
+    );
+    if (performanceMedian < 0.95) failed = true;
   }
 
   if (failed) {

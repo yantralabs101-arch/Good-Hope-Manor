@@ -1,6 +1,6 @@
 # 01 — Product Requirements Document (PRD)
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-10-04
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -15,13 +15,13 @@
 
 ## 1. Executive summary
 
-Good Hope Manor is an assisted living community in Oakland Park, Florida. It offers personalized care, memory support and a family-like environment. Brand line: **"A Place to Call Home. Quality Care Without Compromise."**
+Good Hope Manor is a family owned and operated assisted living community in Oakland Park, Florida. Its client-approved copy emphasizes personalized support, dignity, long-tenured staff, nursing oversight within the scope of assisted living, table-service dining and meaningful community life. Do not market Memory Care or Dementia Care without separate authorization.
 
 The digital work is split into two phases:
 
 | Phase | What it is | Primary outcome |
 | --- | --- | --- |
-| **Phase 1** (current) | 7-page, fast, accessible, informational static website | Build trust, answer families' immediate questions, drive **tour requests** |
+| **Phase 1** (current) | 10-route, fast, accessible, informational static website | Build trust, answer families' immediate questions, drive **tour requests** |
 | **Phase 2** (future) | Interactive web app with backend, CRM integration, staff dashboard, real scheduling | Capture, track and follow up on leads; let staff manage content and tours |
 
 This PRD covers **Phase 1 in full detail**. Phase 2 is described only at the level needed to avoid painting Phase 1 into a corner (see 02-ARCHITECTURE §9 and 04-PHASES §6).
@@ -49,7 +49,7 @@ This PRD covers **Phase 1 in full detail**. Phase 2 is described only at the lev
 
 | Measure | Target | How measured |
 | --- | --- | --- |
-| Lighthouse Performance (mobile, all 7 routes) | **≥ 95** | Lighthouse CI on every PR |
+| Lighthouse Performance (mobile, all 10 routes) | **≥ 95** | Lighthouse CI on every PR |
 | Page load on simulated 4G | **< 3 s** | Lighthouse mobile throttling |
 | Lighthouse Accessibility | **100** (axe: 0 serious/critical) | Lighthouse CI + axe in Playwright |
 | Tour-request form submissions per month | Baseline set in first 30 days after launch; target agreed with client | Form endpoint dashboard |
@@ -104,16 +104,19 @@ The interface must serve a **mixed audience**: anxious, time-pressed adult child
 
 ## 4. Information architecture
 
-### 4.1 Sitemap (7 routes — Phase 1 scope is fixed)
+### 4.1 Sitemap (10 routes — updated Phase 1 scope)
 
 ```
 /                 Home
 /about/           About Us
-/services/        Services
+/services/        Care & Services
 /life/            Life at Good Hope
 /families/        For Families
-/reviews/         Reviews
+/reviews/         Why Families Recommend Us
+/referrals/       Referral Partners
 /contact/         Contact / Tour Request
+/privacy/         Privacy Policy
+/accessibility/   Accessibility
 ```
 
 Plus non-page outputs: `/sitemap.xml`, `/robots.txt`, custom `404`.
@@ -122,9 +125,9 @@ Plus non-page outputs: `/sitemap.xml`, `/robots.txt`, custom `404`.
 
 | Item | Spec |
 | --- | --- |
-| Main nav order | Home · About Us · Services · Life at Good Hope · For Families · Reviews · Contact |
+| Main nav order | Home · About Us · Care & Services · Life at Good Hope · For Families · Reviews · Referral Partners · Contact |
 | Utility row (desktop ≥ 1024px) | Phone number as `tel:` link + **Schedule a Tour** primary button, above the main nav row |
-| Mobile (< 1024px) | Top bar: wordmark + a button labelled **"Menu"** (text, not just a hamburger icon). Menu opens a right-side drawer listing all 7 links as large targets, traps keyboard focus, closes after navigation or Escape, and includes the tour CTA. A **sticky bottom bar** shows "Call" and "Schedule a Tour" |
+| Mobile (< 1024px) | Top bar: logo + a button labelled **"Menu"** (text, not just a hamburger icon). Menu opens a full-width panel listing all 8 primary links as large targets. A **sticky bottom bar** shows "Call" and "Schedule a Tour" |
 | Current page | `aria-current="page"` plus a visual marker (bold + 3px underline) — never colour alone |
 | Dropdowns | **None.** Hierarchy is one level deep |
 | Breadcrumbs | On every page except Home: `Home › Page name` |
@@ -137,13 +140,13 @@ Plus non-page outputs: `/sitemap.xml`, `/robots.txt`, custom `404`.
 
 | ID | Requirement | Acceptance criteria | Pri |
 | --- | --- | --- | --- |
-| FR-G-01 | Persistent header with name/logo and navigation per §4.2 | Header present on all 7 routes and the 404; layout matches §4.2 at 320, 768, 1024px | M |
+| FR-G-01 | Persistent header with name/logo and navigation per §4.2 | Header present on all 10 routes and the 404; layout matches §4.2 at 320, 768, 1024px | M |
 | FR-G-02 | Current page indicated in navigation | Active link has `aria-current="page"` and a non-colour marker | M |
 | FR-G-03 | Phone number and tour CTA reachable from every page | Desktop: in utility row. Mobile: in sticky bar. Both usable with one tap/click | M |
-| FR-G-04 | Footer with address, phone, nav links and copyright | NAP identical to `src/content/site.ts`; links are 44×44px targets | M |
-| FR-G-05 | Breadcrumbs on all sub-pages | Present on 6 sub-pages; last item is current page, not a link, has `aria-current="page"` | M |
+| FR-G-04 | Footer with contact details, license, service information, navigation and legal links | Address, phone, email, fax, license wording, AHCA link, Privacy Policy and Accessibility are present; links are accessible targets | M |
+| FR-G-05 | Breadcrumbs on all sub-pages | Present on 9 sub-pages; last item is current page, not a link, has `aria-current="page"` | M |
 | FR-G-06 | Skip-to-content link | First focusable element; visible on focus; moves focus to `<main id="main">` | M |
-| FR-G-07 | Name/address/phone come from one source | A grep for the phone number in `src/` finds it only in `site.ts` | M |
+| FR-G-07 | Name/address/phone/email/fax come from one source | Contact facts are configured in `src/content/site.ts` and reused across pages | M |
 | FR-G-08 | One `<h1>` per page; unique `<title>` and meta description per page | Verified by test and by manual review | M |
 | FR-G-09 | Custom 404 page | Offers links to Home and Contact; uses the same header/footer | S |
 | FR-G-10 | Help line in footer | Text such as "Need help using this site? Call (954) 677-2900." | S |
@@ -152,16 +155,16 @@ Plus non-page outputs: `/sitemap.xml`, `/robots.txt`, custom `404`.
 
 | ID | Requirement | Acceptance criteria | Pri |
 | --- | --- | --- | --- |
-| FR-HOME-01 | Hero with H1, supporting sentence and **real** exterior or community photo | H1 and CTA visible without scrolling at 375×667. Hero image is priority-loaded WebP ≤ 150 KB | M |
+| FR-HOME-01 | Hero with client heading, supporting sentence and authentic facility photo | H1 and CTA visible without scrolling at 375×667. Use a supplied, approved facility photo; no AI or watermarked photo | M |
 | FR-HOME-02 | Primary CTA "Schedule a Tour" (`#8a1f2d` background) and secondary "Call (954) 677-2900" | CTA → `/contact/`; call link is `tel:+19546772900` | M |
 | FR-HOME-03 | **Brand promise** section: "A Place to Call Home. Quality Care Without Compromise." | Appears verbatim; followed by 2–3 sentences of client-supplied copy | M |
-| FR-HOME-04 | **Why choose us** — 3–4 pillars (personalized care, memory support, family-like environment, plus client-confirmed items) | Each pillar has icon, heading, 1–2 sentences. No statistics unless supplied by client | M |
+| FR-HOME-04 | **Why Families Choose Good Hope Manor** — six client-supplied pillars | Family-owned operation, long-tenured staff, personalized support, nursing oversight, table-service dining and meaningful activities; do not market Memory Care or Dementia Care | M |
 | FR-HOME-05 | **Care approach** section | Short narrative + link to Services | M |
-| FR-HOME-06 | **Google Reviews** — 2 featured reviews + link to `/reviews/` | Shown per FR-REV-02 rules | M |
+| FR-HOME-06 | **Family recommendations** — 2 supplied review excerpts + link to `/reviews/` | Quotes remain verbatim, carry only the supplied Google Review month/year attribution, and include the authorization note | M |
 | FR-HOME-07 | **Community life** teaser — 3–4 real photos | Each image has context-aware alt text; links to `/life/` | M |
 | FR-HOME-08 | Closing CTA band | Repeats tour CTA and phone number | S |
 
-Section order: Hero → Brand Promise → Why Choose Us → Care Approach → Community Life → Reviews → CTA band → Footer.
+Section order follows the client brief: Hero → Family-owned commitment → Long-tenured staff → Personalized assisted living → Table-service dining → Community life → Why Families Choose → Family recommendations → Location → CTA band → Footer.
 
 ### 5.3 About Us (`/about/`)
 
@@ -175,8 +178,8 @@ Section order: Hero → Brand Promise → Why Choose Us → Care Approach → Co
 
 | ID | Requirement | Acceptance criteria | Pri |
 | --- | --- | --- | --- |
-| FR-SVC-01 | Five service blocks: **Room & Board, Personal Care, Medication Support, Mobility Assistance, Assistive Care Services** | Each block has heading, plain-language description (client-supplied), and optional bullet list | M |
-| FR-SVC-02 | Memory support is represented | See **OQ-02**. Until confirmed, add a "Memory Support" block only with client-approved wording | M |
+| FR-SVC-01 | Client-supplied care and service blocks | Personalized Assistance, Nursing Oversight, Clinical Care Coordination, Medication Support, Mobility & Daily Support, Table-Service Dining & Nutrition, Housekeeping & Laundry, Activities & Recreation | M |
+| FR-SVC-02 | Services and admission are appropriately qualified | Include the client-supplied individual assessment, care-plan, licensing, availability and safe-fit qualifications; do not imply nursing-home or hospital-level care | M |
 | FR-SVC-03 | Anchor links to each service block | In-page "jump to" list at top; targets are 44×44px | S |
 | FR-SVC-04 | CTA to tour | CTA band at end | S |
 
@@ -186,7 +189,7 @@ Section order: Hero → Brand Promise → Why Choose Us → Care Approach → Co
 | --- | --- | --- | --- |
 | FR-LIFE-01 | Visual-heavy sections: **Arts & Crafts, Dining, Library, Beauty Salon**, and resident interactions | Each section has a heading, short caption copy and ≥ 2 real photos | M |
 | FR-LIFE-02 | Photo gallery | Static responsive grid (no auto-advancing carousel). Optional click-to-enlarge only if fully keyboard- and screen-reader-accessible | M |
-| FR-LIFE-03 | Photos of residents are used only with documented consent | Written release confirmed by client before any resident photo is committed (see **OQ-06**) | M |
+| FR-LIFE-03 | Published photography is authentic and approved | Use actual Good Hope Manor photos with publication permission; do not use AI-generated, stock, or watermarked photos | M |
 | FR-LIFE-04 | Courtyard / amenities coverage | Courtyard and other amenities included if client provides photos | S |
 
 ### 5.6 For Families (`/families/`)
@@ -203,25 +206,40 @@ Section order: Hero → Brand Promise → Why Choose Us → Care Approach → Co
 | ID | Requirement | Acceptance criteria | Pri |
 | --- | --- | --- | --- |
 | FR-REV-01 | Prominent Google reviews page | Reviews listed as static cards in a grid/list | M |
-| FR-REV-02 | Each review shown **verbatim** with attribution | Reviewer name as publicly shown, star rating, date (e.g. March 2025, Nov 2024), and text copied exactly. No edits, no invented reviews | M |
-| FR-REV-03 | Link to the Google Business reviews page | Opens in same tab or labelled "(opens in new tab)" | M |
+| FR-REV-02 | Each supplied review shown **verbatim** with available attribution | Preserve quote text and supplied Google Review month/year attribution; do not invent reviewer names or ratings | M |
+| FR-REV-03 | Link readers to Google for more reviews | Use the supplied official profile URL if available; otherwise label the existing Google Maps search as a lookup, not an official profile | M |
 | FR-REV-04 | No aggregate rating or review count unless client supplies and will keep it current | Absent by default | M |
 
-Known reviews to include (text must be supplied by client): **March 2025** (family treatment) and **November 2024** (cleanliness). `[CONTENT NEEDED]`
+The client has supplied three excerpts dated March 2025 and November 2024. The page includes only those excerpts and the client-supplied note that published statements are used with appropriate authorization.
 
 ### 5.8 Contact / Tour Request (`/contact/`)
 
 | ID | Requirement | Acceptance criteria | Pri |
 | --- | --- | --- | --- |
-| FR-CON-01 | Display address and phone prominently, above the fold on mobile | **2251 NW 29th Court, Oakland Park, FL 33311** · **(954) 677-2900** (`tel:` link) — confirm both with client | M |
-| FR-CON-02 | Tour request form per §6 | Fields, validation and states exactly as specified | M |
+| FR-CON-01 | Display verified contact details | **2251 NW 29th Ct., Oakland Park, FL 33311**, **(954) 677-2900**, **info@goodhopemanor.com**, **(954) 486-5335**; use `tel:` and `mailto:` links where appropriate | M |
+| FR-CON-02 | Tour request form per §6 | Fields, validation and states exactly as specified; the form remains unavailable until an approved endpoint is configured | M |
 | FR-CON-03 | Inline field validation and an error summary | See §6.3 | M |
 | FR-CON-04 | Spam protection that does not burden users | Honeypot + endpoint spam filter. **No** image/puzzle CAPTCHA | M |
 | FR-CON-05 | Privacy line next to submit button | States what the form is used for; asks users not to enter medical details | M |
 | FR-CON-06 | "Get directions" link | Plain link to maps URL; **no** embedded map in Phase 1 | S |
 | FR-CON-07 | Success state | Replaces form with confirmation heading, expectation of follow-up, phone fallback; focus moves to the confirmation | M |
 | FR-CON-08 | Failure state | Keeps all entered values; shows plain-language error and the phone number | M |
-| FR-CON-09 | Business hours | Shown if client supplies them | S |
+| FR-CON-09 | Business and visiting hours | Display the hours published on the live Contact page; confirm they remain current before release | S |
+
+### 5.9 Referral Partners (`/referrals/`)
+
+| ID | Requirement | Acceptance criteria | Pri |
+| --- | --- | --- | --- |
+| FR-REF-01 | Referral information for families and community professionals | Use the supplied relationship-focused copy and referral-source list | M |
+| FR-REF-02 | Admission and care-transition qualifications | Preserve individual review, assessment, applicable requirements, and safe-fit language | M |
+| FR-REF-03 | No incentive-based referral language | Do not add paid referrals, commissions, bonuses, or other incentives | M |
+
+### 5.10 Privacy Policy (`/privacy/`) and Accessibility (`/accessibility/`)
+
+| ID | Requirement | Acceptance criteria | Pri |
+| --- | --- | --- | --- |
+| FR-LEG-01 | Privacy information is reachable from the footer and contact form | Page contains client-supplied website privacy statements; do not imply a document portal is implemented | M |
+| FR-LEG-02 | Accessibility information is reachable from the footer | Page states the supplied accessibility features and gives the published phone contact | M |
 
 ---
 
@@ -308,19 +326,19 @@ Known reviews to include (text must be supplied by client): **March 2025** (fami
 | ID | Item | Owner (collect) | Needed by | Status |
 | --- | --- | --- | --- | --- |
 | CI-01 | Logo (vector preferred) and brand name usage | Nintu → client | Oct 6 | Needed |
-| CI-02 | Authentic photography (exterior, lounge, dining, bedroom, salon, library, courtyard, arts & crafts, staff) in the highest resolution available | Nintu → client | Oct 6 | Needed (**Blocker 1**) |
-| CI-03 | Page copy for About, Services, Families, Life captions | Nintu → client | Oct 6 | Needed |
-| CI-04 | Verbatim Google review text (March 2025, Nov 2024, plus any others client chooses) | Nintu → client | Oct 7 | Needed |
+| CI-02 | Authentic photography (exterior, lounge, dining, bedroom, salon, library, courtyard, arts & crafts, staff) in the highest resolution available | Nintu → client | Oct 6 | Room photos supplied; authenticity and publication approval remain to be confirmed; other categories not supplied |
+| CI-03 | Page copy for About, Services, Families, Life captions | Nintu → client | Oct 6 | Supplied in verified brief and implemented |
+| CI-04 | Verbatim Google review text (March 2025, Nov 2024, plus any others client chooses) | Nintu → client | Oct 7 | Three excerpts supplied; final authorization confirmation remains a release check |
 | CI-05 | Leadership names/roles/photos (if client wants them shown) | Nintu → client | Oct 7 | Needed |
-| CI-06 | Business hours | Nintu → client | Oct 7 | Needed |
-| CI-07 | Confirmation of address, phone, public email | Nintu → client | Oct 5 | Provided in draft; confirm |
-| CI-08 | Privacy policy URL or text | Nintu → client | Oct 7 | Needed |
-| CI-09 | Any required licensing/regulatory wording for the footer | Nintu → client | Oct 7 | Needed |
+| CI-06 | Business hours | Nintu → client | Oct 7 | Published on live Contact page; reconfirm before release |
+| CI-07 | Confirmation of address, phone, public email | Nintu → client | Oct 5 | Provided in verified brief/live reference; confirm current values |
+| CI-08 | Privacy policy URL or text | Nintu → client | Oct 7 | Privacy and accessibility statements available on the live reference; local routes added |
+| CI-09 | Any required licensing/regulatory wording for the footer | Nintu → client | Oct 7 | Exact license wording and footer note supplied in the verified brief |
 | CI-10 | Google Business profile URL (reviews + directions) | Nintu → client | Oct 6 | Needed |
 | CI-11 | Resident photo release confirmation | Nintu → client | before any resident photo is used | Needed |
 | CI-12 | Final domain name | Akhil / client | Oct 8 | Needed |
 
-Until content arrives, use visible placeholders in the exact form `[CONTENT NEEDED: short description]`. Never use lorem ipsum, stock photos or invented claims.
+Do not publish placeholders, lorem ipsum, stock photos, unsupported claims, or copy that was not supplied by the client or verified reference.
 
 ---
 
@@ -335,7 +353,7 @@ User accounts · admin portal · CMS · online scheduling · payment · live cha
 ### 11.1 Assumptions
 
 - Phase 1 effort is **15–20 hours**; demo is **October 9–10, 2026**.
-- The client will supply photos and copy in time; otherwise the demo uses clearly marked placeholders.
+- Missing source material is omitted; do not publish visible placeholders, stock/generated imagery, or unsupported copy.
 - A third-party form endpoint (Formspree or equivalent) is acceptable to the client for Phase 1.
 - Site is English-only.
 
@@ -343,7 +361,7 @@ User accounts · admin portal · CMS · online scheduling · payment · live cha
 
 | ID | Risk | Likelihood | Impact | Mitigation |
 | --- | --- | --- | --- | --- |
-| RK-01 | Client photos/copy arrive late | High | High | Build with typed content modules and `[CONTENT NEEDED]` placeholders; swap at the end |
+| RK-01 | Client photos/copy arrive late | High | High | Use verified content modules; omit unsupported details until approved material is supplied |
 | RK-02 | Five-day window is tight for 18–20 h of work | Medium | High | Stick to M-priority items; S-items are cut first |
 | RK-03 | Hosting platform undecided | Medium | Medium | Develop locally; deploy a preview to any one host; decision recorded in 06-MEMORY |
 | RK-04 | Accessibility regressions late in build | Medium | High | axe in CI from Sprint 1.1, not at the end |
@@ -354,12 +372,12 @@ User accounts · admin portal · CMS · online scheduling · payment · live cha
 | ID | Question | Owner | Impact |
 | --- | --- | --- | --- |
 | OQ-01 | Final production domain? | Akhil / client | Canonical URLs, sitemap, JSON-LD, OG tags |
-| OQ-02 | Brand copy says "memory support" but the Services list has no Memory Care item. Add a block? What exact wording is permitted for this license/community? | Nintu → client | FR-SVC-02 |
-| OQ-03 | Are any licensing or regulatory disclosures required in the footer? | Nintu → client | FR-G-04 |
-| OQ-04 | Does the client have a privacy policy? If not, do we add an 8th route (`/privacy/`)? | Nintu → client | Route count, FR-CON-05 |
-| OQ-05 | May Google review text be reproduced on the site, or should we use Google's official embed? Default for demo: verbatim quote + attribution + link, with client sign-off | Nintu → client | FR-REV-02 |
-| OQ-06 | Are signed releases on file for residents shown in photos? | Nintu → client | FR-LIFE-03 |
+| OQ-02 | Resolved: omit Memory Care/Dementia Care marketing categories unless separately authorized | Client brief | No such category is published |
+| OQ-03 | Resolved: use the supplied license wording and footer service qualification | Client brief | FR-G-04 |
+| OQ-04 | Resolved: use the supplied live-reference privacy/accessibility statements and add local routes | Client reference | FR-LEG-01, FR-LEG-02 |
+| OQ-05 | Review excerpts supplied with an authorization statement; final authorization still needs client confirmation | Client brief | FR-REV-02 |
+| OQ-06 | No resident photos are currently published; confirm signed releases before any are added | Nintu → client | FR-LIFE-03 |
 | OQ-07 | Does the client want analytics? If yes, which (privacy-friendly option preferred) | Nintu → client | NFR-PRIV-01 |
 | OQ-08 | Any future need for Spanish or other languages? | Nintu → client | Routing structure (affects Phase 2) |
 | OQ-09 | Vercel vs Cloudflare Pages — final choice | Akhil | 02-ARCHITECTURE §6 |
-| OQ-10 | Public email address to display, if any | Nintu → client | Footer, Contact |
+| OQ-10 | Resolved: public email address supplied as `info@goodhopemanor.com` | Client brief/live reference | Footer, Contact |

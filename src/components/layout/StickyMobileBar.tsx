@@ -15,7 +15,7 @@ export function StickyMobileBar() {
       aria-label="Mobile contact actions"
       className={`fixed inset-x-0 bottom-0 z-40 grid ${
         isContactPage ? "grid-cols-1" : "grid-cols-2"
-      } gap-3 bg-neutral-surface p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg lg:hidden`}
+      } gap-3 bg-neutral-surface p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] shadow-lg xl:hidden`}
       role="group"
     >
       <a
