@@ -1,6 +1,6 @@
 # 06 — Memory: Project State and Handoff Tracking
 
-> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-12-10
+> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-12-12
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -34,7 +34,7 @@
 | Domain | *(unknown — OQ-01)* |
 | Form endpoint | *(not created — P0-05)* |
 | Pinned versions | Node 22.19.0 (`.nvmrc`); Next.js 16.4.6; React 19.3.0; Tailwind CSS 4.3.3; TypeScript 5.9.3 |
-| Last updated | 2026-12-10 |
+| Last updated | 2026-12-12 |
 
 ---
 
@@ -56,6 +56,7 @@
 
 ### 3.1 Done
 
+- [x] Updated the nine-slide delivery presentation with the Yantra Tech Labs teal/gold palette; added a team introduction, hosting and going live, and a redesigned thank-you/Q&A close; renumbered slides and reviewed rendered slides
 - [x] Kickoff meeting (Sept 26)
 - [x] Client information, brand positioning and page structure captured (Sept 27)
 - [x] Architecture pivoted to Next.js + Tailwind (Oct 4)
@@ -72,7 +73,7 @@
 - [x] Updated display/body typography to Newsreader and Source Sans 3, drawing on the user-provided reference site's editorial style while retaining the documented brand palette
 - [x] Lint, typecheck, static build, placeholder check and client-content checks pass; all 35 Playwright tests and 11 route/not-found axe tests pass
 - [x] Smoke-checked the deployed Replit preview: all 10 public routes returned HTTP 200 with one main heading; mobile menu keyboard behavior and homepage widths from 320 to 1440 px passed
-- [x] Created and reopened the six-slide branded project overview, acceptance criteria, delivery timeline, and QA handoff presentation
+- [x] Created and reopened the six-slide branded project overview, acceptance criteria, delivery timeline, and QA handoff presentation *(superseded by the 2026-12-12 presentation update)*
 
 ### 3.2 In progress
 
@@ -192,6 +193,7 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-12-12 | Copilot | Rewrote the client demo script to match the current nine-slide deck and agreed speaker assignments: Nintu opens/closes, Aditya and Reshma share the site walkthrough (35%/65%), Aditya covers acceptance/timeline/testing, and Akhil covers hosting. The script inserts the live demo after slide 3, distinguishes local automated results from the November 26 preview smoke check and pending manual/client approvals, and flags stale hosting/cutover wording. Documentation only; the already-modified PowerPoint was left untouched. | `docs/CLIENT-DEMO-SCRIPT.md`, `docs/MEMORY.md` | Rehearse the nine-slide flow, update the stale hosting text in the deck, and confirm the client review actions and owners |
 | 2026-12-10 | Copilot | Ran the CI quality checks on Node 22.19.0 at commit `6dff69db2dea926970c862ded84064e6ef4bec4e`. Lint, typecheck, static export (10 routes), Playwright (35: 11 axe, 18 E2E/navigation, 6 client-requirements), and content-placeholder check passed. Lighthouse checked seven routes: Accessibility and SEO were 100 throughout; Performance was Home 91 and Life 94 (LCP 3.4 s and 3.1 s respectively), with the other five at 95 or above, so the performance gate failed. Saved command output and exit codes to `GHM-CI-baseline-2026-12-10-6dff69d-results.txt` in the user's Downloads folder; sanitized the local browser-cache path. No application code was changed. | `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md`, local Downloads test log | Investigate Home/Life mobile LCP, extend Lighthouse to all 10 routes, set `NEXT_PUBLIC_SITE_URL`, then rerun the affected performance gate |
 | 2026-12-06 | Copilot | Created a detailed, presenter-ready client demo script from the six-slide deck, PRD, design/architecture/phase specs, readiness report, deployment guide, test names and project state. The script distinguishes local automation from staging smoke checks and pending manual/client approvals, explains that Cloudflare Pages is selected while deployment/domain setup remain pending, flags the stale hosting bullet on slide 5, and proposes a client-approved follow-up cadence. Documentation only; no application tests were rerun. | `docs/CLIENT-DEMO-SCRIPT.md`, `docs/MEMORY.md` | Review the script and correct slide 5 before presenting; use the meeting action register to confirm client approvals, owners and follow-up cadence |
 | 2026-11-26 | Copilot | Smoke-checked `https://definite-jumpy-ports.replit.app/`: all 10 public routes returned HTTP 200 and one main heading; mobile menu opened, closed with Escape, and returned focus; Home showed its hero/CTA without horizontal overflow at 320, 390, 768, and 1440 px; Contact showed the call-only fallback with correct phone/email links. No contact submission was attempted because no endpoint is configured. Observed the Replit-injected `i.replit.com/script.js` blocked by the site's CSP; several lazy gallery images did not expose a `currentSrc` during the check, so full image loading remains manual QA. Created the six-slide branded PowerPoint and confirmed PowerPoint reopens it. Local lint, typecheck, build, 35 Playwright and 11 axe results are the latest recorded local checks from the prior implementation pass, not rerun against the staging deployment. | `Good-Hope-Manor-Website-Overview-QA-Timeline.pptx`, `docs/MEMORY.md` | Complete manual gallery, keyboard/screen-reader, cross-browser and device checks; confirm CSP behavior; obtain client/regulatory approvals and configure the production domain and form endpoint |

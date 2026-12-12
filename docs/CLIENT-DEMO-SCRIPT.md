@@ -1,319 +1,271 @@
 # Good Hope Manor Website Demo — Client Presentation Script
 
-**Purpose:** Presenter-ready talk track for the six-slide website overview and a short live walkthrough of the current staging site.  
-**Audience:** Good Hope Manor owner/manager and client reviewers  
-**Suggested duration:** 25–30 minutes, including discussion  
-**Presentation:** [`Good-Hope-Manor-Website-Overview-QA-Timeline.pptx`](../Good-Hope-Manor-Website-Overview-QA-Timeline.pptx)  
-**Staging preview:** <https://definite-jumpy-ports.replit.app/>  
-**Project status:** Phase 1 public site is implemented; client approvals and production/release checks remain. This is a review/demo, not a production-readiness certification.
+- **Purpose:** Presenter-ready talk track for the nine-slide deck and live website walkthrough.
+- **Audience:** Good Hope Manor owner/manager and client reviewers.
+- **Suggested duration:** 30–40 minutes, including the website walkthrough and questions.
+- **Presentation:** [`Good-Hope-Manor-Website-Overview-QA-Timeline.pptx`](../Good-Hope-Manor-Website-Overview-QA-Timeline.pptx)
+- **Preview:** <https://definite-jumpy-ports.replit.app/>
+- **Status:** The 10-page public website is implemented. Client approvals and production setup remain. This is a review, not production sign-off.
 
----
+## Presenter plan
 
-## 1. Presenter preflight
+| Part | Presenter | What they cover |
+|---|---|---|
+| Welcome and team introduction | Nintu | Slide 1 |
+| Website overview and live demo | Aditya (about 35%) and Reshma (about 65%) | Slides 2–3, then the live site |
+| Acceptance, timeline, delivery status, and testing | Aditya | Slides 4–7 |
+| Hosting and going live | Akhil | Slide 8 |
+| Thank-you and client Q&A | Nintu | Slide 9 |
 
-### Before the meeting
+During the live demo, Aditya introduces the site, shared navigation, and Home page. Reshma leads the deeper page walkthrough. Aditya should hand over clearly rather than both presenters narrating at once.
 
-1. Open the PowerPoint and the staging URL in separate windows. Test the staging URL and the pages you plan to show immediately before the call.
-2. Keep a second browser tab on the Home page in case a route or the staging host is temporarily unavailable.
-3. Use the site in this order during the walkthrough: Home → Care & Services → Life at Good Hope → Reviews → Contact → footer/legal links. The other routes are listed on slide 2 and can be opened if the client wants a closer review.
-4. Have the current client brief and [`CLIENT-REQUIREMENTS-READINESS.md`](./CLIENT-REQUIREMENTS-READINESS.md) available for copy, contact, regulatory, and image-permission questions.
-5. Have an action log ready. Record each decision, its owner, the evidence or wording needed, and an agreed due date; do not assign dates on the client's behalf.
-6. Confirm who can approve care/licensing language, contact information, images/reviews, the domain, and the contact-form provider.
+## Before the meeting
 
-### Important deck correction
+1. Open the deck and preview in separate windows. Test the preview and key pages immediately before the call.
+2. Keep the Home page open in a second tab as a fallback. Do not submit a real contact request; the online form is not enabled.
+3. Use the planned sequence: slides 1–3 → live website → return to slide 4 → slides 4–9.
+4. Have an action log ready. For each item, record the decision or approval needed, the owner, and a follow-up date agreed with that person.
+5. Confirm who can approve care and licensing wording, contact details, photos, reviews, and the domain.
+6. If the preview is unreliable, say so plainly and continue with the deck. A prior smoke check is not proof that the site is available now.
 
-Slide 5 still says **“Choose production domain/host.”** The project memory now records that **Cloudflare Pages has been selected for Phase 1**. Deployment setup is pending, and the final domain is still undecided. Before presenting, either update that slide to say:
+### Deck wording to reconcile before presenting
 
-> **Configure the selected Cloudflare Pages deployment; confirm the final domain and `NEXT_PUBLIC_SITE_URL`.**
+- **Slide 6** still lists “Choose production domain/host.” **Slide 8** also says the next step is to choose a permanent home. Project memory records **Cloudflare Pages as selected for Phase 1**, while its account/project setup and deployment are still pending. The final domain is undecided. Update the slides if possible; otherwise use the clarification in the Slide 6 and Slide 8 scripts.
+- Slide 8 includes indicative plan and price statements, and says the domain switch takes minutes with no downtime to plan around. Do not present pricing, commercial eligibility, or uninterrupted cutover as guaranteed. Confirm current terms and plan the DNS change with the client before making it.
 
-or use the verbal correction in the slide 5 talk track below. Do not tell the client that the hosting choice is still open.
+## Keep these facts straight
 
-### Keep these distinctions clear
+- **Preview vs. production:** The Replit URL is a review preview, not the permanent public website. The existing website remains in place until the client approves a production cutover.
+- **Automated vs. hands-on checks:** The most recent recorded local run on December 10, 2026 passed lint, typecheck, static build, content checks, 35 Playwright tests, and 11 automated axe checks. These are local results, not a live-site certification.
+- **Live preview smoke check:** On November 26, 2026, the 10 public routes returned HTTP 200 and had a main heading. The mobile menu's Escape/focus-return behavior, Home at 320, 390, 768, and 1440 px, and the Contact fallback links were checked. This was limited smoke testing.
+- **Performance:** The December 10 Lighthouse run did not meet the target on Home (91) or Life at Good Hope (94). Five other tested routes were 95 or higher; three public routes were not covered by that run. Do not say the performance gate passed.
+- **Accessibility:** Automated axe checks passed, but manual keyboard, screen-reader, zoom, cross-browser, and real-device sign-off remains open. Do not describe the site as certified.
+- **Contact:** The staging page uses a call fallback because an approved online-form endpoint is not configured. Do not test with a real inquiry.
+- **Images and reviews:** The two garden concepts are illustrations, not photos of actual residents or staff. The supplied interior-photo rights/authenticity and review authorization still need client confirmation. No resident photo should be added without the required release.
+- **Future portal:** The current site has no Documents page, login, database-backed document library, role permissions, or upload feature. Those are future-scope items, not hidden or partially working features.
 
-- **Local automated checks:** The latest recorded project results are 35 Playwright tests and 11 axe accessibility checks passed, alongside lint, typecheck, static build, and content-placeholder checks. These are local-source/build results recorded on November 22, 2026; they were not rerun for this demo.
-- **Staging smoke check:** On November 26, 2026, all 10 public routes returned HTTP 200 and had a main heading. The mobile menu's Escape/focus-return behavior, Home page visibility and no-overflow checks at 320, 390, 768, and 1440 px, and the Contact fallback links were checked.
-- **Manual review:** Full gallery-image loading, screen-reader use, full keyboard review, cross-browser/real-device checks, regulatory approval, and photo/review permissions are not signed off.
-- **Contact form:** The staging site shows a call-only fallback because an approved live form endpoint is not configured. Do not submit a real inquiry during the demo.
-- **Production:** Cloudflare Pages is selected, but no deployment is recorded as completed. The Replit URL is the current preview; production domain, deployment configuration, and final release checks remain.
-- **No portal yet:** Documents, login, role-based administration, and uploads were explicitly deferred from Phase 1. Do not imply those features exist.
-
----
-
-## 2. Run of show
+## Run of show
 
 | Segment | Suggested time |
 |---|---:|
-| Welcome and purpose | 1–2 min |
-| Slide 1 — Overview | 1 min |
-| Slide 2 — Pages and live walkthrough | 6–8 min |
-| Slide 3 — Acceptance and validation | 4 min |
-| Slide 4 — Completed timeline | 2 min |
-| Slide 5 — Completed and pending work | 4 min |
-| Slide 6 — Test snapshot and handoff | 3 min |
-| Decisions, questions, and next steps | 5–8 min |
+| Slide 1 — Welcome and team | 2 min |
+| Slides 2–3 — Overview and route list | 3 min |
+| Live website walkthrough | 6–8 min |
+| Slides 4–7 — Acceptance, timeline, status, and testing | 10–12 min |
+| Slide 8 — Hosting and launch path | 4–5 min |
+| Slide 9 — Feedback and Q&A | 5–10 min |
 
-If time is short, prioritize the live walkthrough, approval questions, and release blockers. Do not shorten the explanation of what is not yet verified.
+If time is short, prioritize the website walkthrough, release blockers, and the client's decisions. Do not omit the distinction between local automated results and pending manual/client checks.
 
----
+## Slide-by-slide script
 
-## 3. Opening
+### Slide 1 — Team introduction
 
-**Say:**
-
-> “Thank you for making time to review the website. Today I’ll show the current public-site build, explain what has been implemented against the requirements we received, and separate what we have tested from what still needs your review.
->
-> “The current preview is at `definite-jumpy-ports.replit.app`. It is a staging preview, not the final production domain. We are looking for your feedback and approvals today; this meeting by itself does not mark the site as approved for production.
->
-> “I’ll also cover the remaining release items and the future scope. In particular, the Documents page and staff login/upload portal we discussed are not part of this current build. We can plan those as a separate phase after the public-site release decisions are clear.”
-
-**Set the meeting outcome:**
-
-> “By the end, I’d like us to have a list of confirmed content decisions, outstanding approvals, technical choices, and owners for each next step. If anything needs more review, we’ll record it rather than guess.”
-
----
-
-## 4. Slide-by-slide presenter script
-
-### Slide 1 — Project overview
-
-**On screen:** Brand, site positioning, preview address, and an owner-approved garden concept image.
+**Presenter: Nintu**
 
 **Say:**
 
-> “This is the Phase 1 website: a mobile-first public information site intended to help families and prospective residents understand Good Hope Manor, find key information, and contact the team about a tour.
+> “Good morning/afternoon, and thank you for meeting with us. We’re here to walk you through the Good Hope Manor website, show you the current preview, and hear your feedback.
 >
-> “The design follows the warm, residential direction in the project brief: the documented ivory background, crimson primary actions, slate-blue links, and serif-led editorial typography. The image shown here is an approved concept illustration. It is not a photograph of Good Hope Manor residents or proof of a particular service or activity.
+> “Our team brings together design, implementation and testing, hosting, and project coordination. Reshma leads solution design, Aditya leads design review and testing, Akhil focuses on hosting and deployment, and I coordinate the project and client follow-up.
 >
-> “The site is currently a static export. That keeps the public site simple to host, but it also means there is no staff login, document database, or content-management portal in this phase.”
+> “We’ll show what is in the current build, what we have checked, and what still needs your review before anything goes live. Please interrupt us with questions or feedback at any time.”
 
 **Transition:**
 
-> “I’ll show the ten public destinations first, then we can follow the main family journey through the live preview.”
+> “Aditya will start with the website overview and show how the public pages are organized.”
 
-### Slide 2 — Website at a glance
+### Slide 2 — A website built around feeling at home
 
-**On screen:** The ten public routes.
-
-**Say:**
-
-> “The public site includes Home, About Us, Care & Services, Life at Good Hope, For Families, Reviews, Referral Partners, Contact, Privacy Policy, and Accessibility.
->
-> “The shared navigation and footer are intended to make the site predictable from page to page. Contact and tour actions remain easy to find, including a mobile call action. The privacy and accessibility information is available from the shared footer.
->
-> “I’ll switch to the preview now. I’ll show the main journey rather than read every page word-for-word. Please stop me anywhere if you want to inspect a particular statement, image, or link.”
-
-#### Live walkthrough
-
-**Home**
-
-> “On Home, the first screen introduces the community and provides the tour and call actions. The sections then lead into the family-owned commitment, care approach, dining, community life, recommendations, location, and the next contact step. We have kept the visual concepts clearly identified as illustrative in their accessible text.”
-
-**Care & Services**
-
-> “This page organizes the supplied service information so it is easier to scan. The language is qualified: it describes assisted-living services and nursing oversight within the applicable scope; it does not promise nursing-home or hospital-level care. We have not added Memory Care or Dementia Care as service categories.”
-
-**Ask the client:**
-
-> “Could the appropriate reviewer confirm that the care, admission, license, and service-scope wording on this page is accurate and approved for publication?”
-
-**Life at Good Hope**
-
-> “This page presents the supplied interior imagery in a manually navigable gallery rather than an auto-advancing carousel. The current images and any captions still need your confirmation for authenticity and publication rights. We should also complete a full deployed image-loading check; that remains on the QA list.”
-
-**Reviews**
-
-> “The page uses the three excerpts supplied for the project, with only the source and date information available in the source material. No reviewer names, ratings, aggregate score, or review count have been invented. We need confirmation that these excerpts are authorized for publication.”
-
-**Contact**
-
-> “The contact page shows the supplied phone, email, fax, address, and hours. The online inquiry flow is not enabled on this staging preview because the approved HTTPS form endpoint has not yet been configured. The page therefore gives visitors a call fallback. We are not going to submit a real contact request during this review.”
-
-**Footer, Privacy, Accessibility**
-
-> “The footer links to the supplied privacy and accessibility statements and includes the required contact, license/service disclosure, and AHCA consumer-information link. Please review these statements in context; implementation is not a substitute for your legal or regulatory approval.”
-
-#### If the staging site is unavailable
+**Presenter: Aditya**
 
 **Say:**
 
-> “The preview host is not responding reliably at the moment, so I won’t treat that as a product validation. I’ll continue with the screenshots and the documented smoke-check results, and we’ll record a fresh live review as a follow-up.”
+> “This is the current public website: a mobile-friendly place where families, prospective residents, and referral partners can learn about Good Hope Manor and find contact information.
+>
+> “The link shown here is a preview for review. It is not the final address for the public launch. We’ll first look at the page structure, then leave the slides briefly to walk through the website itself.”
 
-#### If the Replit script error appears
+**Plain-language note if asked:** “Mobile-friendly” means the layout adjusts to fit phones and tablets as well as computers.
+
+### Slide 3 — Website at a glance
+
+**Presenter: Aditya**
 
 **Say:**
 
-> “The previous staging check observed a Replit-injected script being blocked by the site’s Content Security Policy. We have recorded it as a deployment-specific follow-up. We need to confirm whether Replit requires that script for this preview; we have not treated the console message as a successful site feature or changed the site policy to allow it.”
+> “The site has ten public pages: Home, About Us, Care & Services, Life at Good Hope, For Families, Reviews, Referral Partners, Contact, Privacy Policy, and Accessibility.
+>
+> “We’ve organized them so visitors can move between topics using the same navigation. The phone and tour actions are easy to find, including on smaller screens.
+>
+> “We’ll pause the presentation here and show the actual preview. I’ll begin with the Home page and shared navigation, then Reshma will take you through the main information pages.”
 
-### Slide 3 — Acceptance criteria
+#### Live website walkthrough — insert between Slides 3 and 4
 
-**On screen:** Route/navigation, responsive layout, verified content, contact, accessibility, and release quality.
+**Aditya — first 35% (about 2–3 minutes)**
+
+1. **Start at Home.** Point out the page introduction and the main tour and call actions.
+2. **Show the shared navigation.** Explain that the same navigation is available throughout the site. On a narrow screen, show the Menu button and the persistent call/tour actions if practical.
+3. **Show a short part of the Home page.** Point out that the sections lead visitors from an introduction to services, community information, and contact.
+4. **Hand off to Reshma:**
+
+> “That’s the first part of the visitor journey. Reshma will show how the detailed information is arranged across the rest of the site.”
+
+**Reshma — remaining 65% (about 4–5 minutes)**
+
+1. **Care & Services:** Explain that the page organizes the supplied information into readable sections. Ask the client to confirm the care, admission, and license wording with the appropriate reviewer. Do not promise services beyond the supplied, qualified wording.
+2. **Life at Good Hope:** Show the supplied interior imagery and explain that the gallery is manually browsed rather than moving automatically. Make clear that client confirmation of photo authenticity and publication rights is still needed.
+3. **For Families, Reviews, and Referral Partners:** Point out that these pages provide separate paths for family questions, supplied review excerpts, and referral information. Ask the client to confirm the review excerpts and attribution are authorized.
+4. **Contact and footer:** Show the phone, email, address, and other listed contact details. Explain that the online form is not active on the preview and the page currently gives a call fallback. Show the privacy and accessibility links if time allows.
+5. **Return to the slides:** Say, “That completes the website walkthrough. We’ll return to the deck and talk through what has been checked and what still needs approval.”
+
+**If the preview is unavailable:**
+
+> “The preview isn’t responding reliably at the moment. I don’t want to treat that as a successful live check, so we’ll continue with the documented results and arrange another live review.”
+
+**Do not:** submit a real inquiry, describe the garden illustrations as real residents or staff, or treat a visible page as client approval of its content.
+
+### Slide 4 — Acceptance criteria
+
+**Presenter: Aditya**
 
 **Say:**
 
-> “This slide separates three kinds of evidence. First, the deployed preview had a limited smoke check. Second, automated tests were run locally against the current source/build. Third, there are client and hands-on checks that still need sign-off.
+> “This slide shows how we’re checking the website against the agreed requirements. Some items have passed a specific check, some are waiting for your content or compliance review, and some depend on production setup.
 >
-> “For the live preview, the November 26 smoke check covered all ten routes returning HTTP 200 with a main heading, the mobile menu closing with Escape and returning focus, Home at four widths from 320 to 1440 pixels, and the visible Contact fallback links. That is a smoke check, not a complete manual audit of every page.”
-
-**Explain local automated results:**
-
-> “The latest recorded local suite had 35 Playwright tests and 11 axe checks passing. The Playwright coverage includes navigation, breadcrumbs, skip link, metadata, approved imagery, responsive behavior, client content, and contact-form scenarios. The axe checks cover the ten public routes plus the not-found page.
+> “The preview check confirmed that all ten public page addresses responded and displayed a main heading. Home was also checked at several screen widths without horizontal overflow. That is useful evidence, but it does not mean every page and every device has completed a full manual review.
 >
-> “Those tests do not establish that a screen-reader user has completed the whole journey, that every browser and real device has been reviewed, that the care wording is approved, or that the live form endpoint works. We still need those checks.”
-
-**Explain the form label:**
-
-> “The contact acceptance criterion is currently met by the documented call fallback on staging. It is not a live web submission. The local form tests validate the implementation paths; after the client approves an endpoint, we need to configure it and test it safely in the deployed environment.”
+> “For contact, the current result is the documented call fallback. The online inquiry form is not enabled because an approved form destination has not been configured. The accessibility tools found no issues in the recorded automated run, but hands-on checks still need to be completed.
+>
+> “Content and release readiness need your review too. In particular, we need approval of the care and licensing wording, photo and review permissions, and the final domain and contact approach.”
 
 **Ask:**
 
-> “Would you prefer the initial release to remain call-first until the form provider and privacy wording are approved, or should we make enabling the online form a release prerequisite?”
+> “Who should be the approver for care and licensing wording, and who should confirm the photos and review excerpts?”
 
-Record the decision; do not configure a provider or process a real inquiry without approval.
+Record names and follow-up steps; do not imply the meeting itself is final approval.
 
-### Slide 4 — Delivery timeline
+### Slide 5 — Delivery timeline
 
-**On screen:** October 4 foundation, October 15 initial site, November 22 brief implementation, November 26 staging smoke test.
-
-**Say:**
-
-> “These are completed historical milestones, not future deadlines. The foundation and static-site direction came first; the initial public-site structure followed; the client brief was then implemented across ten routes; and the staging preview received a basic smoke check on November 26.
->
-> “The current remaining work is release preparation and client review. We have not assigned a new delivery date for those items because several depend on your approvals and configuration choices.”
-
-**If asked about the original October demo dates:**
-
-> “Those were planning dates in the original roadmap and have elapsed. We are showing the actual milestone history here; we should agree new dates only after we confirm the remaining owners and dependencies.”
-
-### Slide 5 — Completed versus pending
-
-**On screen:** Implemented scope and remaining sign-off/release items.
+**Presenter: Aditya**
 
 **Say:**
 
-> “The completed work includes the ten-route static site, shared navigation and footer, supplied client content, restored owner-approved garden concepts with illustrative accessible text, and the recorded local automated checks. The Replit preview received the route smoke check described earlier.
+> “These dates show work completed to date: the project foundation, the initial website structure, implementation of the supplied brief across ten public pages, and a limited smoke check of the preview.
 >
-> “One line on this slide needs clarification: it says ‘Choose production domain/host.’ The hosting decision has since been made: Cloudflare Pages is selected for Phase 1. What remains is to set up and verify the Pages deployment, confirm the final domain, and set the public site URL configuration. The final domain is still open.
->
-> “The other main outstanding items are your review of care and license wording, confirming photo and review permissions, reconfirming business details, setting up an approved form endpoint if you want online inquiries, and completing manual accessibility, browser/device, performance, dependency, and security-header checks.”
+> “These are historical milestones, not new delivery promises. The next dates depend on the approvals and choices we agree together today. We’ll propose a follow-up schedule after those owners and dependencies are clear.”
 
-**Explain imagery distinction:**
+### Slide 6 — Completed versus pending
 
-> “The two garden concepts are approved illustrations and are identified as illustrative. The supplied interior photographs are separate; we still need confirmation that they are authentic and approved for public use. No resident photographs should be added without the required release.”
-
-**Ask the client to confirm:**
-
-1. Care, admission, and license wording: who is the qualified approver?
-2. Contact facts and business hours: are they current and formatted correctly?
-3. Images and review excerpts: are the supplied items approved for publication?
-4. Domain: should the next review use a Cloudflare `pages.dev` address, or should we plan for `www.goodhopemanor.com` after approval?
-5. Contact: should the initial release remain call-only, or should an online form be enabled after provider/privacy approval?
-
-### Slide 6 — Test snapshot and handoff
-
-**On screen:** 10/10 live routes, 35 Playwright tests, 11 axe checks, passed live checks, and manual follow-up.
+**Presenter: Aditya**
 
 **Say:**
 
-> “The three counts on this slide are not interchangeable. Ten out of ten is the route smoke check on the staging preview. Thirty-five is the latest recorded local Playwright suite. Eleven is the latest recorded local automated axe suite, including the not-found page.
+> “The public-site implementation is in place: ten pages, shared navigation and footer, and information based on the materials supplied for the project. The preview has had a limited route check, and the latest recorded local automated checks passed.
 >
-> “The site has not received a full manual accessibility certification. The team still needs to complete the keyboard-only pass across pages, screen-reader review, zoom and text-spacing checks, cross-browser and real-device testing, and deployed gallery verification. The content, review/photo permissions, and release configuration also require the appropriate client approvals.”
+> “Several release items are still open: client and regulatory review of wording, confirmation of photo and review permissions, manual accessibility and device checks, performance improvements, and approved contact-form setup if you want online inquiries.
+>
+> “One line on this slide needs an update. Cloudflare Pages has been selected for Phase 1, but the Good Hope Manor account and deployment have not been set up. We still need to confirm the final domain and configure the site address. No change to your current website or domain will happen without your approval.
+>
+> “The Documents page and staff login were discussed as a possible later project. They are not included in this public-site build.”
 
-**Close the slide:**
+**If the slide has not been updated:** Say the clarification above before moving on; do not repeat “choose production host” as the current status.
 
-> “The current status is: implementation is in place; the preview has had a limited smoke check; automated local checks passed in the last recorded run; production approval and the remaining manual and configuration gates are still open.”
+### Slide 7 — Test snapshot and team handoff
 
----
-
-## 5. Future scope — explain without overpromising
+**Presenter: Aditya**
 
 **Say:**
 
-> “The current build intentionally stops at the public informational site. The roadmap describes a later interactive phase, after Phase 1 sign-off. That phase is not included in the current preview, and we have not committed dates or estimates for it.
+> “There are three different kinds of results here. The ten out of ten figure is a limited live preview route check from November 26. The 35 Playwright tests and 11 automated axe checks are from the latest recorded local run on December 10. The axe checks are part of the automated testing picture; these counts should not be added together as separate live checks.
 >
-> “The earlier Documents and login discussion can be brought into that discovery phase. The proposed document categories included All, Visitation Policy, Monthly Activity Calendars, Menu, Resident Notices, and Other Facility Documents. The role examples were a chef who can update only the menu, a manager with access to selected categories, and an owner with broader access. Those are requirements to confirm and design—not permissions that exist today.
+> “The automated tests cover areas such as navigation, page content, responsive behavior, images, and contact behavior. On the preview, we also checked the mobile menu and its call fallback.
 >
-> “Before implementation, we would agree the user roles, category-level permissions, who can create and revoke accounts, what documents can be public or staff-only, file size and retention limits, and how changes are audited. We would also choose and threat-model the authentication, database, and private file-storage approach. The upload allow-list previously discussed—PDF, DOCX, and images—would need server-side validation and malware/content checks; checking only a filename extension would not be sufficient.
+> “There are still important checks to do by hand, including a full keyboard walkthrough, screen-reader review, zoom and text-spacing review, and testing on other browsers and real devices. We also need to complete the remaining performance checks. The latest recorded Lighthouse run scored Home at 91 and Life at Good Hope at 94, below the project target of 95. Three of the ten public pages were not included in that Lighthouse run.
 >
-> “The broader Phase 2 roadmap also describes secure administrator authentication, inquiry/CRM integration, notifications, tour scheduling, selected content management, database persistence, and backup/restore. We should prioritize and estimate these as separate work packages after the Phase 1 release decisions.”
+> “So our honest summary is: the site is implemented, a limited preview smoke check was completed, and the latest recorded local automated checks passed. We are not calling the site fully launch-ready until the remaining performance, manual, client-approval, and production checks are complete.”
 
-**Do not say:** “The portal will be ready by [date],” “uploads will be safe because only those extensions are allowed,” or “a manager can access the database.” Access control should be enforced in the application and storage layer; normal users should not receive direct database access.
+**Plain-language explanation if needed:** “Automated checks are repeatable software tests. They help catch common problems, but they cannot replace a person using the site with a keyboard, screen reader, or real phone.”
 
----
+### Slide 8 — Hosting and going live
 
-## 6. Decisions to capture before ending
+**Presenter: Akhil**
 
-Read each item aloud and record the answer or the person who will follow up.
+**Say:**
 
-| Decision / approval | What to record |
-|---|---|
-| Care, admission, service-scope, and license language | Approved wording or named reviewer and review date |
-| Business facts | Confirmed address, phone, email, fax, and hours |
-| Photo permission | Which supplied images are approved; resident releases remain mandatory before any resident photo is used |
-| Review permission | Whether the three supplied excerpts and current attribution are approved |
-| Domain and staging path | `pages.dev` review URL or approved plan for `www.goodhopemanor.com`; no DNS change without explicit approval |
-| Contact path | Keep call-only for initial release, or approve provider/privacy review and form activation |
-| Phase 2 priority | Whether document management/login, CRM/inquiry workflow, or scheduling should be explored first |
-| Client review cadence | Preferred contact, channel, and meeting frequency |
+> “This slide compares two ways the website could be hosted. The domain goodhopemanor.com is registered with GoDaddy, and the current preview is only for review. The existing website stays in place until a replacement is configured, checked, and approved.
+>
+> “For this Phase 1 project, Cloudflare Pages has been selected as the hosting direction. The account and deployment still need to be set up in Good Hope Manor’s ownership. The final domain is also still to be confirmed.
+>
+> “The GoDaddy option is shown as an alternative on the slide. Any price or plan details should be checked against a current quote, including renewal price and commercial terms. For Cloudflare, we also need to confirm the plan terms for the organization’s use. We should not decide based only on the headline price.
+>
+> “Whichever setup is approved, the hosting account should belong to Good Hope Manor, use two-step sign-in, and provide a secure HTTPS connection. We’ll test the new destination before any domain change. The timing and DNS steps will be confirmed with you; we won’t promise a no-downtime switch or make a change without your approval.”
 
----
+**Before presenting:** If slide 8 still says “choose” or promises a switch “with no downtime to plan around,” explain that Cloudflare is the current project selection and that the cutover will be planned and verified. Do not present the slide's indicative price or no-downtime statement as a guarantee.
 
-## 7. Recommended ongoing client contact
+**Transition:**
 
-Offer this as a proposal and ask what works for the client; it is not an existing commitment.
+> “Once the host and domain steps are agreed, we’ll share the setup and verification plan before making any change. Nintu will close with your feedback and questions.”
 
-1. **One shared action register:** item, status, owner, evidence needed, target date agreed with that owner, and decision/approval record.
-2. **A short weekly check-in while release blockers are active:** review approvals, preview feedback, and next dependencies. If weekly meetings are inconvenient, use an agreed written update cadence instead.
-3. **Written recap after each review:** decisions, unresolved questions, owner, and next check-in. Ask the client to correct misunderstandings promptly.
-4. **Review in small batches:** send one page or approval group at a time (care/legal wording, contact facts, then photos/reviews) rather than waiting until the end for all feedback.
-5. **Explicit release gate:** proceed to the production-domain/DNS step only after the client confirms the domain path and approves the exact DNS change. Keep the current destination and unrelated records untouched unless the client explicitly authorizes a change.
-6. **Phase 2 discovery checkpoint:** once Phase 1 is approved, hold a separate requirements session for document roles, categories, file policy, authentication, audit, storage, and data retention before estimating or building the portal.
+### Slide 9 — Thank you, questions and answers
 
-**Suggested closing language:**
+**Presenter: Nintu**
 
-> “To keep this moving without making assumptions, we’ll send a short recap with today’s decisions and open items. Please tell us who should approve each content and image item, which contact path you prefer for the first release, and whether a weekly check-in or written update is better for your team. We’ll agree dates with the owners once those dependencies are clear.”
+**Say:**
 
----
+> “Thank you for reviewing the website with us. We’d like to hear what feels right, what needs adjustment, and whether anything important is missing.
+>
+> “Before we close, we’ll capture the approvals and open decisions: the content and licensing reviewer, contact details, photo and review permissions, the contact-form approach, and the domain and hosting setup.
+>
+> “We’ll send a written recap with the decisions, open items, owners, and dates agreed with those owners. We will not treat anything as approved if it still needs your review.”
 
-## 8. Questions the client may ask
+**Invite feedback:**
 
-### “Can staff upload documents now?”
+> “What would you like changed before the next review? Is there a page or statement you’d like us to revisit together?”
 
-> “No. The current site is a static public site and has no login, Documents page, database, or upload path. The portal was deferred. We can scope it as a later phase after confirming users, permissions, document categories, security, and retention.”
+Pause and let the client respond. Nintu records the feedback and confirms each action aloud before ending.
 
-### “Is the site ready to launch?”
+## Future scope — only if the client asks
 
-> “The public-site implementation and recorded automated checks are in place, and the Replit preview received a limited smoke check. We are not calling it production-ready yet: the final domain/deployment setup, endpoint decision, client approvals, manual checks, and release gates remain.”
+**Suggested response:**
 
-### “Did you test accessibility?”
+> “The current build is the public information website. A Documents page and staff login are not available today. If you want to proceed with them, we should first agree which documents are public or staff-only, the categories, user roles, who can grant access, and how changes are tracked.
+>
+> “For example, a chef might be allowed to update menus, while a manager or owner could have broader access. Those are examples to confirm, not permissions that exist in the current site. We would also plan secure sign-in, private document storage, backups, and checks on every uploaded file. Limiting the visible file types alone would not be enough to make uploads safe.
+>
+> “We can schedule a separate requirements discussion after the public-site release decisions. We would confirm the scope and estimate before promising dates.”
 
-> “Automated axe checks passed in the latest recorded local run, and some keyboard behavior was checked on staging. That is not the same as a manual accessibility audit. Screen-reader, full keyboard, zoom, cross-browser, and real-device review remain.”
+Avoid implying that a staff member should access the database directly. Normal users should use the application, with access limited by their approved role.
 
-### “Why is the form not working?”
+## Questions the client may ask
 
-> “The form endpoint has not been approved or configured, so the preview uses the call fallback. We avoided routing real inquiries to an unapproved provider. Once the endpoint and privacy handling are approved, we can configure it and run a safe end-to-end verification.”
+### “Can we launch it now?”
 
-### “Why are there no dates for the remaining items?”
+> “The public pages are implemented, but we are not calling this production-ready yet. The domain and hosting setup, client approvals, remaining performance work, manual checks, and any contact-form decision still need to be completed.”
 
-> “Several tasks depend on client approvals and provider/domain decisions. We would rather agree a realistic schedule with the owners after today’s decisions than present estimates as committed delivery dates.”
+### “Did accessibility testing pass?”
 
-### “What does the Replit console message mean?”
+> “The recorded automated checks passed, and some keyboard behavior was checked on the preview. A full manual keyboard, screen-reader, zoom, and device review is still open, so we are not describing this as an accessibility certification.”
 
-> “A script injected by the preview platform was blocked by the site’s Content Security Policy in the prior smoke check. We need to determine whether the preview platform requires it. We have not relaxed the policy or treated the message as a feature.”
+### “Can families send a message through the site?”
 
----
+> “Not on this preview. The page currently provides a call fallback because an approved form destination has not been configured. We can enable and test an online form after you approve the provider and related privacy wording.”
 
-## 9. Post-demo handoff
+### “Can our team update documents?”
 
-Within the agreed follow-up window:
+> “Not in the current build. There is no Documents page or staff portal yet. We can define and estimate it as a separate phase once the roles, access rules, and file handling requirements are agreed.”
 
-- Send the client a concise decision/action summary and the demo link.
-- Attach or link the current deck and this checklist if useful.
-- Record approvals verbatim; mark unresolved content as pending rather than editing it based on assumption.
-- Update the action register and the project memory with confirmed decisions.
-- Schedule the next review using the cadence the client chooses.
-- Do not configure production DNS, enable a form provider, add public claims/images, or begin the document portal until the necessary approval is recorded.
+### “When will the remaining work be done?”
 
-## 10. Project references for the presenter
+> “We should agree dates after we confirm the client approvals and setup decisions. We’ll list each action, its owner, and the dependency, then share a realistic schedule.”
+
+## After the meeting
+
+- Send a concise recap with the preview link, decisions, open questions, owners, and dates agreed with those owners.
+- Record client approvals in the project action register; keep unresolved items marked pending.
+- Update the presentation if its hosting or release-status wording is still stale.
+- Do not change production DNS, enable a form provider, publish unapproved images or claims, or begin the staff document portal without the required approval.
+
+## Project references
 
 - [Product requirements and acceptance criteria](./PRD.md)
 - [Development and content guardrails](./RULES.md)
