@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { homeHeroBackground } from "@/content/images";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
+import { Icon } from "@/components/ui/Icon";
 import { pageCopy } from "@/content/pages";
 
 export function HomeHero() {
@@ -37,6 +38,7 @@ export function HomeHero() {
               className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border-2 border-brand-secondary bg-neutral-surface px-6 py-3 text-lg font-semibold text-brand-secondary underline underline-offset-4"
               href={`tel:${site.phone.tel}`}
             >
+              <Icon name="phone" className="h-5 w-5" />
               <span>Call {site.phone.display}</span>
             </a>
           </div>
