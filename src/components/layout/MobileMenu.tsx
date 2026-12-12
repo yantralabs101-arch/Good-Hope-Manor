@@ -2,7 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { site } from "@/content/site";
+import { pageCopy } from "@/content/pages";
 import { NavLinkList } from "@/components/layout/NavLinkList";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Icon } from "@/components/ui/Icon";
 
 export function MobileMenu() {
@@ -14,6 +17,8 @@ export function MobileMenu() {
   useEffect(() => {
     if (!isOpen) return;
 
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const panel = panelRef.current;
     const focusable = panel?.querySelectorAll<HTMLElement>(
       'a[href], button:not([disabled])',
@@ -41,11 +46,15 @@ export function MobileMenu() {
     }
 
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen]);
 
   function closeMenu() {
     setIsOpen(false);
+    toggleRef.current?.focus();
   }
 
   return (
@@ -53,7 +62,7 @@ export function MobileMenu() {
       <button
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}
-        className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border-2 border-brand-secondary px-3 text-lg font-semibold text-brand-secondary"
+        className="button-control button-outline inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-lg font-semibold"
         onClick={() => setIsOpen((open) => !open)}
         ref={toggleRef}
         type="button"
@@ -62,27 +71,56 @@ export function MobileMenu() {
         <span>Menu</span>
       </button>
       {isOpen ? (
-        <div
-          className="absolute inset-x-0 top-full border-t border-brand-secondary-tint bg-neutral-surface px-4 py-4 shadow-lg"
-          id="mobile-navigation"
-          ref={panelRef}
-        >
+        <>
           <button
-            className="mb-3 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 text-lg font-semibold text-brand-secondary underline underline-offset-4"
+            aria-label="Close navigation menu"
+            className="fixed inset-0 z-40 cursor-default bg-typography-primary/50"
             onClick={closeMenu}
+            tabIndex={-1}
             type="button"
+          />
+          <div
+            aria-labelledby="mobile-navigation-title"
+            aria-modal="true"
+            className="fixed inset-y-0 right-0 z-50 flex w-[min(24rem,calc(100vw-2rem))] flex-col overflow-y-auto bg-neutral-surface p-5 shadow-lg"
+            id="mobile-navigation"
+            ref={panelRef}
+            role="dialog"
           >
-            <Icon name="close" />
-            Close
-          </button>
-          <nav aria-label="Primary">
-            <NavLinkList
-              className="flex flex-col gap-2"
-              currentPath={pathname}
-              linkClassName="w-full"
-            />
-          </nav>
-        </div>
+            <div className="flex items-center justify-between gap-4">
+              <h2
+                className="font-heading text-2xl font-semibold text-brand-primary"
+                id="mobile-navigation-title"
+              >
+                {site.name}
+              </h2>
+              <button
+                className="button-control button-ghost inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-3 text-lg font-semibold"
+                onClick={closeMenu}
+                type="button"
+              >
+                <Icon name="close" />
+                <span>Close</span>
+              </button>
+            </div>
+            <nav aria-label="Primary" className="mt-6">
+              <NavLinkList
+                className="flex flex-col gap-2"
+                currentPath={pathname}
+                linkClassName="w-full px-4"
+                onNavigate={() => setIsOpen(false)}
+              />
+            </nav>
+            <ButtonLink
+              arrow
+              className="mt-6 w-full"
+              href="/contact/"
+              onClick={() => setIsOpen(false)}
+            >
+              {pageCopy.common.scheduleTour}
+            </ButtonLink>
+          </div>
+        </>
       ) : null}
     </div>
   );

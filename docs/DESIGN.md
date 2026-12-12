@@ -263,18 +263,20 @@ All components live in `src/components/` (03-RULES R-CODE-02). Class recipes are
 
 | Variant | Recipe |
 | --- | --- |
-| **Primary** | `inline-flex items-center justify-center min-h-12 min-w-11 px-6 py-3 rounded-lg bg-brand-primary text-neutral-surface text-lg font-semibold motion-safe:transition motion-safe:duration-150 hover:brightness-90 motion-safe:hover:-translate-y-1 active:brightness-75` |
-| **Primary — large (hero)** | Same, `min-h-14 px-8 text-xl` |
-| **Secondary (outline)** | `… bg-neutral-surface text-brand-secondary border-2 border-brand-secondary hover:bg-brand-secondary-tint` |
-| **Inverted (on dark footer)** | `… bg-neutral-surface text-brand-secondary hover:brightness-95` |
+| **Primary** | `inline-flex items-center justify-center min-h-12 px-6 py-3 rounded-full bg-brand-primary text-neutral-surface text-lg font-semibold` |
+| **Primary — large (hero)** | Same, `min-h-14 px-7 text-xl`; pill CTAs may add a small circular arrow badge |
+| **Secondary** | `… bg-neutral-surface text-brand-secondary border-2 border-brand-secondary hover:bg-brand-secondary-tint` |
+| **Outline** | `… bg-transparent text-brand-secondary border-2 border-brand-secondary hover:bg-brand-secondary` |
+| **Inverted (on dark)** | A primary action in an `.on-dark` scope uses `neutral-surface` fill and `brand-primary` text through scoped action properties |
+| **Ghost** | `… bg-transparent text-brand-secondary hover:bg-brand-secondary-tint` |
 | **Text link** | `text-brand-secondary underline underline-offset-4 decoration-2 hover:text-brand-primary` |
 
 | State | Behaviour |
 | --- | --- |
-| Hover | Darken (`brightness-90`), lift 4px (`motion-safe` only); hit area does not change (transform only) |
+| Hover | Short background, text and border transition (150ms, brand easing); hit area does not change |
 | Focus-visible | 3px outline `brand-secondary`, 2px offset (white on dark) — from base styles |
-| Active | `brightness-75`, no lift |
-| Disabled | **Not used.** Validate on submit instead |
+| Reduced motion | Removes the color transition |
+| Disabled | Muted and non-interactive; form submission still reports validation errors accessibly |
 
 Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (actions). Never use a `<div>`. Labels are verbs: "Schedule a Tour", "Request a Tour", "Call (954) 677-2900".
 
@@ -284,7 +286,7 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
-│                                   (954) 677-2900   [ Schedule a Tour ]│  ← utility row
+│ Oakland Park, FL              (954) 677-2900   [ Schedule a Tour ]│  ← dark utility strip
 ├──────────────────────────────────────────────────────────────────────┤
 │  GOOD HOPE MANOR   Home  About Us  Care & Services  Life  Families  Reviews  Referrals  Contact │
 └──────────────────────────────────────────────────────────────────────┘
@@ -292,10 +294,12 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 
 | Part | Spec |
 | --- | --- |
-| Container | `bg-neutral-surface shadow-sm` (both rows) |
+| Utility strip | `bg-brand-primary text-neutral-surface`; the primary CTA inverts automatically in its `.on-dark` scope |
+| Main row | `bg-neutral-surface shadow-sm` |
 | Brand name | Newsreader 700, `text-brand-primary`, links to Home |
-| Nav link | `inline-flex items-center min-h-11 px-3 text-lg font-medium text-typography-primary hover:text-brand-primary` |
-| Active link | `font-bold border-b-[3px] border-brand-primary` + `aria-current="page"` |
+| Nav track | Recessed `neutral-base` pill containing the primary links |
+| Nav link | `inline-flex items-center min-h-11 rounded-full px-2 text-base font-semibold`; inactive links gain a white surface on hover |
+| Active link | `bg-brand-primary text-neutral-surface`, bold and underlined + `aria-current="page"` |
 | Phone link | `text-brand-secondary font-semibold min-h-11`, `tel:+19546772900` |
 | Label for "Life at Good Hope" | Full text if it fits at 1024px; otherwise "Life at Good Hope" wraps to two lines — never truncate |
 
@@ -363,7 +367,7 @@ Home hero uses the owner-approved garden illustration as a background; its acces
 
 ### 6.11 CTA band
 
-`bg-brand-secondary-tint py-12 text-center`: H2 ("Come see Good Hope Manor for yourself" — proposed), one sentence, Primary large button, phone link beneath.
+`on-dark bg-brand-primary py-12 text-center`: H2, one sentence, large Primary button (automatically inverted by the scoped theme), phone link beneath.
 
 ### 6.12 Pillar grid (Why choose us)
 

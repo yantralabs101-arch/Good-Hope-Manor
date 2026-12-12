@@ -5,12 +5,14 @@ type NavLinkListProps = {
   currentPath: string;
   className?: string;
   linkClassName?: string;
+  onNavigate?: () => void;
 };
 
 export function NavLinkList({
   currentPath,
   className = "",
   linkClassName = "",
+  onNavigate,
 }: NavLinkListProps) {
   const normalizedPath =
     currentPath === "/" ? "/" : `${currentPath.replace(/\/+$/, "")}/`;
@@ -30,6 +32,7 @@ export function NavLinkList({
                   : "border-brand-primary bg-brand-primary font-medium text-neutral-surface hover:bg-brand-primary"
               } ${linkClassName}`}
               href={item.href}
+              onClick={onNavigate}
             >
               {item.label}
             </Link>

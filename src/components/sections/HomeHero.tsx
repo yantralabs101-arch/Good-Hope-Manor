@@ -31,17 +31,21 @@ export function HomeHero() {
             {pageCopy.home.introduction}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <ButtonLink className="min-h-14 px-8 text-xl" href="/contact/">
+            <ButtonLink arrow href="/contact/" size="large">
               {pageCopy.common.scheduleTour}
             </ButtonLink>
             <a
-              className="inline-flex min-h-14 items-center justify-center gap-2 rounded-lg border-2 border-brand-secondary bg-neutral-surface px-6 py-3 text-lg font-semibold text-brand-secondary underline underline-offset-4"
+              className="button-control button-outline inline-flex min-h-14 items-center justify-center gap-2 rounded-full px-5 py-3 text-lg font-semibold underline underline-offset-4"
               href={`tel:${site.phone.tel}`}
             >
               <Icon name="phone" className="h-5 w-5" />
               <span>Call {site.phone.display}</span>
             </a>
           </div>
+          <BreezeBlockPattern
+            className="absolute bottom-5 right-5 h-20 w-20 text-neutral-surface/80 lg:hidden"
+            id="breeze-block-panel"
+          />
         </div>
       </Container>
     </section>

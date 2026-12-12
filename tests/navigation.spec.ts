@@ -34,16 +34,53 @@ test("mobile menu opens, traps focus, and closes with Escape", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/about/");
 
-  const menuButton = page.getByRole("button", { name: "Menu" });
+  const menuButton = page.getByRole("button", { name: "Menu", exact: true });
   await menuButton.click();
   await expect(menuButton).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByRole("dialog", { name: "Good Hope Manor" })).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Primary" }).last()).toBeVisible();
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: "Menu" })).toHaveAttribute(
-    "aria-expanded",
-    "false",
-  );
+  await expect(menuButton).toHaveAttribute("aria-expanded", "false");
   await expect(menuButton).toBeFocused();
+
+  await menuButton.click();
+  await page.getByRole("navigation", { name: "Primary" }).last()
+    .getByRole("link", { name: "Services" })
+    .click();
+  await expect(page).toHaveURL("/services/");
+  await expect(menuButton).toHaveAttribute("aria-expanded", "false");
+});
+
+test("maroon bands invert primary actions and respect reduced motion", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+
+  const maroon = "rgb(138, 31, 45)";
+  const white = "rgb(255, 255, 255)";
+  const utilityStrip = page.locator("header > div").first();
+  const heroPanel = page.locator("main > section > div").first();
+  const ctaBand = page.locator("main .on-dark").last();
+  const footer = page.locator("footer");
+  const cta = ctaBand.getByRole("link", { name: "Schedule a Tour" });
+
+  await expect(utilityStrip).toHaveCSS("background-color", maroon);
+  await expect(heroPanel).toHaveCSS("background-color", maroon);
+  await expect(ctaBand).toHaveCSS("background-color", maroon);
+  await expect(footer).toHaveCSS("background-color", maroon);
+  await expect(cta).toHaveCSS("background-color", white);
+  await expect(cta).toHaveCSS("color", maroon);
+  await expect(page.locator("svg:has(#breeze-block-image)")).toBeVisible();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("svg:has(#breeze-block-panel)")).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".nav-pill").first()).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
 });
 
 test("sub-pages include a breadcrumb with the current page", async ({ page }) => {

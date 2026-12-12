@@ -19,7 +19,7 @@ export function StickyMobileBar() {
       role="group"
     >
       <a
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border-2 border-brand-secondary bg-neutral-surface px-3 text-lg font-semibold text-brand-secondary"
+        className="button-control button-secondary inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-3 text-lg font-semibold"
         href={`tel:${site.phone.tel}`}
       >
         <Icon name="phone" />
