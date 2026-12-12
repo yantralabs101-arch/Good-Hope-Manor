@@ -12,6 +12,7 @@ const images = [
   { source: "living_room3.jpg", output: "living-room-3.webp", width: 1200, quality: 70 },
   { source: "washing_closet.jpg", output: "washing-closet.webp", width: 1400 },
   { source: "Joyful Laughter in the Garden (1).png", output: "garden-laughter.webp", width: 1400, quality: 74 },
+  { source: "Joyful Laughter in the Garden (1).png", output: "garden-laughter-mobile.webp", width: 800, quality: 74, extract: { left: 358, top: 0, width: 955, height: 941 } },
   { source: "Warm Garden Caregiving Conversation.png", output: "warm-garden-caregiving-conversation.webp", width: 1400, quality: 74 },
   { source: "Delicate Rose Petals on Ivory.png", output: "rose-petal-upper-left.webp", width: 360, quality: 82, extract: { left: 0, top: 70, width: 360, height: 300 } },
   { source: "Delicate Rose Petals on Ivory.png", output: "rose-petal-lower-right.webp", width: 360, quality: 82, extract: { left: 1311, top: 580, width: 360, height: 330 } },

@@ -1,5 +1,9 @@
+import Image from "next/image";
 import { site } from "@/content/site";
-import { homeHeroBackground } from "@/content/images";
+import {
+  homeHeroBackground,
+  homeHeroBackgroundMobile,
+} from "@/content/images";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { BreezeBlockPattern } from "@/components/ui/BreezeBlockPattern";
 import { Container } from "@/components/ui/Container";
@@ -9,12 +13,21 @@ import { pageCopy } from "@/content/pages";
 export function HomeHero() {
   return (
     <section className="relative isolate overflow-hidden bg-neutral-base py-8 md:py-12 lg:py-16">
-      <div
-        aria-label={homeHeroBackground.alt}
-        className="absolute inset-0 -z-10 bg-brand-primary bg-cover bg-[position:50%_42%] sm:bg-[position:50%_48%]"
-        role="img"
-        style={{ backgroundImage: `url("${homeHeroBackground.src.src}")` }}
-      />
+      <picture className="absolute inset-0 -z-10">
+        <source
+          media="(max-width: 639px)"
+          srcSet={homeHeroBackgroundMobile.src}
+        />
+        <Image
+          alt={homeHeroBackground.alt}
+          className="object-cover object-[50%_42%] sm:object-[50%_48%]"
+          fetchPriority="high"
+          fill
+          loading="eager"
+          sizes="100vw"
+          src={homeHeroBackground.src}
+        />
+      </picture>
       <div aria-hidden="true" className="home-hero-wash absolute inset-0 -z-10" />
       <Container className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
         <div className="relative isolate p-6 motion-safe:animate-[home-hero-reveal_200ms_ease-out_both] sm:p-8 lg:col-span-5 lg:p-9">

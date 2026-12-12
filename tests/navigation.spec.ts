@@ -60,13 +60,11 @@ test("maroon bands invert primary actions and respect reduced motion", async ({
   const maroon = "rgb(138, 31, 45)";
   const white = "rgb(255, 255, 255)";
   const utilityStrip = page.locator("header > div").first();
-  const heroPanel = page.locator("main > section > div").first();
   const ctaBand = page.locator("main .on-dark").last();
   const footer = page.locator("footer");
   const cta = ctaBand.getByRole("link", { name: "Schedule a Tour" });
 
   await expect(utilityStrip).toHaveCSS("background-color", maroon);
-  await expect(heroPanel).toHaveCSS("background-color", maroon);
   await expect(ctaBand).toHaveCSS("background-color", maroon);
   await expect(footer).toHaveCSS("background-color", maroon);
   await expect(cta).toHaveCSS("background-color", white);
@@ -170,18 +168,18 @@ test("home displays approved illustrations and life displays loaded supplied pho
 }) => {
   await page.goto("/");
   const heroBackground = page.locator(
-    'div[role="img"][aria-label="Illustrative image of three older adults smiling together in a garden."]',
+    'img[alt="Illustrative image of three older adults smiling together in a garden."]',
   );
   await expect(heroBackground).toBeVisible();
-  const backgroundUrl = await heroBackground.evaluate((element) => {
-    const match = getComputedStyle(element).backgroundImage.match(/url\(["']?(.*?)["']?\)/);
-    return match?.[1];
+  await expect(heroBackground).toHaveAttribute("fetchpriority", "high");
+  const imageUrl = await heroBackground.evaluate((image) => {
+    return image instanceof HTMLImageElement ? image.currentSrc : "";
   });
-  if (!backgroundUrl) {
-    throw new Error("Homepage hero background image URL was not found.");
+  if (!imageUrl) {
+    throw new Error("Homepage hero image URL was not found.");
   }
-  const backgroundResponse = await page.request.get(backgroundUrl);
-  expect(backgroundResponse.ok()).toBe(true);
+  const imageResponse = await page.request.get(imageUrl);
+  expect(imageResponse.ok()).toBe(true);
   const caregivingIllustration = page.getByRole("img", {
     name: "Illustrative image of a caregiver talking with an older woman in a garden.",
   });
@@ -231,15 +229,28 @@ test("homepage hero background covers the section at responsive widths", async (
   page,
 }) => {
   const heroBackground = page.locator(
-    'div[role="img"][aria-label="Illustrative image of three older adults smiling together in a garden."]',
+    'img[alt="Illustrative image of three older adults smiling together in a garden."]',
   );
 
   for (const width of [1440, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/");
-    await expect(heroBackground).toHaveCSS("background-size", "cover");
+    await expect(heroBackground).toHaveCSS("object-fit", "cover");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.getByRole("link", { name: "Schedule a Tour" }).first()).toBeVisible();
+    await expect
+      .poll(() =>
+        heroBackground.evaluate((image) => {
+          if (!(image instanceof HTMLImageElement)) return "";
+          return new URL(image.currentSrc).pathname.includes(
+            "garden-laughter-mobile",
+          )
+            ? "mobile"
+            : "desktop";
+        },
+        ),
+      )
+      .toBe(width <= 639 ? "mobile" : "desktop");
 
     const hasHorizontalOverflow = await page.evaluate(
       () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
