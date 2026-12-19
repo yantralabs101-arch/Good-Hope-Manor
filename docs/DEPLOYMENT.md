@@ -18,7 +18,9 @@ Both options use the same Cloudflare Pages project and Git deployment. Option 1 
 3. Set the production branch to `main`. Pull requests and other branches can receive preview deployments; merge reviewed work to `main` for production.
 4. Set the build command to `npm run build` and the output directory to `out`.
 5. Set the environment variable `NODE_VERSION` to `22.19.0`.
-6. Save and deploy. Cloudflare will build the static export and provide a `pages.dev` URL. Check the deployed pages, images, navigation and contact links.
+6. Before building, set `NEXT_PUBLIC_SITE_URL` to the client-approved HTTPS site URL. Until the production domain is confirmed, leave it unset; canonical URLs and absolute sitemap/Open Graph URLs will be omitted.
+7. Set `NEXT_PUBLIC_FORMSPREE_ENDPOINT` to the approved HTTPS form endpoint before building to include and enable the tour-request form. If it is unset, the Contact page intentionally renders a call-for-assistance fallback instead. Never use a test endpoint in a production build.
+8. Save and deploy. Cloudflare will build the static export and provide a `pages.dev` URL. Check the deployed pages, images, navigation and contact links.
 
 The build script runs the image optimization step before Next.js generates the static export. The repository’s GitHub Actions workflow separately runs lint, typecheck, build, accessibility, end-to-end and Lighthouse checks on pull requests and pushes to `main`. Protect `main` so required checks pass before merging; Cloudflare’s build/deploy is a separate integration.
 

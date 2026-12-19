@@ -1,6 +1,6 @@
 # 06 — Memory: Project State and Handoff Tracking
 
-> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-12-12
+> **Project:** Good Hope Manor website · **Spec set:** v2.1 · **Last updated:** 2026-12-13
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -27,14 +27,14 @@
 | Spec version | v2.1 (six files) |
 | Demo window | **October 9–10, 2026** |
 | Phase 1 budget | 15–20 hours (set at kickoff, Sept 26) |
-| Code status | **10 static public routes implemented** with client-supplied care/referral/review copy, contact details, footer disclosures, privacy/accessibility routes, and client-content tests; Documents/login/admin remains deferred. Home uses six supplied interior photos plus two owner-approved garden concepts; their accessible text identifies them as illustrative, not actual residents, staff, or services. Next.js 16.4.6. On 2026-12-10 at commit `6dff69d` and Node 22.19.0, lint, typecheck, static build, 35 Playwright tests (11 axe + 18 E2E/navigation + 6 client requirements), and content check passed. Lighthouse failed its performance threshold: Home 91 and Life 94; the other five tested routes scored 95+. Accessibility/SEO scored 100 on all seven configured Lighthouse routes; three public routes are not covered. Build warns when `NEXT_PUBLIC_SITE_URL` is unset. Earlier full dependency audit reported 9 development/transitive findings (8 moderate, 1 high); not rerun in this pass. |
+| Code status | **10 static public routes implemented** with client-supplied care/referral/review copy, contact details, footer disclosures, privacy/accessibility routes, and client-content tests; Documents/login/admin remains deferred. Home uses six supplied interior photos plus two owner-approved garden concepts; their accessible text identifies them as illustrative, not actual residents, staff, or services. Next.js 16.4.6. On 2026-12-13 and Node 22.19.0, lint, typecheck, static build, content check, 44 axe checks, and 146 of 148 cross-browser Playwright runs passed (2 Windows Firefox mobile checks skipped due to a browser-resize hang). Full and production npm audits now report 0 vulnerabilities. Lighthouse still fails performance: Home 90 (LCP 3.6 s), Life 94 (LCP 3.0–3.1 s); other five tested routes are 95+. Accessibility/SEO scored 100 on all seven Lighthouse routes; three routes remain uncovered. `NEXT_PUBLIC_SITE_URL` and approved form endpoint remain unset. |
 | Repo | `yantralabs101-arch/Good-Hope-Manor` |
 | Active branch | `feature/alpha-build-website-r-01`, based on `develop`; includes the staging QA/presentation handoff and Cloudflare Pages deployment guidance |
 | Hosting | **Cloudflare Pages selected for Phase 1 static hosting**; project/deployment setup pending |
 | Domain | *(unknown — OQ-01)* |
 | Form endpoint | *(not created — P0-05)* |
 | Pinned versions | Node 22.19.0 (`.nvmrc`); Next.js 16.4.6; React 19.3.0; Tailwind CSS 4.3.3; TypeScript 5.9.3 |
-| Last updated | 2026-12-12 |
+| Last updated | 2026-12-13 |
 
 ---
 
@@ -77,16 +77,16 @@
 
 ### 3.2 In progress
 
-- [ ] Investigate Lighthouse performance below 95 on Home (91; LCP 3.4 s) and Life (94; LCP 3.1 s); expand Lighthouse route coverage from seven to all ten public routes
-- [ ] Manual keyboard, screen-reader and cross-browser review
+- [ ] Investigate Lighthouse performance below 95 on Home (90; LCP 3.6 s) and Life (94; LCP 3.0–3.1 s); expand Lighthouse route coverage from seven to all ten public routes
+- [ ] Manual keyboard, screen-reader, real Safari/macOS and device review
 - [ ] Client/regulatory review of care/admission wording; reconfirm address, contact details and hours; confirm photo authenticity/rights and review authorization; configure production domain and approved form endpoint
 - [ ] Manually verify all lazy-loaded gallery images on the staging deployment; assess the Replit-injected `i.replit.com` script blocked by CSP and confirm whether it is needed
 
 ### 3.3 Immediate next action (Aditya)
 
 1. Complete client/regulatory approval of published copy and image/review permissions; reconfirm contact details and hours.
-2. Investigate Home/Life Lighthouse performance; set `NEXT_PUBLIC_SITE_URL`, configure an approved HTTPS form endpoint and hosting, and rerun the Lighthouse gate across all 10 routes.
-3. Use Node 22.19.0 from `.nvmrc`, review the outstanding dependency-audit findings, and complete keyboard/screen-reader/cross-browser checks.
+2. Obtain the approved canonical URL and HTTPS form endpoint; set them before the static build, investigate Home/Life Lighthouse performance, and extend Lighthouse coverage to all 10 routes.
+3. Complete keyboard/screen-reader/real Safari and device checks; the automated Chrome, Firefox, WebKit and Edge suites pass except two Windows Firefox mobile checks skipped because Playwright viewport resizing hangs.
 
 ---
 
@@ -193,6 +193,8 @@ What was changed when the earlier consolidated draft was split, and why. Each it
 
 | Date | Who | What happened | Files touched | Next step |
 | --- | --- | --- | --- | --- |
+| 2026-12-13 | Copilot | Created a standalone teleprompter HTML from the nine-slide deck and client demo script. The page separates PPT cues, live-website cues, presenter handoffs, pauses, fallback wording, and short answer prompts. It includes accessible jump navigation, text-size controls, auto-scroll controls, keyboard navigation, and print styling. | `docs/GOOD-HOPE-MANOR-TELEPROMPTER.html`, `docs/MEMORY.md` | Open the HTML in a browser, rehearse the slide-to-live-demo-to-slide sequence, and update stale deck hosting wording before presentation |
+| 2026-12-13 | Copilot | Reviewed the independent verification findings against Next.js 16.4.6 docs and the current export. Confirmed Client Components are prerendered; Contact omits its form only when the build-time endpoint is unset, and a test-endpoint export contains the expected form/input markup. Homepage gallery controls are present in exported HTML; `/life/` is a static photo grid with no controls by design. Added Chrome, Firefox, WebKit (Safari engine) and Edge Playwright projects/CI installs; stabilized duplicate-submit test; fixed stale gallery keyboard state and end-of-track control state; made the above-fold About bedroom image eager (Home hero was already eager/high-priority). Updated deploy instructions for approved site/form build variables. Applied compatible npm audit remediations: full and production audits now report zero findings; `zod` remains development-only. Node 22.19.0 checks: lint, typecheck, static build (10 routes), content check, `npm run test:a11y` (44 passed), and full Playwright (146 passed, 2 Windows Firefox mobile checks skipped) passed. Lighthouse remains below threshold: Home 90 / LCP 3.6 s; Life 94 / LCP 3.0–3.1 s; all seven measured routes have accessibility/SEO 100. Build warns that `NEXT_PUBLIC_SITE_URL` is unset. | `.github/workflows/ci.yml`, `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/DEPLOYMENT.md`, `docs/MEMORY.md`, `package-lock.json`, `playwright.config.ts`, `src/app/about/page.tsx`, `src/components/sections/CommunityPhotoGallery.tsx`, `tests/a11y.spec.ts`, `tests/contact-form.spec.ts`, `tests/navigation.spec.ts`, `tests/viewport.ts` | Get approved domain and form endpoint; continue the Home/Life performance investigation and Lighthouse coverage for the remaining three routes; complete manual keyboard, screen-reader, real Safari/iOS and device checks |
 | 2026-12-12 | Copilot | Rewrote the client demo script to match the current nine-slide deck and agreed speaker assignments: Nintu opens/closes, Aditya and Reshma share the site walkthrough (35%/65%), Aditya covers acceptance/timeline/testing, and Akhil covers hosting. The script inserts the live demo after slide 3, distinguishes local automated results from the November 26 preview smoke check and pending manual/client approvals, and flags stale hosting/cutover wording. Documentation only; the already-modified PowerPoint was left untouched. | `docs/CLIENT-DEMO-SCRIPT.md`, `docs/MEMORY.md` | Rehearse the nine-slide flow, update the stale hosting text in the deck, and confirm the client review actions and owners |
 | 2026-12-10 | Copilot | Ran the CI quality checks on Node 22.19.0 at commit `6dff69db2dea926970c862ded84064e6ef4bec4e`. Lint, typecheck, static export (10 routes), Playwright (35: 11 axe, 18 E2E/navigation, 6 client-requirements), and content-placeholder check passed. Lighthouse checked seven routes: Accessibility and SEO were 100 throughout; Performance was Home 91 and Life 94 (LCP 3.4 s and 3.1 s respectively), with the other five at 95 or above, so the performance gate failed. Saved command output and exit codes to `GHM-CI-baseline-2026-12-10-6dff69d-results.txt` in the user's Downloads folder; sanitized the local browser-cache path. No application code was changed. | `docs/CLIENT-REQUIREMENTS-READINESS.md`, `docs/MEMORY.md`, local Downloads test log | Investigate Home/Life mobile LCP, extend Lighthouse to all 10 routes, set `NEXT_PUBLIC_SITE_URL`, then rerun the affected performance gate |
 | 2026-12-06 | Copilot | Created a detailed, presenter-ready client demo script from the six-slide deck, PRD, design/architecture/phase specs, readiness report, deployment guide, test names and project state. The script distinguishes local automation from staging smoke checks and pending manual/client approvals, explains that Cloudflare Pages is selected while deployment/domain setup remain pending, flags the stale hosting bullet on slide 5, and proposes a client-approved follow-up cadence. Documentation only; no application tests were rerun. | `docs/CLIENT-DEMO-SCRIPT.md`, `docs/MEMORY.md` | Review the script and correct slide 5 before presenting; use the meeting action register to confirm client approvals, owners and follow-up cadence |

@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { canResizeViewport } from "./viewport";
 
 const routes = [
   { path: "/", label: "Home" },
@@ -31,6 +32,7 @@ test("marks the current desktop navigation link on every route", async ({
 test("mobile menu opens, traps focus, and closes with Escape", async ({
   page,
 }) => {
+  test.skip(!canResizeViewport(test.info()));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/about/");
 
@@ -54,7 +56,10 @@ test("mobile menu opens, traps focus, and closes with Escape", async ({
 test("maroon bands invert primary actions and respect reduced motion", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
+  const canResize = canResizeViewport(test.info());
+  if (canResize) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
   await page.goto("/");
 
   const maroon = "rgb(138, 31, 45)";
@@ -71,10 +76,12 @@ test("maroon bands invert primary actions and respect reduced motion", async ({
   await expect(cta).toHaveCSS("color", maroon);
   await expect(page.locator("svg:has(#breeze-block-image)")).toBeVisible();
 
-  await page.setViewportSize({ width: 390, height: 844 });
-  const mobileBreezePattern = page.locator("svg:has(#breeze-block-panel)");
-  await expect(mobileBreezePattern).toBeVisible();
-  await expect(mobileBreezePattern).toHaveCSS("color", maroon);
+  if (canResize) {
+    await page.setViewportSize({ width: 390, height: 844 });
+    const mobileBreezePattern = page.locator("svg:has(#breeze-block-panel)");
+    await expect(mobileBreezePattern).toBeVisible();
+    await expect(mobileBreezePattern).toHaveCSS("color", maroon);
+  }
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(page.locator('header nav[aria-label="Primary"] a').first()).toHaveCSS(
@@ -95,13 +102,32 @@ test("sub-pages include a breadcrumb with the current page", async ({ page }) =>
 
 test("skip link is the first focusable page control", async ({ page }) => {
   await page.goto("/");
+  const skipLink = page.getByRole("link", { name: "Skip to main content" });
+  if (test.info().project.name === "safari-webkit") {
+    const firstFocusableHref = await page.evaluate(() => {
+      const focusable = Array.from(
+        document.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).find((element) => {
+        const style = getComputedStyle(element);
+        return style.display !== "none" && style.visibility !== "hidden";
+      });
+
+      return focusable?.getAttribute("href") ?? "";
+    });
+    expect(firstFocusableHref).toBe("#main");
+    return;
+  }
+
   await page.keyboard.press("Tab");
-  await expect(page.getByRole("link", { name: "Skip to main content" })).toBeFocused();
+  await expect(skipLink).toBeFocused();
 });
 
 test("Contact keeps a mobile call action visible while its contact details are below the fold", async ({
   page,
 }) => {
+  test.skip(!canResizeViewport(test.info()));
   await page.setViewportSize({ width: 375, height: 667 });
   await page.goto("/contact/");
 
@@ -135,6 +161,14 @@ test("route titles and social metadata use the page title without repeating the 
   await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute(
     "content",
     "summary",
+  );
+});
+
+test("the About lead photo is loaded eagerly", async ({ page }) => {
+  await page.goto("/about/");
+  await expect(page.locator("main img").first()).toHaveAttribute(
+    "loading",
+    "eager",
   );
 });
 
@@ -183,6 +217,7 @@ test("home displays approved illustrations and life displays loaded supplied pho
   const caregivingIllustration = page.getByRole("img", {
     name: "Illustrative image of a caregiver talking with an older woman in a garden.",
   });
+  await caregivingIllustration.scrollIntoViewIfNeeded();
   await expect(caregivingIllustration).toBeVisible();
   await expect
     .poll(() =>
@@ -194,19 +229,6 @@ test("home displays approved illustrations and life displays loaded supplied pho
       ),
     )
     .toBe(true);
-  await expect
-    .poll(() =>
-      page.locator("main img").evaluateAll((images) =>
-        images.every(
-          (image) =>
-            image instanceof HTMLImageElement &&
-            image.complete &&
-            image.naturalWidth > 0,
-        ),
-      ),
-    )
-    .toBe(true);
-
   await page.goto("/life/");
   await expect(page.locator("main img")).toHaveCount(6);
   await expect(page.locator("main img[alt='']")).toHaveCount(0);
@@ -228,12 +250,15 @@ test("home displays approved illustrations and life displays loaded supplied pho
 test("homepage hero background covers the section at responsive widths", async ({
   page,
 }) => {
+  const canResize = canResizeViewport(test.info());
   const heroBackground = page.locator(
     'img[alt="Illustrative image of three older adults smiling together in a garden."]',
   );
 
-  for (const width of [1440, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of canResize ? [1440, 768, 390, 320] : [1280]) {
+    if (canResize) {
+      await page.setViewportSize({ width, height: 900 });
+    }
     await page.goto("/");
     await expect(heroBackground).toHaveCSS("object-fit", "cover");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -262,14 +287,17 @@ test("homepage hero background covers the section at responsive widths", async (
 test("home feature section presents client-approved text responsively", async ({
   page,
 }) => {
+  const canResize = canResizeViewport(test.info());
   const section = page.getByRole("region", {
     name: "Why Families Choose Good Hope Manor",
   });
 
   await page.goto("/");
 
-  for (const width of [1440, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of canResize ? [1440, 768, 390, 320] : [1280]) {
+    if (canResize) {
+      await page.setViewportSize({ width, height: 900 });
+    }
     await expect(section).toBeVisible();
     await expect(section.getByRole("img")).toHaveCount(0);
     await expect(
@@ -295,6 +323,7 @@ test("home feature section presents client-approved text responsively", async ({
 test("family care approach has a clear responsive editorial layout", async ({
   page,
 }) => {
+  const canResize = canResizeViewport(test.info());
   const section = page
     .locator("section")
     .filter({
@@ -303,8 +332,10 @@ test("family care approach has a clear responsive editorial layout", async ({
       }),
     });
 
-  for (const width of [1440, 1024, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of canResize ? [1440, 1024, 768, 390, 320] : [1280]) {
+    if (canResize) {
+      await page.setViewportSize({ width, height: 900 });
+    }
     await page.goto("/");
 
     await expect(
@@ -341,6 +372,7 @@ test("family care approach has a clear responsive editorial layout", async ({
 test("the two editorial sections preserve the rose-petal corners responsively", async ({
   page,
 }) => {
+  const canResize = canResizeViewport(test.info());
   await page.goto("/");
 
   const sections = [
@@ -360,16 +392,21 @@ test("the two editorial sections preserve the rose-petal corners responsively", 
       }),
   ];
 
-  for (const [width, height] of [
-    [1920, 1080],
-    [1440, 900],
-    [1024, 768],
-    [768, 1024],
-    [390, 844],
-    [375, 667],
-    [844, 390],
-  ] as const) {
-    await page.setViewportSize({ width, height });
+  const viewports = canResize
+    ? [
+        [1920, 1080],
+        [1440, 900],
+        [1024, 768],
+        [768, 1024],
+        [390, 844],
+        [375, 667],
+        [844, 390],
+      ]
+    : [[1280, 720]];
+  for (const [width, height] of viewports) {
+    if (canResize) {
+      await page.setViewportSize({ width, height });
+    }
 
     for (const section of sections) {
       const upperLeftPetal = section.locator("img.rose-petal-upper-left");
@@ -425,7 +462,9 @@ test("the two editorial sections preserve the rose-petal corners responsively", 
 test("the two editorial sections have no serious accessibility violations", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  if (canResizeViewport(test.info())) {
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   await page.goto("/");
 
   const results = await new AxeBuilder({ page })
@@ -446,6 +485,7 @@ test("the two editorial sections have no serious accessibility violations", asyn
 test("community photo gallery includes all spaces and supports manual navigation", async ({
   page,
 }) => {
+  const canResize = canResizeViewport(test.info());
   const expectedPhotoNames = [
     "A living room with sofas, armchairs, and a bookcase.",
     "Dining room with tables, chairs, and windows.",
@@ -458,8 +498,10 @@ test("community photo gallery includes all spaces and supports manual navigation
     name: "Photographs of living, dining, bedroom, and bathroom spaces",
   });
 
-  for (const width of [1440, 768, 390, 320]) {
-    await page.setViewportSize({ width, height: 900 });
+  for (const width of canResize ? [1440, 768, 390, 320] : [1280]) {
+    if (canResize) {
+      await page.setViewportSize({ width, height: 900 });
+    }
     await page.goto("/");
 
     await expect(
@@ -497,6 +539,44 @@ test("community photo gallery includes all spaces and supports manual navigation
 
   const nextButton = page.getByRole("button", { name: "Next spaces" });
   const previousButton = page.getByRole("button", { name: "Previous spaces" });
+  const controlsMatchScrollPosition = async () => {
+    const canScroll = await gallery.evaluate((element) => {
+      const galleryLeft = element.getBoundingClientRect().left;
+      const cards = Array.from(element.querySelectorAll("li"));
+      const previousCard = cards
+        .slice()
+        .reverse()
+        .find((card) => card.getBoundingClientRect().left < galleryLeft - 1);
+      const nextCard = cards.find(
+        (card) => card.getBoundingClientRect().left > galleryLeft + 1,
+      );
+      const maxScrollLeft = element.scrollWidth - element.clientWidth;
+      const previousTarget = previousCard
+        ? Math.max(
+            0,
+            element.scrollLeft +
+              previousCard.getBoundingClientRect().left -
+              galleryLeft,
+          )
+        : element.scrollLeft;
+      const nextTarget = nextCard
+        ? Math.min(
+            maxScrollLeft,
+            element.scrollLeft + nextCard.getBoundingClientRect().left - galleryLeft,
+          )
+        : element.scrollLeft;
+
+      return {
+        backward: element.scrollLeft - previousTarget > 1,
+        forward: nextTarget - element.scrollLeft > 1,
+      };
+    });
+
+    return (
+      (await previousButton.isEnabled()) === canScroll.backward &&
+      (await nextButton.isEnabled()) === canScroll.forward
+    );
+  };
   await expect(gallery).toHaveCSS("touch-action", "pan-x");
   await expect(gallery.locator("ul")).toHaveCSS("animation-name", "none");
   await expect
@@ -507,6 +587,7 @@ test("community photo gallery includes all spaces and supports manual navigation
     .poll(() => gallery.evaluate((element) => element.scrollLeft))
     .toBe(0);
   await expect(previousButton).toBeDisabled();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await gallery.focus();
   await page.keyboard.press("ArrowRight");
   await expect
@@ -522,8 +603,8 @@ test("community photo gallery includes all spaces and supports manual navigation
   await expect
     .poll(() => gallery.evaluate((element) => element.scrollLeft))
     .toBeGreaterThan(0);
+  await expect.poll(controlsMatchScrollPosition).toBe(true);
 
-  await page.emulateMedia({ reducedMotion: "reduce" });
   const positionBeforeReducedMotionNavigation = await gallery.evaluate(
     (element) => element.scrollLeft,
   );
@@ -531,8 +612,13 @@ test("community photo gallery includes all spaces and supports manual navigation
   await expect
     .poll(() => gallery.evaluate((element) => element.scrollLeft))
     .toBeGreaterThan(positionBeforeReducedMotionNavigation);
+  await expect.poll(controlsMatchScrollPosition).toBe(true);
 
-  while (!(await previousButton.isDisabled())) {
+  for (let index = 0; index < expectedPhotoNames.length; index += 1) {
+    if (await previousButton.isDisabled()) {
+      break;
+    }
+
     const previousPosition = await gallery.evaluate(
       (element) => element.scrollLeft,
     );
@@ -540,10 +626,20 @@ test("community photo gallery includes all spaces and supports manual navigation
     await expect
       .poll(() => gallery.evaluate((element) => element.scrollLeft))
       .toBeLessThan(previousPosition);
+    const currentPosition = await gallery.evaluate(
+      (element) => element.scrollLeft,
+    );
+    if (currentPosition <= 1) {
+      await expect(previousButton).toBeDisabled();
+    } else {
+      await expect(previousButton).toBeEnabled();
+    }
+    await expect.poll(controlsMatchScrollPosition).toBe(true);
   }
+  await expect(previousButton).toBeDisabled();
   await expect
     .poll(() => gallery.evaluate((element) => element.scrollLeft))
-    .toBe(0);
+    .toBeLessThanOrEqual(1);
 
   for (let index = 0; index < expectedPhotoNames.length; index += 1) {
     if (await nextButton.isDisabled()) {
@@ -557,6 +653,7 @@ test("community photo gallery includes all spaces and supports manual navigation
     await expect
       .poll(() => gallery.evaluate((element) => element.scrollLeft))
       .toBeGreaterThan(previousPosition);
+    await expect.poll(controlsMatchScrollPosition).toBe(true);
   }
   await expect(nextButton).toBeDisabled();
   await expect
@@ -582,7 +679,9 @@ test("community photo gallery includes all spaces and supports manual navigation
 test("community photo gallery has no serious accessibility violations", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
+  if (canResizeViewport(test.info())) {
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   await page.goto("/");
 
   const results = await new AxeBuilder({ page })

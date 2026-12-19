@@ -50,12 +50,31 @@ export function CommunityPhotoGallery() {
     const updateScrollControls = () => {
       const galleryLeft = gallery.getBoundingClientRect().left;
       const cards = Array.from(gallery.querySelectorAll("li"));
-      setCanScrollBackward(
-        cards.some((card) => card.getBoundingClientRect().left < galleryLeft - 1),
+      const previousCard = cards
+        .slice()
+        .reverse()
+        .find((card) => card.getBoundingClientRect().left < galleryLeft - 1);
+      const nextCard = cards.find(
+        (card) => card.getBoundingClientRect().left > galleryLeft + 1,
       );
-      setCanScrollForward(
-        cards.some((card) => card.getBoundingClientRect().left > galleryLeft + 1),
-      );
+      const maxScrollLeft = gallery.scrollWidth - gallery.clientWidth;
+      const previousTarget = previousCard
+        ? Math.max(
+            0,
+            gallery.scrollLeft +
+              previousCard.getBoundingClientRect().left -
+              galleryLeft,
+          )
+        : gallery.scrollLeft;
+      const nextTarget = nextCard
+        ? Math.min(
+            maxScrollLeft,
+            gallery.scrollLeft + nextCard.getBoundingClientRect().left - galleryLeft,
+          )
+        : gallery.scrollLeft;
+
+      setCanScrollBackward(gallery.scrollLeft - previousTarget > 1);
+      setCanScrollForward(nextTarget - gallery.scrollLeft > 1);
     };
 
     gallery.addEventListener("scroll", updateScrollControls, { passive: true });
@@ -111,10 +130,10 @@ export function CommunityPhotoGallery() {
         className="overflow-x-auto overscroll-x-contain touch-pan-x"
         data-testid="community-photo-gallery-viewport"
         onKeyDown={(event) => {
-          if (event.key === "ArrowLeft" && canScrollBackward) {
+          if (event.key === "ArrowLeft") {
             event.preventDefault();
             scrollGallery("backward");
-          } else if (event.key === "ArrowRight" && canScrollForward) {
+          } else if (event.key === "ArrowRight") {
             event.preventDefault();
             scrollGallery("forward");
           }

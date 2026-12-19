@@ -38,6 +38,7 @@ export default function AboutPage() {
           <figure>
             <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
               <CommunityPhotoImage
+                eager
                 photo={bedroomPhoto}
                 sizes="(max-width: 1023px) 100vw, 50vw"
               />
