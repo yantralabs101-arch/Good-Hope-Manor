@@ -24,6 +24,14 @@ export default function ServicesPage() {
         title={pageCopy.services.title}
       />
       <Section>
+        <p className="mx-auto max-w-4xl text-lg">
+          At Good Hope Manor, assisted living support is designed around each
+          resident&apos;s individual needs, preferences, abilities, and care plan.
+          Our goal is to provide appropriate assistance while supporting
+          dignity, comfort, independence, and quality of life.
+        </p>
+      </Section>
+      <Section>
         <h2 className="mb-4 font-heading text-2xl text-typography-primary">
           {pageCopy.services.jumpHeading}
         </h2>
@@ -42,11 +50,27 @@ export default function ServicesPage() {
       </Section>
       <Section className="pt-0">
         <ServiceList />
-        <div className="mt-6 rounded-xl bg-brand-accent-tint p-6">
-          <h2 className="font-heading text-2xl text-typography-primary">
-            Memory support
+        <div className="mt-8">
+          <h2 className="font-heading text-3xl text-typography-primary">
+            {pageCopy.services.approachHeading}
           </h2>
-          <p className="mt-3">{pageCopy.services.memorySupport}</p>
+          <div className="mt-4 space-y-4">
+            {pageCopy.services.approach.map((paragraph) => (
+              <p className="max-w-prose" key={paragraph}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
+        </div>
+        <div className="mt-8 rounded-xl bg-brand-accent-tint p-6">
+          <h2 className="font-heading text-2xl text-typography-primary">
+            {pageCopy.services.qualificationsHeading}
+          </h2>
+          <ul className="mt-3 list-disc space-y-3 pl-6">
+            {pageCopy.services.qualifications.map((qualification) => (
+              <li key={qualification}>{qualification}</li>
+            ))}
+          </ul>
         </div>
         <TextLink
           className="mt-6 inline-flex min-h-11 items-center"

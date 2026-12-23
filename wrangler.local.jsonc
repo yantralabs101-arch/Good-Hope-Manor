@@ -1,0 +1,24 @@
+{
+  // Local D1 development only. Never use this file with --remote or deploy it.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "good-hope-manor-local",
+  "pages_build_output_dir": "./out",
+  "compatibility_date": "2026-12-22",
+  "vars": {
+    "CLERK_AUTHORIZED_PARTIES": "http://localhost:8788"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "good-hope-manor-local",
+      "database_id": "00000000-0000-0000-0000-000000000001",
+      "migrations_dir": "./migrations"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "good-hope-manor-local-media"
+    }
+  ]
+}

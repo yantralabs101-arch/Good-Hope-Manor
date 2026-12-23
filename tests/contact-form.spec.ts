@@ -15,7 +15,9 @@ test("validates required contact details and focuses the error summary", async (
   );
 });
 
-test("posts a valid request and shows the confirmation", async ({ page }) => {
+test("ignores duplicate submits while a valid request is pending", async ({
+  page,
+}) => {
   let requestCount = 0;
   await page.route("https://formspree.io/f/test-endpoint", async (route) => {
     requestCount += 1;
@@ -27,14 +29,17 @@ test("posts a valid request and shows the confirmation", async ({ page }) => {
     });
   });
   await page.goto("/contact/");
+  await expect(page.locator("form")).toHaveJSProperty("noValidate", true);
   await page.getByLabel("Your name").fill("Jamie Example");
   await page.getByLabel("Phone number").fill("(954) 555-0100");
   const submitButton = page.getByRole("button", { name: "Request a Tour" });
   await submitButton.click();
+  await expect(
+    page.getByRole("button", { name: "Sending request…" }),
+  ).toBeDisabled();
   await page.locator("form").evaluate((form) =>
     (form as HTMLFormElement).requestSubmit(),
   );
-  await expect(page.getByRole("button", { name: "Sending request…" })).toBeDisabled();
   await expect(
     page.getByRole("heading", {
       name: "Thank you — we've received your request",

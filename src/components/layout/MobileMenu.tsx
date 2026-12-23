@@ -58,7 +58,7 @@ export function MobileMenu() {
   }
 
   return (
-    <div className="lg:hidden">
+    <div className="xl:hidden">
       <button
         aria-controls="mobile-navigation"
         aria-expanded={isOpen}

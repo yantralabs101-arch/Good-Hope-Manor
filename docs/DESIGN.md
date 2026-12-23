@@ -1,6 +1,6 @@
 # 05 — Design: UI/UX Specification
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-10-04
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 >
@@ -94,7 +94,7 @@ Thresholds: **4.5:1** = AA text · **7:1** = AAA text · **3:1** = non-text UI (
 4. Primary CTA = `brand-primary` background with white bold text. Only **one** primary CTA is emphasised per viewport where possible.
 5. On the dark footer (`brand-secondary`), buttons use the **inverted** style (white background, `brand-secondary` text), not crimson (crimson on denim is muddy).
 6. Errors and success always include text and an icon.
-7. Alternate section backgrounds between `neutral-base` and `brand-secondary-tint` to chunk long pages. No gradients.
+7. Alternate section backgrounds between `neutral-base` and `brand-secondary-tint` to chunk long pages. Use a subtle, layered brand-colour gradient only as the homepage hero photograph overlay.
 
 ---
 
@@ -288,7 +288,7 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 ┌──────────────────────────────────────────────────────────────────────┐
 │ Oakland Park, FL              (954) 677-2900   [ Schedule a Tour ]│  ← dark utility strip
 ├──────────────────────────────────────────────────────────────────────┤
-│  GOOD HOPE MANOR  [ Home  About Us  Services  Life  For Families  Reviews  Contact ] │
+│  GOOD HOPE MANOR   Home  About Us  Care & Services  Life  Families  Reviews  Referrals  Contact │
 └──────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -308,12 +308,12 @@ Notes: `ButtonLink` renders `<a>` (navigation) and `Button` renders `<button>` (
 | Part | Spec |
 | --- | --- |
 | Top bar | Brand name left; **"Menu"** button right (text label + icon, min 44×44px) |
-| Menu panel | Right-side modal drawer, all 7 links stacked, each `min-h-12`, 8px gaps; close button labelled "Close"; `aria-expanded` and `aria-controls` on the toggle; Escape closes and returns focus to the toggle; focus is contained while open; navigation closes the drawer |
+| Menu panel | Full-width panel under the bar, all 8 primary links stacked, each `min-h-12`, 8px gaps; close button labelled "Close"; `aria-expanded` and `aria-controls` on the toggle; Esc closes and returns focus to the toggle; focus is contained while open |
 | Sticky bottom bar | See §6.9 |
 
 ### 6.3 Footer
 
-`bg-brand-primary text-neutral-surface on-dark`, `py-12`. Columns at `lg`: (1) brand name + tagline, (2) address + phone + hours (if provided), (3) nav links. Links are white, underlined, `min-h-11`. Inverted primary button "Schedule a Tour". Copyright line at 16px. Help line: "Need help using this site? Call (954) 677-2900."
+`bg-brand-secondary text-neutral-surface on-dark`, `py-12`. Columns at `lg`: (1) brand name, tagline and supplied highlights, (2) address, phone, email and fax, (3) navigation and tour action. Include the supplied license wording, common service qualification, AHCA consumer-information link, Privacy Policy and Accessibility links. Links are white, underlined, `min-h-11`. Copyright line at 16px. Help line: "Need help using this site? Call (954) 677-2900."
 
 ### 6.4 Breadcrumbs
 
@@ -355,7 +355,7 @@ Rules: static, no auto-advance; grid 1 / 2 columns; text 18px; stars are decorat
 | Mobile | H1 → lead paragraph → CTA stack (Primary large, then Secondary "Call …") → image (`aspect-[4/3] rounded-lg object-cover`) |
 | `lg` | Two columns: text 5/12, image 7/12; CTAs side by side |
 
-Home hero uses a supplied, unwatermarked community photo, loaded eagerly. The text sits in a solid `brand-primary` panel beside the image; its actions use the `.on-dark` theme. A subtle white breeze-block motif sits in the image area on wide screens and in the reserved lower corner of the mobile text panel, away from copy and controls. This keeps text contrast independent of the photo. Inner-page hero (`PageHero`) is text only on `brand-secondary-tint`: H1 + one-sentence intro + breadcrumbs above.
+Home hero uses the owner-approved garden illustration as a background; its accessible label identifies it as illustrative. Inner-page hero (`PageHero`) is text only on `brand-secondary-tint`: H1 + one-sentence intro + breadcrumbs above.
 
 ### 6.9 Sticky mobile bar (`< lg` only)
 
@@ -381,13 +381,16 @@ Section order for each route. Reshma's wireframes override layout details.
 
 | Route | Sections (top → bottom) |
 | --- | --- |
-| `/` | Hero → Brand promise → Why choose us (pillars) → Care approach → Community life teaser (3–4 photos) → Reviews (2 featured) → CTA band |
-| `/about/` | PageHero → "Our Commitment to Caring" narrative → Leadership and caregivers → CTA band |
-| `/services/` | PageHero → jump list → five service blocks (alternating `neutral-base` / `brand-secondary-tint`) → CTA band |
-| `/life/` | PageHero → Arts & Crafts → Dining → Library → Beauty Salon → Resident interactions (each: heading, caption, 2+ photos) → CTA band |
-| `/families/` | PageHero → Peace of mind → Communication → Family Partnership → FAQ (optional) → CTA band |
-| `/reviews/` | PageHero → `ReviewList` → "Read more reviews on Google" → CTA band |
-| `/contact/` | PageHero → two columns at `lg`: form (7/12) + `ContactDetails` card (5/12: address, phone, hours, directions link). On mobile: contact details first, then form |
+| `/` | Hero → Family-owned commitment → Long-tenured staff → Personalized assisted living → Table-service dining → Community life/photos → Why Families Choose (six pillars) → Family recommendations (2 supplied reviews) → Location → CTA |
+| `/about/` | PageHero → family-owned approach → long-tenured staff → resident-centered approach → community and commitment → CTA |
+| `/services/` | PageHero → service introduction and jump list → eight supplied service blocks → personalized approach and admission qualifications → photos → CTA |
+| `/life/` | PageHero → community activities → table-service dining → comfortable living → connection → supplied facility-room gallery → CTA |
+| `/families/` | PageHero → family questions → considering assisted living → tour questions → move preparation → care-setting distinctions → transition information → FAQ → CTA |
+| `/reviews/` | PageHero → supplied review excerpts → visit information → review note → CTA |
+| `/referrals/` | PageHero → referral relationships → care transitions/admission qualification → contact → CTA |
+| `/contact/` | PageHero → two columns at `lg`: form (7/12) + `ContactDetails` card (5/12); tour checklist and admission information follow. On mobile: contact details first, then form |
+| `/privacy/` | PageHero → supplied website privacy statements |
+| `/accessibility/` | PageHero → supplied accessibility statement and phone contact |
 
 **Home — mobile wireframe (low fidelity)**
 
@@ -395,15 +398,16 @@ Section order for each route. Reshma's wireframes override layout details.
 ┌───────────────────────┐
 │ GOOD HOPE MANOR  Menu │
 ├───────────────────────┤
-│ A Place to Call Home  │ H1
-│ Quality care without… │ lead
+│ Quality Care Without  │ H1
+│ Compromise             │
+│ Where Comfort Feels…   │ lead
 │ [ Schedule a Tour ]   │
 │ [ Call (954) 677-2900]│
 │ ┌───────────────────┐ │
 │ │   real photo      │ │
 │ └───────────────────┘ │
 ├───────────────────────┤
-│ Why families choose us│ H2 + 3–4 pillars
+│ Why Families Choose…  │ H2 + six supplied pillars
 │ …                     │
 ├───────────────────────┤
 │ Reviews (2 cards)     │
@@ -422,7 +426,7 @@ Section order for each route. Reshma's wireframes override layout details.
 
 | Rule | Detail |
 | --- | --- |
-| Authenticity | **Only** real photos of Good Hope Manor: exterior, lounge, dining areas, bedrooms, salon, library, courtyard, arts & crafts, staff, residents. No stock imagery |
+| Authenticity | Photos presented as Good Hope Manor spaces or people must be genuine, supplied photos. The two owner-approved garden concepts may be used only as illustrations, not as evidence of actual residents, staff, or services. No stock imagery |
 | Location | Use only existing image files in the repository's root `assets/` directory; do not look in other directories or remote sources |
 | Consent | Resident photos only with a signed release confirmed by the client (R-CONTENT-04) |
 | Shot list (request from client) | Exterior (front, entry), lounge, dining room (a meal in progress), a bedroom, beauty salon, library, courtyard, arts & crafts session, caregiver with resident, group activity |
@@ -430,8 +434,8 @@ Section order for each route. Reshma's wireframes override layout details.
 | Crop | Prefer 4:3 for grid, 16:9 or 3:2 for hero; keep faces and key subject clear of crops |
 | Alt text | Describe content and relevance. Good: "Residents and a caregiver painting at a table in the arts and crafts room." Bad: "image of people", "photo1.webp" |
 | Decorative | Backgrounds and ornamental shapes use `alt=""` |
-| Missing photo | Neutral block (`bg-brand-secondary-tint`) containing visible text `[PHOTO NEEDED: description]` |
-| Concept illustrations | Original illustrations may depict general activity ideas when approved; identify them as illustrations, not photographs or evidence of activities available at Good Hope Manor |
+| Missing photo | Omit the unsupported image or use another relevant supplied facility photo; never render a photo placeholder |
+| Concept illustrations | The owner-approved garden illustrations (`Joyful Laughter in the Garden (1).png` and `Warm Garden Caregiving Conversation.png`) may appear on Home with alt text identifying them as illustrative. Do not imply they depict actual Good Hope Manor residents, staff, or services; other generated imagery requires approval |
 
 ---
 
@@ -439,7 +443,7 @@ Section order for each route. Reshma's wireframes override layout details.
 
 **Icons:** inline SVG components, 24px, 2px stroke, `currentColor`. Set (≈ 14): phone, calendar, home, heart, shield, utensils (dining), book (library), scissors (salon), palette (arts), map-pin, menu, close, check, alert, star. Always paired with a visible text label (decorative `aria-hidden="true"`). No icon-only buttons.
 
-**Motion:** the only motion is the primary button lift and 150 ms colour/brightness transitions, both `motion-safe`. No parallax, auto-scroll, auto-play, carousels, or entrance animations. Menu open/close is instant.
+**Motion:** motion is limited to the primary button lift and 150 ms colour/brightness transitions, both `motion-safe`, plus a single 200 ms `motion-safe` entrance reveal on the homepage hero. No parallax, auto-scroll, auto-play, or carousels. Menu open/close is instant.
 
 ---
 

@@ -36,6 +36,29 @@ export default function ContactPage() {
           </div>
         </div>
       </Section>
+      <Section className="bg-brand-secondary-tint">
+        <div className="mx-auto max-w-4xl">
+          <h2 className="font-heading text-3xl text-typography-primary lg:text-4xl">
+            {pageCopy.contact.tourHeading}
+          </h2>
+          <p className="mt-4">{pageCopy.contact.tourIntroduction}</p>
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2">
+            {pageCopy.contact.tourChecklist.map((item) => (
+              <li className="rounded-lg bg-neutral-surface p-4" key={item}>
+                {item}
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-8 font-heading text-2xl text-brand-primary">
+            {pageCopy.contact.questionsHeading}
+          </h3>
+          <p className="mt-3">{pageCopy.contact.questions}</p>
+          <h3 className="mt-8 font-heading text-2xl text-brand-primary">
+            {pageCopy.contact.admissionHeading}
+          </h3>
+          <p className="mt-3">{pageCopy.contact.admission}</p>
+        </div>
+      </Section>
     </>
   );
 }

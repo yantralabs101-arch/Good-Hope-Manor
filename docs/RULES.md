@@ -89,6 +89,12 @@ The audience includes seniors with vision, motor and cognitive changes. Ordinary
 | R-CODE-12 | Prefer native HTML and ES6+ APIs over libraries. | Dependency restraint |
 | R-CODE-13 | A component file **SHOULD** stay under ~150 lines; split when it grows. | Readability |
 
+### Phase 2 scope note
+
+R-CODE-09's no-runtime-fetch rule applies to the Phase 1 public-site release. Phase 2 runtime access is allowed only for staff workflows and public-content refreshes described in [`PHASE2-ARCHITECTURE.md`](./PHASE2-ARCHITECTURE.md). R-CODE-10 remains in force: with `output: 'export'`, dynamic APIs belong in Cloudflare Pages Functions, not in `src/app`.
+
+R-PRIV-02 still prohibits committing secrets. Phase 2 server secrets must be configured in the hosting provider's server-side secret store; only a Clerk publishable key may be exposed in the browser build. Staff identity, D1 role assignment, and permissions are separate trust layers.
+
 ---
 
 ## 4. Dependencies

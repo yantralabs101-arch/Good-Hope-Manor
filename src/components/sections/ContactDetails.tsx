@@ -6,11 +6,8 @@ export function ContactDetails() {
   return (
     <Card>
       <h2 className="font-heading text-2xl text-brand-primary">
-        Contact {site.name}
+        {pageCopy.contact.visitHeading}
       </h2>
-      <p className="mt-4">
-        {pageCopy.contactDetails.confirmation}
-      </p>
       <address className="mt-4 not-italic">
         <p>
           {site.address.street}
@@ -23,7 +20,28 @@ export function ContactDetails() {
         >
           {site.phone.display}
         </a>
+        <p>
+          <a
+            className="inline-flex min-h-11 items-center text-brand-secondary underline underline-offset-4"
+            href={site.email.href}
+          >
+            {site.email.display}
+          </a>
+        </p>
+        <p className="mt-2">
+          {pageCopy.contactDetails.fax}: {site.fax}
+        </p>
       </address>
+      <dl className="mt-5 space-y-3">
+        <div>
+          <dt className="font-semibold">{pageCopy.contactDetails.officeHours}</dt>
+          <dd>{site.officeHours}</dd>
+        </div>
+        <div>
+          <dt className="font-semibold">{pageCopy.contactDetails.visitingHours}</dt>
+          <dd>{site.visitingHours}</dd>
+        </div>
+      </dl>
       <p className="mt-5">
         <a
           className="text-lg text-brand-secondary underline underline-offset-4"

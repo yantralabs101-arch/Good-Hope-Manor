@@ -26,10 +26,10 @@ export function NavLinkList({
           <li key={item.href}>
             <Link
               aria-current={isCurrent ? "page" : undefined}
-              className={`nav-pill inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-base font-semibold text-typography-primary hover:bg-neutral-surface hover:text-brand-primary xl:px-3 ${
+              className={`inline-flex min-h-11 items-center justify-center rounded-full border-2 px-4 py-2 text-center text-lg no-underline motion-safe:transition-colors motion-safe:duration-150 ${
                 isCurrent
-                  ? "bg-brand-primary font-bold text-neutral-surface underline decoration-2 underline-offset-4 hover:bg-brand-primary hover:text-neutral-surface"
-                  : ""
+                  ? "border-brand-secondary/65 bg-neutral-base font-bold text-typography-primary hover:border-brand-secondary hover:bg-brand-secondary-tint hover:text-brand-secondary"
+                  : "border-brand-primary bg-brand-primary font-medium text-neutral-surface hover:bg-brand-primary"
               } ${linkClassName}`}
               href={item.href}
               onClick={onNavigate}

@@ -13,6 +13,11 @@ export function SiteFooter() {
           <div>
             <p className="font-heading text-2xl font-bold">{site.name}</p>
             <p className="mt-4 max-w-prose text-lg">{site.tagline}</p>
+            <ul className="mt-4 space-y-1 text-base">
+              {pageCopy.footer.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
           </div>
           <div>
             <h2 className="font-heading text-xl font-bold">Contact</h2>
@@ -28,6 +33,17 @@ export function SiteFooter() {
               >
                 {site.phone.display}
               </a>
+              <p>
+                <a
+                  className="inline-flex min-h-11 items-center text-lg underline underline-offset-4"
+                  href={site.email.href}
+                >
+                  {site.email.display}
+                </a>
+              </p>
+              <p className="text-base">
+                {pageCopy.contactDetails.fax}: {site.fax}
+              </p>
               <p className="mt-4 text-base">
                 Need help using this site? Call{" "}
                 <a
@@ -54,6 +70,22 @@ export function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    className="inline-flex min-h-11 items-center text-lg underline underline-offset-4"
+                    href="/privacy/"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    className="inline-flex min-h-11 items-center text-lg underline underline-offset-4"
+                    href="/accessibility/"
+                  >
+                    Accessibility
+                  </Link>
+                </li>
               </ul>
             </nav>
             <ButtonLink
@@ -64,6 +96,22 @@ export function SiteFooter() {
               {pageCopy.common.scheduleTour}
             </ButtonLink>
           </div>
+        </div>
+        <div className="mt-10 border-t border-neutral-surface/50 pt-6">
+          <p className="font-semibold">{pageCopy.footer.license}</p>
+          <p className="mt-3">
+            <strong>Important Information:</strong>{" "}
+            {pageCopy.footer.importantInformation}
+          </p>
+          <a
+            className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4"
+            href={site.ahcaConsumerInformationUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            AHCA consumer information for licensed facilities (opens in a new
+            tab)
+          </a>
         </div>
         <p className="mt-10 border-t border-neutral-surface/50 pt-6 text-base">
           Copyright © {new Date().getFullYear()} {site.name}.
