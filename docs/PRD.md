@@ -21,10 +21,10 @@ The digital work is split into two phases:
 
 | Phase | What it is | Primary outcome |
 | --- | --- | --- |
-| **Phase 1** (current) | 10-route, fast, accessible, informational static website | Build trust, answer families' immediate questions, drive **tour requests** |
-| **Phase 2** (future) | Interactive web app with backend, CRM integration, staff dashboard, real scheduling | Capture, track and follow up on leads; let staff manage content and tours |
+| **Phase 1** (public-site release pending) | 10-route, fast, accessible, informational static website | Build trust, answer families' immediate questions, drive **tour requests** |
+| **Phase 2** (active) | Interactive web app with backend, CRM integration, staff dashboard, real scheduling | Capture, track and follow up on leads; let staff manage approved content and tours |
 
-This PRD covers **Phase 1 in full detail**. Phase 2 is described only at the level needed to avoid painting Phase 1 into a corner (see 02-ARCHITECTURE §9 and 04-PHASES §6).
+This PRD covers **Phase 1 in full detail**. Phase 2 implementation has started; its approved scope and architecture are tracked separately in [`PHASE2-ARCHITECTURE.md`](./PHASE2-ARCHITECTURE.md) and [`PHASE2-IMPLEMENTATION-PLAN.md`](./PHASE2-IMPLEMENTATION-PLAN.md). Phase 1 non-goals below remain true for the public static-site release.
 
 ---
 

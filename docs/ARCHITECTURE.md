@@ -1,6 +1,6 @@
 # 02 — Architecture and Technical Strategy
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-12-23
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -13,7 +13,7 @@
 | ADR-003 | **Formspree** (or equivalent) for the contact form in Phase 1 | Accepted | No backend yet; keep PII handling out of our infrastructure |
 | ADR-004 | **Typed content modules** in `src/content/` instead of copy hard-coded in JSX | Accepted | Shared source for verified contact facts and client-approved copy; omit unsupported details until sourced |
 | ADR-005 | **Self-hosted fonts** via `next/font` | Accepted | No third-party requests; no layout shift |
-| ADR-006 | **Hosting:** Vercel or Cloudflare Pages | **Open** (OQ-09) | See §6 |
+| ADR-006 | **Hosting:** Cloudflare Pages | Accepted for Phase 1; Phase 2 bindings pending | Phase 1 deploy is selected; see §6 and the active Phase 2 plan |
 | ADR-007 | Phase 2 built as a **modular monolith first**, services split only if needed | Proposed | See §9 |
 
 ---
@@ -61,7 +61,7 @@ export default nextConfig;
 | Rewrites, redirects and custom headers in `next.config` | Not applied | Put redirects/headers in host config (§8) |
 | ISR / on-demand revalidation | Not available | Not needed |
 
-**Phase 2 note:** Next.js can gain API routes and Server Actions, but only by **removing `output: 'export'`** and deploying to a host with a Node/edge runtime. The frontend components do not change; the deploy target and config do. Plan for that rather than assuming "no rewrite" means "no change".
+**Phase 2 note:** The current direction keeps `output: 'export'` for the public site and puts dynamic staff APIs in Cloudflare Pages Functions. Next.js Route Handlers, Server Actions, and middleware remain unsupported in the static export and must not be added under `src/app`. Reconsider a Next.js server deployment only if later requirements cannot be met safely with Pages Functions.
 
 ### 3.3 Rendering rules
 
@@ -103,7 +103,7 @@ good-hope-manor/
 │   ├── check-placeholders.mjs     # finds "[CONTENT NEEDED" strings
 │   └── check-bundle-size.mjs      # enforces NFR-PERF-04
 ├── tests/
-│   ├── a11y.spec.ts               # axe on all 10 routes + 404
+│   ├── a11y.spec.ts               # axe on all 11 public routes + 404
 │   ├── navigation.spec.ts         # keyboard, skip link, aria-current, breadcrumbs
 │   ├── client-requirements.spec.ts # supplied copy, contact, footer, legal and referral routes
 │   └── contact-form.spec.ts       # validation, success, failure
@@ -229,12 +229,12 @@ feature branch ──PR──► CI (lint, typecheck, build, a11y, Lighthouse) �
 | Criterion | Vercel | Cloudflare Pages |
 | --- | --- | --- |
 | Fit for Phase 1 static export | Excellent | Excellent |
-| Fit for Phase 2 (server features) | Native Next.js support | Needs an adapter layer for non-static Next.js |
+| Fit for current Phase 2 direction | Native Next.js support | Pages Functions can host APIs alongside the static export |
 | Preview deployments per PR | Yes | Yes |
 | Commercial use on the free tier | **Check current terms** — the free/hobby tier has historically been limited to non-commercial use, which a business site is not | Check current terms (historically permissive for static sites) |
 | Config files for headers/redirects | `vercel.json` | `public/_headers`, `public/_redirects` |
 
-**Recommendation:** pick the host that is *legally correct for a commercial site on the plan the client will actually pay for*, then record it in 06-MEMORY. If Phase 2 server features are likely within a year, Vercel is the lower-friction path; if cost and static-only hosting dominate, Cloudflare Pages is the lower-cost path. Verify pricing and terms on the host's current pages before deciding — they change.
+**Status:** Cloudflare Pages was selected for Phase 1 (D-014 in 06-MEMORY). The active Phase 2 direction uses Pages Functions and still needs the hosting owner to validate bindings, preview isolation, and the production plan before deployment. Do not alter DNS as part of this work. Verify current commercial terms and pricing with the account owner.
 
 ### 6.3 DNS handoff checklist (for the hosting/DNS company)
 
@@ -321,24 +321,22 @@ These are proposed engineering budgets; tighten them once the first build exists
 
 ### 9.2 Pragmatic path (recommendation)
 
-The reference model is enterprise-scale. For **one** community's website, running five separate services plus a global load balancer adds operations work that the traffic and team size do not justify. Recommended sequence:
+The reference model is enterprise-scale. For **one** community's website, running five separate services plus a global load balancer adds operations work the traffic and team size do not justify. The active Phase 2 direction is one static Next.js export, Cloudflare Pages Functions for APIs, Clerk for staff identity, D1 for structured records and RBAC, and private R2 for uploaded file bytes. Calendar, file, and initial social-style post workflows are implemented locally; hosted bindings, email/notifications, and CRM remain unconfigured or unselected. The public `/updates/` page displays only posts approved for public sharing. Keep these boundaries explicit; split a module into a separate service only when a concrete need appears. Current details and open approvals are tracked in [`PHASE2-ARCHITECTURE.md`](./PHASE2-ARCHITECTURE.md).
 
-1. **Modular monolith:** one Next.js deployment with server routes organised as internal modules (`auth`, `inquiries`, `schedule`, `notifications`). Same boundaries as the diagram, one deployable.
-2. **Managed services over self-run:** managed Postgres, a transactional-email provider, managed object storage, managed auth where compliance allows.
-3. **CDN + WAF** come with the host; add dedicated GSLB/DR only when an availability requirement says so.
-4. **Split a module into its own service** only when a concrete need appears (separate scaling, separate team, vendor isolation).
-
-This keeps every boundary in the diagram but defers the cost. Decision to be confirmed in Milestone 2.0 (04-PHASES §6).
-
-### 9.3 Draft data model (Phase 2, not for Phase 1 build)
+### 9.3 Phase 2 data model
 
 | Entity | Key fields |
 | --- | --- |
-| `AdminUser` | id, email, role, mfaEnabled, lastLoginAt |
+| `StaffMember` | Clerk user ID, role, department, active/disabled status |
+| `CalendarEvent` | title, description, start/end, department, staff/public visibility, draft/published/archived status |
+| `StaffFile` | title, department, private R2 object key, file type/size, visibility/status, content/photo attestations |
+| `SocialPost` | department, author, text, optional private R2 image key/alt text, audience/status, review and safety attestations |
+| `AuditLog` | actor, action, entity type/ID, timestamp |
 | `Inquiry` | id, createdAt, name, phone, email?, relationship?, contactMethod?, visitTimeframe?, message?, status, assignedTo? |
 | `TourSlot` | id, startsAt, endsAt, capacity, status |
 | `TourBooking` | id, inquiryId, slotId, status, notes? |
-| `AuditLog` | id, actorId, action, entity, entityId, at |
+
+Staff, calendar, file, social post, and audit records are represented in the local D1 migrations. Public posts are returned only when both published and public; staff-only posts remain limited to the assigned department. Comments, reactions, messaging, inquiry intake, tour slots, and bookings are not part of this slice and require separate workflow, privacy, and retention decisions.
 
 ### 9.4 Compliance gate
 
@@ -348,9 +346,10 @@ Before Phase 2 stores anything about a prospective resident's **health or care n
 
 ## 10. Phase 1 → Phase 2 migration checklist
 
-- [ ] Remove `output: 'export'`; choose runtime host
-- [ ] Replace Formspree POST with an Inquiry endpoint behind validation and rate limiting
-- [ ] Move headers/redirects from host config into Next config or middleware (as appropriate)
-- [ ] Introduce database + migrations; add `.env` secrets handling
-- [ ] Add auth (admin only) with MFA and role checks on every route handler
-- [ ] Extend CI with API tests and dependency/security scanning
+- [x] Keep `output: 'export'` and use Pages Functions for staff APIs
+- [ ] Replace Formspree POST with an approved Inquiry endpoint behind validation and rate limiting
+- [ ] Configure production security headers and the approved Clerk/Pages origins
+- [x] Add local D1 migrations for staff RBAC, calendar, file metadata, and audit records; keep secrets out of source control
+- [x] Add Clerk-backed staff access with D1 authorization; MFA remains deferred and hosted login is unverified
+- [ ] Configure isolated preview/production D1 and R2, then test authenticated API authorization
+- [ ] Extend production handoff with data retention, backup/restore, monitoring, and access-removal procedures

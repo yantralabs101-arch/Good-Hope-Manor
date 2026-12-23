@@ -1,6 +1,6 @@
 # 04 — Phases: Roadmap, Sprints and Milestones
 
-> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-11-22
+> **Project:** Good Hope Manor website · **Spec set:** v1 · **Last updated:** 2026-12-23
 >
 > **Spec set:** [01 PRD](./PRD.md) · [02 Architecture](./ARCHITECTURE.md) · [03 Rules](./RULES.md) · [04 Phases](./PHASES.md) · [05 Design](./DESIGN.md) · [06 Memory](./MEMORY.md)
 
@@ -10,7 +10,7 @@
 | --- | --- | --- | --- |
 | **Phase 0** — Readiness | Gather source material and resolve launch inputs | Oct 4–6, 2026 (planned) | Source material received; release approvals remain |
 | **Phase 1** — Static website | 10-route, accessible Next.js static export | Demo Oct 9–10, 2026 (planned; elapsed) | Implementation complete; production sign-off pending |
-| **Phase 2** — Interactive web app | Backend, CRM intake, admin portal, scheduling | After Phase 1 sign-off; dates TBD | Future |
+| **Phase 2** — Interactive web app | Backend, staff portal, public updates, CRM intake, scheduling | Dates TBD | Active; staff access, calendar/file, and initial posts workflow implemented locally; hosted validation pending |
 
 **Phase 1 budget:** 15–20 hours total (set at kickoff, Sept 26). This plan uses **≈ 19 h**, which is at the top of the range. Anything beyond that comes out of the cut list in §7.
 
@@ -165,48 +165,18 @@ This assumes roughly 3–5 focused hours on working days. If availability is low
 
 ## 6. Phase 2 — Interactive web app
 
-> Sizes are rough T-shirt estimates (S ≈ days, M ≈ 1–2 weeks, L ≈ several weeks) for planning only. Re-estimate at Milestone 2.0.
+Phase 2 development is active and can proceed against local/test resources before Phase 1 production sign-off. Production staff access is still gated on owner approval, hosting setup, privacy/security review, and real authenticated tests. Keep the public site statically exportable.
 
-### Milestone 2.0 — Decisions and discovery (S)
+| Milestone | Work and current state | Exit gate |
+|---|---|---|
+| 2.0 — Decisions and discovery | Confirm department mapping, roles, account lifecycle, data retention, public-content approvals, hosting ownership, and MFA decision. | Owner/team decisions recorded in [MEMORY](./MEMORY.md); no unapproved resident-specific data scope. |
+| 2.1 — Access foundation | Clerk sign-in UI, D1 RBAC, same-origin Pages Functions, static staff route implemented locally. | Separate preview Clerk/D1/R2 configured; real sign-in, missing/disabled membership, permission and department isolation tests pass. |
+| 2.2 — Calendar and file library | Local implementation includes department-scoped calendar drafts, private file upload/download, owner/manager publication/archive, and audit records. | Hosted D1/R2 integration, owner UAT, private/public access checks, upload-safety tests and release workflow approved. |
+| 2.3 — Posts and public updates | Staff create department posts with optional sanitized images; owners/managers review and choose public or staff-only publication. `/updates/` is a public read-only feed. | Hosted API/R2 checks, owner approval policy, accessibility review, and content/photo-release process confirmed. |
+| 2.4 — Tour requests and scheduling | Not implemented. Select intake/CRM, notification provider, and booking model before coding. | Inquiry retention and notification policy approved; end-to-end staff/family workflow tested. |
+| 2.5 — Production readiness and handoff | Monitoring, backup/restore, privacy review, MFA decision, support ownership, training, and runbooks. | Owner sign-off and documented recovery, access-removal, and operational procedures. |
 
-| Item | Detail |
-| --- | --- |
-| Entry | Phase 1 signed off |
-| Decide | Hosting runtime (drop `output: 'export'`?); modular monolith vs separate services (02 §9.2); CRM product; email/SMS provider; data retention; who administers the system |
-| Compliance | Legal/privacy review of what prospect information may be stored (02 §9.4) |
-| Exit | Written decisions in 06-MEMORY; updated 02-ARCHITECTURE; estimates refreshed |
-
-### Milestone 2.1 — Backend infrastructure (M)
-
-| Item | Detail |
-| --- | --- |
-| Deliverables | API layer with routing, request validation, throttling/rate limits, API policies; **Auth Service** (admin login, MFA, RBAC, sessions) |
-| Entry | M2.0 exit |
-| Exit | Authenticated admin can log in; every route handler enforces role checks; automated tests cover auth |
-
-### Milestone 2.2 — CRM and intake integration (M)
-
-| Item | Detail |
-| --- | --- |
-| Deliverables | **Inquiry Service**: contact and tour-request forms post to our API; leads pushed to CRM/Intake for tracking, follow-ups, contact history; **Notification Service** for staff alerts and family confirmations |
-| Entry | M2.1 exit; CRM chosen |
-| Exit | A form submission appears in the CRM and triggers a staff notification; Formspree retired |
-
-### Milestone 2.3 — Admin portal and scheduling (L)
-
-| Item | Detail |
-| --- | --- |
-| Deliverables | Secure React dashboard: review leads, update statuses, manage selected site content; **Schedule Service** with real-time tour-slot selection and confirmation |
-| Entry | M2.2 exit |
-| Exit | Staff can manage a lead from inquiry to booked tour without leaving the portal; families pick a tour time online |
-
-### Milestone 2.4 — Data persistence and resilience (M)
-
-| Item | Detail |
-| --- | --- |
-| Deliverables | Relational database and migrations (users, roles, inquiries, bookings); object storage for brochures/PDFs; session cache; automated backups and a tested restore (DR) |
-| Entry | Can start alongside M2.1 for schema work |
-| Exit | Restore from backup tested; retention policy implemented |
+The public calendar currently has a JSON API only, and published file images have direct links; public PDFs remain blocked until metadata sanitization is implemented. The separate `/updates/` page presents approved public posts, not calendar entries. See [`PHASE2-ARCHITECTURE.md`](./PHASE2-ARCHITECTURE.md) and [`PHASE2-IMPLEMENTATION-PLAN.md`](./PHASE2-IMPLEMENTATION-PLAN.md) for implementation details and open decisions.
 
 ---
 

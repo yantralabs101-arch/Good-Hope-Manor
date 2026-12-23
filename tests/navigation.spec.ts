@@ -7,6 +7,7 @@ const routes = [
   { path: "/about/", label: "About Us" },
   { path: "/services/", label: "Care & Services" },
   { path: "/life/", label: "Life at Good Hope" },
+  { path: "/updates/", label: "Community Updates" },
   { path: "/families/", label: "For Families" },
   { path: "/reviews/", label: "Reviews" },
   { path: "/referrals/", label: "Referral Partners" },

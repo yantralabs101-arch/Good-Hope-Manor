@@ -7,12 +7,16 @@ const routes = [
   "/about/",
   "/services/",
   "/life/",
+  "/updates/",
   "/families/",
   "/reviews/",
   "/referrals/",
   "/contact/",
   "/privacy/",
   "/accessibility/",
+  "/staff/",
+  "/staff/login/",
+  "/staff-preview/",
 ];
 
 for (const route of routes) {

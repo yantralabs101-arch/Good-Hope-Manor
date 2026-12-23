@@ -21,6 +21,8 @@
 /.next/
 /out/
 /assets/optimized/
+/.wrangler/
+/wrangler.jsonc
 
 # production
 /build
@@ -38,6 +40,7 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+.dev.vars*
 
 # vercel
 .vercel

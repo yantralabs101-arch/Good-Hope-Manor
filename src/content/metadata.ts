@@ -21,6 +21,11 @@ export const pageMetadata = {
     description:
       `Learn about dining, activities, community life, and spaces at ${site.name}.`,
   },
+  updates: {
+    title: "Community Updates",
+    description:
+      `Read public updates approved for sharing by ${site.name}.`,
+  },
   families: {
     title: "For Families",
     description:
