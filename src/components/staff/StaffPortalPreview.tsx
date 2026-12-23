@@ -58,8 +58,8 @@ const initialEvents: CalendarEvent[] = [
     id: "sample-event-3",
     title: "Example: Menu review",
     description: "Fictional planning entry for preview purposes.",
-    startsAt: "2027-01-22T17:00:00.000Z",
-    endsAt: "2027-01-22T18:00:00.000Z",
+    startsAt: "2027-01-15T17:00:00.000Z",
+    endsAt: "2027-01-15T18:00:00.000Z",
     departmentKey: "kitchen",
     departmentLabel: "Kitchen",
     visibility: "public",
@@ -118,8 +118,12 @@ export function StaffPortalPreview() {
   const visibleEvents = useMemo(
     () =>
       isManager
-        ? events.length
-        : events.filter((event) => event.departmentKey === role.departmentKey)
+        ? events.filter((event) => event.status !== "archived").length
+        : events.filter(
+            (event) =>
+              event.departmentKey === role.departmentKey &&
+              event.status !== "archived",
+          )
             .length,
     [events, isManager, role.departmentKey],
   );
@@ -257,6 +261,22 @@ export function StaffPortalPreview() {
           events={events}
           isManager={isManager}
           onAdd={(event) => setEvents((current) => [event, ...current])}
+          onArchive={(selectedEvent) =>
+            setEvents((current) =>
+              current.map((event) =>
+                event.id === selectedEvent.id
+                  ? { ...event, status: "archived" }
+                  : event,
+              ),
+            )
+          }
+          onUpdate={(updatedEvent) =>
+            setEvents((current) =>
+              current.map((event) =>
+                event.id === updatedEvent.id ? updatedEvent : event,
+              ),
+            )
+          }
         />
       )}
       {section === "files" && (

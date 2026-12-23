@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { DEPARTMENTS, type CalendarEvent } from "./staff-types";
+import { getLocalDateKey, parseCalendarDateKey } from "./calendar-utils";
 
 export type CalendarDraft = {
   title: string;
@@ -15,6 +16,7 @@ export type CalendarDraft = {
 
 type CalendarEditorProps = {
   departmentKey: string | null;
+  initialDate: string;
   initialEvent: CalendarEvent | null;
   isManager: boolean;
   onCancel: () => void;
@@ -28,16 +30,22 @@ function toLocalDateTime(value: string): string {
     .slice(0, 16);
 }
 
-function defaultDraft(departmentKey: string | null): CalendarDraft {
+function defaultDraft(
+  departmentKey: string | null,
+  initialDate: string,
+): CalendarDraft {
   const now = new Date();
-  now.setMinutes(0, 0, 0);
-  now.setHours(now.getHours() + 1);
-  const later = new Date(now.getTime() + 60 * 60 * 1000);
+  const startsAt = parseCalendarDateKey(initialDate);
+  startsAt.setHours(9, 0, 0, 0);
+  if (initialDate === getLocalDateKey(now) && startsAt <= now) {
+    startsAt.setHours(now.getHours() + 1, 0, 0, 0);
+  }
+  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
   return {
     title: "",
     description: "",
-    startsAt: toLocalDateTime(now.toISOString()),
-    endsAt: toLocalDateTime(later.toISOString()),
+    startsAt: toLocalDateTime(startsAt.toISOString()),
+    endsAt: toLocalDateTime(endsAt.toISOString()),
     departmentKey: departmentKey ?? DEPARTMENTS[0].key,
     visibility: "staff",
     groupScopeConfirmed: false,
@@ -46,6 +54,7 @@ function defaultDraft(departmentKey: string | null): CalendarDraft {
 
 export function CalendarEditor({
   departmentKey,
+  initialDate,
   initialEvent,
   isManager,
   onCancel,
@@ -62,7 +71,7 @@ export function CalendarEditor({
           visibility: initialEvent.visibility,
           groupScopeConfirmed: false,
         }
-      : defaultDraft(departmentKey),
+      : defaultDraft(departmentKey, initialDate),
   );
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
@@ -101,7 +110,7 @@ export function CalendarEditor({
       onSubmit={submit}
     >
       <h3 className="font-heading text-2xl text-brand-primary">
-        {initialEvent ? "Edit calendar entry" : "Add calendar entry"}
+        {initialEvent ? "Edit calendar entry" : "Schedule an event"}
       </h3>
       <p className="text-base">
         Add group information only. Do not include an individual resident’s
@@ -208,10 +217,10 @@ export function CalendarEditor({
           {saving
             ? "Saving…"
             : draft.visibility === "public" && isManager
-              ? "Publish entry"
+              ? "Publish event"
               : initialEvent
-                ? "Save draft"
-                : "Save draft"}
+                ? "Save changes"
+                : "Schedule event"}
         </button>
         <button
           className="min-h-11 rounded-lg border-2 border-brand-secondary px-5 font-semibold"

@@ -75,14 +75,40 @@ export const onRequestGet: PagesFunction<StaffEnv> = async ({
   if (!authorization.ok) return authorization.response;
 
   const { member, db } = authorization;
-  const query = canManageAllDepartments(member)
-    ? `${calendarSelect} WHERE e.status != 'archived' ORDER BY e.starts_at LIMIT 200`
-    : `${calendarSelect} WHERE e.department_key = ? AND e.status != 'archived'
-       ORDER BY e.starts_at LIMIT 200`;
+  const url = new URL(request.url);
+  const from = url.searchParams.get("from");
+  const to = url.searchParams.get("to");
+  if (
+    (from === null) !== (to === null) ||
+    (from !== null &&
+      to !== null &&
+      (!isCanonicalTimestamp(from) ||
+        !isCanonicalTimestamp(to) ||
+        Date.parse(from) >= Date.parse(to)))
+  ) {
+    return jsonResponse(
+      { error: "Choose a valid calendar date range." },
+      400,
+    );
+  }
+
+  const isManager = canManageAllDepartments(member);
+  const conditions = ["e.status != 'archived'"];
+  const bindings: (string | null)[] = [];
+  if (!isManager) {
+    conditions.push("e.department_key = ?");
+    bindings.push(member.department_key);
+  }
+  if (from !== null && to !== null) {
+    conditions.push("e.starts_at >= ? AND e.starts_at < ?");
+    bindings.push(from, to);
+  }
+  const query = `${calendarSelect} WHERE ${conditions.join(" AND ")}
+    ORDER BY e.starts_at LIMIT 500`;
   const statement = db.prepare(query);
-  const { results } = canManageAllDepartments(member)
-    ? await statement.all()
-    : await statement.bind(member.department_key).all();
+  const { results } = bindings.length
+    ? await statement.bind(...bindings).all()
+    : await statement.all();
 
   return jsonResponse({ events: results }, 200);
 };

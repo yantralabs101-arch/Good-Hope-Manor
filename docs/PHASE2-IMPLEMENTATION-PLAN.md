@@ -9,7 +9,7 @@
 | Slice | Deliverable | Status / exit evidence |
 |---|---|---|
 | P2.0 — Access foundation | Clerk sign-in, D1 memberships/permissions, role-aware workspace, deny-by-default Functions | Implemented locally; real Clerk login and hosted preview authorization still need verification. |
-| P2.1 — Calendar and file library | Department-scoped calendar drafts, file upload/download, owner/manager publishing and archive, audit trail | Implemented locally; requires owner UAT and hosted D1/R2 test. |
+| P2.1 — Calendar and file library | Department-scoped calendar drafts, day/week/month calendar views, date selection, file upload/download, owner/manager publishing and archive, audit trail | Implemented locally; requires owner UAT and hosted D1/R2 test. |
 | P2.2 — Secure deployment and onboarding | Isolated preview environment, Clerk invite-only settings, membership provisioning/offboarding, MFA decision | Not complete; blockers below. |
 | P2.3 — Posts and public updates | Staff submissions, owner/manager review, public or staff-only publishing, and public `/updates/` feed | Implemented locally; hosted D1/R2 validation, approval policy, and owner UAT remain required. Feed is read-only; comments/reactions are excluded. |
 | P2.4 — Tour-request handling and scheduling | Inquiry API, staff triage, notifications, booking | Not implemented; choose provider, data/retention policy, and workflow first. |
@@ -23,6 +23,15 @@
 - Department keys are provisional: activities, kitchen, housekeeping, admin, medical, and personal care. Owners must confirm the organization-specific mapping before adding real staff.
 - Owners and managers see all departments. Staff access is enforced by Pages Functions, not just by client-side filtering.
 - Group health-check events may be entered only when confirmed as general/group information. Resident-specific health or care details are out of scope.
+
+## Calendar interface and behavior
+
+- The staff calendar uses a familiar seven-column month grid, a compact month picker, previous/today/next navigation, and day, week, and month views. Event chips expand to show details and available controls. Narrow screens use a readable agenda instead of a cramped or horizontally scrolling grid.
+- Staff can select a date in the grid, month picker, or date input, then schedule an entry for that date. Multiple entries remain visible on the same day.
+- Staff can choose a date, schedule an entry for their assigned department, and edit their own drafts. Owners/managers can view all departments, change the department, and publish an eligible entry.
+- “Remove from calendar” archives the entry; it does not permanently delete its audit history. Existing permissions still apply: staff cannot archive entries.
+- Calendar reads request only the currently visible date range. Pages Functions validate the ISO boundaries and enforce role and department scope.
+- `/staff-preview/` demonstrates these controls with fictional in-memory entries only. It is not a login and does not persist data to D1.
 
 ## Before a real team handoff
 

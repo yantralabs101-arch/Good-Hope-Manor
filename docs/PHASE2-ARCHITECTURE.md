@@ -41,7 +41,8 @@ Department keys currently seeded are `activities`, `kitchen`, `housekeeping`, `a
 
 ## Implemented content workflow
 
-- Staff can create calendar drafts and upload PDF/JPEG/PNG/WebP files up to 10 MB. Staff can edit their own drafts in their assigned department.
+- The staff calendar uses a familiar seven-column month grid, compact month picker, previous/today/next navigation, expandable event chips, and day/week/month views with multiple entries per date. Narrow screens use an agenda layout. Staff can schedule entries for their assigned department and edit their own drafts; owners/managers can view all departments and publish eligible entries. Removing an entry archives it and preserves its audit history.
+- Calendar reads are limited to the visible ISO date range; Pages Functions validate that range and enforce role/department scope. Staff can also upload PDF/JPEG/PNG/WebP files up to 10 MB and edit their own file drafts in their assigned department.
 - Owners/managers can view all departments, edit content, mark eligible calendar entries or images public, and archive items. Public image links are available only after publishing. PDFs remain staff-only until PDF metadata sanitization is implemented.
 - Staff can submit text posts with optional sanitized JPEG/PNG/WebP images for review. Owners/managers can approve for the public `/updates/` page or for staff in that department, reject, or archive. Owners/managers may also publish posts directly to either audience.
 - The public feed exposes only published posts explicitly marked public; it omits department and author identifiers. Staff-only content remains department-scoped. The public feed is read-only: no public accounts, comments, reactions, or messaging.

@@ -2,6 +2,7 @@ import type { CalendarEvent } from "./staff-types";
 
 type CalendarEventCardProps = {
   canManage: boolean;
+  compact?: boolean;
   currentUserId: string;
   event: CalendarEvent;
   onArchive: (event: CalendarEvent) => void;
@@ -15,8 +16,15 @@ function formatEventDate(value: string): string {
   }).format(new Date(value));
 }
 
+function formatEventTime(value: string): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeStyle: "short",
+  }).format(new Date(value));
+}
+
 export function CalendarEventCard({
   canManage,
+  compact = false,
   currentUserId,
   event,
   onArchive,
@@ -27,49 +35,60 @@ export function CalendarEventCard({
     (event.createdBy === currentUserId && event.status === "draft");
 
   return (
-    <li className="rounded-xl border-2 border-brand-secondary bg-neutral-surface p-5">
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
-          <h3 className="font-heading text-2xl text-brand-primary">
-            {event.title}
-          </h3>
-          <p className="mt-2">
-            {formatEventDate(event.startsAt)} – {formatEventDate(event.endsAt)}
+    <li className="min-w-0">
+      <details
+        className={`rounded-md border-l-4 border-brand-secondary bg-brand-secondary-tint ${
+          compact ? "px-1" : "px-2"
+        }`}
+      >
+        <summary
+          className={`flex min-h-11 cursor-pointer items-center gap-1 font-semibold ${
+            compact ? "text-base" : "text-lg"
+          }`}
+        >
+          {compact ? (
+            <span className="min-w-0 truncate">{event.title}</span>
+          ) : (
+            <>
+              <span className="shrink-0">{formatEventTime(event.startsAt)}</span>
+              <span className="min-w-0 truncate">{event.title}</span>
+            </>
+          )}
+        </summary>
+        <div className="grid gap-3 border-t border-brand-secondary py-3">
+          <p>
+            {formatEventDate(event.startsAt)} – {formatEventTime(event.endsAt)}
           </p>
-          <p className="mt-2 text-base">{event.departmentLabel}</p>
-        </div>
-        <div className="flex flex-wrap gap-2 text-base font-semibold">
-          <span className="rounded-lg bg-brand-secondary-tint px-3 py-1">
-            {event.status === "published" ? "Published" : "Draft"}
-          </span>
-          <span className="rounded-lg bg-brand-accent-tint px-3 py-1">
+          <p>{event.departmentLabel}</p>
+          {event.description && <p>{event.description}</p>}
+          <p>
+            {event.status === "published" ? "Published" : "Draft"} ·{" "}
             {event.visibility === "public" ? "Public" : "Staff only"}
-          </span>
-        </div>
-      </div>
-      {event.description && <p className="mt-4">{event.description}</p>}
-      {(canEdit || canManage) && (
-        <div className="mt-4 flex flex-wrap gap-3">
-          {canEdit && (
-            <button
-              className="min-h-11 rounded-lg border-2 border-brand-secondary px-4 font-semibold"
-              onClick={() => onEdit(event)}
-              type="button"
-            >
-              Edit
-            </button>
+          </p>
+          {(canEdit || canManage) && (
+            <div className="flex flex-wrap gap-2">
+              {canEdit && (
+                <button
+                  className="min-h-11 rounded-lg border-2 border-brand-secondary px-3 font-semibold"
+                  onClick={() => onEdit(event)}
+                  type="button"
+                >
+                  Edit
+                </button>
+              )}
+              {canManage && (
+                <button
+                  className="min-h-11 rounded-lg border-2 border-brand-secondary px-3 font-semibold"
+                  onClick={() => onArchive(event)}
+                  type="button"
+                >
+                  Remove from calendar
+                </button>
+              )}
+            </div>
           )}
-          {canManage && (
-            <button
-              className="min-h-11 rounded-lg border-2 border-brand-secondary px-4 font-semibold"
-              onClick={() => onArchive(event)}
-              type="button"
-            >
-              Archive
-            </button>
-          )}
         </div>
-      )}
+      </details>
     </li>
   );
 }

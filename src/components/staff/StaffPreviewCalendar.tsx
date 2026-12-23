@@ -1,54 +1,70 @@
 "use client";
 
 import { useState } from "react";
-import type { CalendarEvent } from "./staff-types";
+import { CalendarBoard } from "./CalendarBoard";
+import { CalendarEditor, type CalendarDraft } from "./CalendarEditor";
+import {
+  getLocalDateKey,
+  type CalendarView,
+} from "./calendar-utils";
+import { DEPARTMENTS, type CalendarEvent } from "./staff-types";
 
 type StaffPreviewCalendarProps = {
   departmentKey: string | null;
   events: CalendarEvent[];
   isManager: boolean;
   onAdd: (event: CalendarEvent) => void;
+  onArchive: (event: CalendarEvent) => void;
+  onUpdate: (event: CalendarEvent) => void;
 };
 
-const departments = [
-  ["activities", "Activities"],
-  ["kitchen", "Kitchen"],
-  ["housekeeping", "Housekeeping"],
-  ["admin", "Administration"],
-  ["medical", "Medical"],
-  ["personal_care", "Personal care"],
-] as const;
+const previewUserId = "preview";
 
 export function StaffPreviewCalendar({
   departmentKey,
   events,
   isManager,
   onAdd,
+  onArchive,
+  onUpdate,
 }: StaffPreviewCalendarProps) {
-  const [title, setTitle] = useState("");
-  const [department, setDepartment] = useState(
-    departmentKey ?? "activities",
-  );
-  const [publicEntry, setPublicEntry] = useState(false);
+  const [selectedDate, setSelectedDate] = useState("2027-01-15");
+  const [view, setView] = useState<CalendarView>("month");
+  const [editing, setEditing] = useState<CalendarEvent | null>(null);
+  const [showEditor, setShowEditor] = useState(false);
 
-  function addEvent(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const selected = departments.find(([key]) => key === department);
-    onAdd({
-      id: `preview-${Date.now()}`,
-      title: `Example: ${title}`,
-      description: "Preview-only entry. It is not saved or published.",
-      startsAt: new Date(Date.now() + 86_400_000).toISOString(),
-      endsAt: new Date(Date.now() + 90_000_000).toISOString(),
-      departmentKey: department,
-      departmentLabel: selected?.[1] ?? "Activities",
-      visibility: publicEntry ? "public" : "staff",
-      status: publicEntry ? "published" : "draft",
-      createdBy: "preview",
+  async function savePreviewEvent(draft: CalendarDraft) {
+    const department = DEPARTMENTS.find(
+      (item) => item.key === draft.departmentKey,
+    );
+    const title = draft.title.startsWith("Example:")
+      ? draft.title
+      : `Example: ${draft.title}`;
+    const event: CalendarEvent = {
+      id: editing?.id ?? `preview-${Date.now()}`,
+      title,
+      description:
+        draft.description || "Preview-only entry. It is not saved or published.",
+      startsAt: draft.startsAt,
+      endsAt: draft.endsAt,
+      departmentKey: draft.departmentKey,
+      departmentLabel: department?.label ?? "Department",
+      visibility: draft.visibility,
+      status: draft.visibility === "public" ? "published" : "draft",
+      createdBy: editing?.createdBy ?? previewUserId,
       updatedAt: new Date().toISOString(),
-    });
-    setTitle("");
-    setPublicEntry(false);
+    };
+    if (editing) onUpdate(event);
+    else onAdd(event);
+    setSelectedDate(getLocalDateKey(new Date(event.startsAt)));
+    setShowEditor(false);
+    setEditing(null);
+  }
+
+  function archivePreviewEvent(event: CalendarEvent) {
+    if (window.confirm(`Remove “${event.title}” from the calendar? It will be archived.`)) {
+      onArchive(event);
+    }
   }
 
   return (
@@ -60,63 +76,49 @@ export function StaffPreviewCalendar({
         Calendar
       </h2>
       <p className="mt-2">
-        {isManager
-          ? "Owner/manager view: all departments."
-          : "Team view: only your assigned department."}
+        Preview-only calendar. Choose a date, switch views, and try scheduling,
+        rescheduling, or removing sample events.
       </p>
-      <form className="mt-5 grid gap-3 rounded-xl bg-neutral-surface p-5" onSubmit={addEvent}>
-        <h3 className="font-heading text-2xl">Try adding a sample event</h3>
-        <label className="grid gap-2">
-          <span>Event name</span>
-          <input
-            className="min-h-11 rounded-lg border-2 border-typography-muted px-3"
-            onChange={(event) => setTitle(event.target.value)}
-            required
-            value={title}
+      {showEditor && (
+        <div className="mt-5">
+          <CalendarEditor
+            departmentKey={departmentKey}
+            initialDate={selectedDate}
+            initialEvent={editing}
+            isManager={isManager}
+            onCancel={() => {
+              setShowEditor(false);
+              setEditing(null);
+            }}
+            onSubmit={savePreviewEvent}
           />
-        </label>
-        {isManager && (
-          <label className="grid gap-2">
-            <span>Department</span>
-            <select
-              className="min-h-11 rounded-lg border-2 border-typography-muted px-3"
-              onChange={(event) => setDepartment(event.target.value)}
-              value={department}
-            >
-              {departments.map(([key, label]) => (
-                <option key={key} value={key}>{label}</option>
-              ))}
-            </select>
-          </label>
+        </div>
+      )}
+      <CalendarBoard
+        canCreate
+        currentUserId={previewUserId}
+        events={events.filter(
+          (event) =>
+            event.status !== "archived" &&
+            (isManager || event.departmentKey === departmentKey),
         )}
-        {isManager && (
-          <label className="flex min-h-11 items-center gap-3">
-            <input
-              checked={publicEntry}
-              onChange={(event) => setPublicEntry(event.target.checked)}
-              type="checkbox"
-            />
-            Approve this example for public visibility
-          </label>
-        )}
-        <button className="min-h-11 justify-self-start rounded-lg bg-brand-primary px-5 font-semibold text-neutral-surface" type="submit">
-          Add preview event
-        </button>
-      </form>
-      <ul className="mt-5 grid gap-4">
-        {events
-          .filter((event) => isManager || event.departmentKey === departmentKey)
-          .map((event) => (
-            <li className="rounded-xl border-2 border-brand-secondary bg-neutral-surface p-5" key={event.id}>
-              <h3 className="font-heading text-2xl text-brand-primary">{event.title}</h3>
-              <p className="mt-2">{event.departmentLabel} · Example data</p>
-              <p className="mt-2">{event.description}</p>
-              <p className="mt-3 font-semibold">
-                {event.visibility === "public" ? "Public example" : "Staff-only example"}
-              </p>
-            </li>
-          ))}
-      </ul>
+        isManager={isManager}
+        onArchive={archivePreviewEvent}
+        onCreateEvent={(dateKey) => {
+          setSelectedDate(dateKey);
+          setEditing(null);
+          setShowEditor(true);
+        }}
+        onEdit={(event) => {
+          setSelectedDate(getLocalDateKey(new Date(event.startsAt)));
+          setEditing(event);
+          setShowEditor(true);
+        }}
+        onSelectedDateChange={setSelectedDate}
+        onViewChange={setView}
+        selectedDate={selectedDate}
+        view={view}
+      />
     </section>
   );
 }

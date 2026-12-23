@@ -15,7 +15,7 @@ export type CalendarEvent = {
   departmentKey: string;
   departmentLabel: string;
   visibility: "staff" | "public";
-  status: "draft" | "published";
+  status: "draft" | "published" | "archived";
   createdBy: string;
   updatedAt: string;
 };
@@ -97,7 +97,9 @@ export function isCalendarEvent(value: unknown): value is CalendarEvent {
     typeof event.departmentKey === "string" &&
     typeof event.departmentLabel === "string" &&
     (event.visibility === "staff" || event.visibility === "public") &&
-    (event.status === "draft" || event.status === "published") &&
+    (event.status === "draft" ||
+      event.status === "published" ||
+      event.status === "archived") &&
     typeof event.createdBy === "string" &&
     typeof event.updatedAt === "string"
   );
