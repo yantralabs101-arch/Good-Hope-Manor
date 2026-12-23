@@ -11,7 +11,7 @@
 - Keep entries short and factual: what changed, what is true now, what comes next.
 - Newest entries go at the **top** of each log.
 - Never delete history; mark superseded items `(superseded by D-00X)`.
-- If this file and reality disagree, fix this file..
+- If this file and reality disagree, fix this file.
 
 ---
 
